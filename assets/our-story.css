@@ -100,16 +100,16 @@
     padding-bottom: clamp(16px, 3svh, 32px);
   }
   .story-heading { margin-bottom: 0; }
-  .story-heading img { max-height: 10svh; object-fit: contain; object-position: right; }
-  .story-heading h1 { font-size: clamp(42px, min(7.4cqw, 10svh), 108px); }
+  .story-heading img { max-height: 8svh; object-fit: contain; object-position: right; }
+  .story-heading h1 { font-size: clamp(42px, min(6.4cqw, 8svh), 92px); }
   .story-spread { grid-template-rows: auto minmax(min-content, 1fr); row-gap: 1.8svh; }
   .story-portrait { min-height: 0; }
   .story-pair { align-self: stretch; }
   .story-pair figure { display: grid; grid-template-rows: minmax(9svh, 1fr) auto; }
   .story-pair .story-photo { aspect-ratio: auto; }
-  .story-copy h2 { font-size: clamp(30px, min(4cqw, 5.5svh), 60px); }
-  .story-copy p { max-width: none; font-size: clamp(16px, min(1.95cqw, 2.8svh), 29px); }
-  .story-film { height: clamp(54px, 12svh, 150px); margin-top: 0; }
+  .story-copy h2 { font-size: clamp(30px, min(3.5cqw, 4.7svh), 52px); }
+  .story-copy p { max-width: none; font-size: clamp(16px, min(1.8cqw, 2.6svh), 26px); }
+  .story-film { height: clamp(140px, 25svh, 240px); margin-top: 0; }
 }
 @media (max-width: 650px) {
   .story-heading { margin: 4px 0 12px; }
