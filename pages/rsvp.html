@@ -54,7 +54,7 @@
   <main class="rsvp-wrap">
     <p class="rsvp-kicker">With Family · Nashville</p>
     <h1>Save us a seat</h1>
-    <p class="rsvp-intro">Please reply for the baseball game and Saturday dinner by July 1, 2027.</p>
+    <p class="rsvp-intro">Please let us know if you can join us for the baseball game and Saturday dinner.</p>
     <form class="rsvp-card" id="rsvp-form">
       <div class="field">
         <label for="email">Email for your household</label>
@@ -87,7 +87,7 @@
   </template>
   <script>
   (() => {
-    const SHEET_ENDPOINT = "";
+    const SHEET_ENDPOINT = "https://script.google.com/macros/s/AKfycbxvax-d4qypOLbNeGW3EYLMGF6HGltZ1hux2EB8RyfaH1XSKS3SkIDvqMc8Y40HdmK-UA/exec";
     const form = document.getElementById("rsvp-form");
     const list = document.getElementById("guest-list");
     const template = document.getElementById("guest-template");
