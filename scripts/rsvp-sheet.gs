@@ -1,56 +1,47 @@
 /**
- * The Main Squeeze — Nashville RSVP receiver
- *
- * Attach this script to the Google Sheet that should receive replies:
- * Google Sheet → Extensions → Apps Script. Paste this file, save, then
- * Deploy → New deployment → Web app (execute as you; access: anyone).
- * Copy the deployment URL into SHEET_ENDPOINT in pages/rsvp.html.
- *
- * One row is written per guest, so each event's attendance and dietary
- * needs are easy to filter and count in the live spreadsheet.
+ * The Main Squeeze — Nashville RSVP receiver.
+ * Bound to the family celebration spreadsheet; appends one row per guest
+ * to its RSVPs tab. The deployed web-app URL is configured in pages/rsvp.html.
  */
 function doPost(e) {
-  const payload = JSON.parse((e && e.postData && e.postData.contents) || "{}");
-  if (payload.website) return json_({ ok: true });
-  if (!payload.email || !Array.isArray(payload.guests) || !payload.guests.length) {
-    return json_({ ok: false, error: "Missing RSVP details." });
-  }
+  try {
+    const payload = JSON.parse((e && e.postData && e.postData.contents) || "{}");
+    if (payload.website) return reply_({ok:true});
+    const email = clean_(payload.email, 254);
+    const guests = Array.isArray(payload.guests) ? payload.guests.slice(0, 12) : [];
+    if (!email || !guests.length) return reply_({ok:false, error:"Missing RSVP details."});
 
-  const email = clean_(payload.email, 254);
-  const guests = payload.guests.slice(0, 12).map(function (guest) {
-    const baseball = guest.baseball === "Yes" ? "Yes" : guest.baseball === "No" ? "No" : "";
-    const dinner = guest.dinner === "Yes" ? "Yes" : guest.dinner === "No" ? "No" : "";
-    return [
-      new Date(),
-      email,
-      clean_(guest.name, 120),
-      baseball,
-      dinner,
-      clean_(guest.dietary, 300)
-    ];
-  });
+    const rows = guests.map(function (guest) {
+      const baseball = guest.baseball === "Yes" ? "Yes" : guest.baseball === "No" ? "No" : "";
+      const dinner = guest.dinner === "Yes" ? "Yes" : guest.dinner === "No" ? "No" : "";
+      return [new Date(), email, clean_(guest.name, 120), baseball, dinner, clean_(guest.dietary, 300)];
+    });
+    if (rows.some(function (row) { return !row[2] || !row[3] || !row[4]; })) {
+      return reply_({ok:false, error:"Complete every guest name and attendance choice."});
+    }
 
-  if (!email || guests.some(function (row) { return !row[2] || !row[3] || !row[4]; })) {
-    return json_({ ok: false, error: "Please complete each guest’s name and attendance." });
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    const sheet = ss && ss.getSheetByName("RSVPs");
+    if (!sheet) return reply_({ok:false, error:"RSVPs tab not found."});
+    const lock = LockService.getDocumentLock();
+    lock.waitLock(10000);
+    try {
+      sheet.getRange(sheet.getLastRow() + 1, 1, rows.length, rows[0].length).setValues(rows);
+    } finally {
+      lock.releaseLock();
+    }
+    return reply_({ok:true});
+  } catch (err) {
+    return reply_({ok:false, error:"Unable to save RSVP."});
   }
-
-  const spreadsheet = SpreadsheetApp.getActiveSpreadsheet();
-  if (!spreadsheet) return json_({ ok: false, error: "No spreadsheet is attached." });
-  const sheet = spreadsheet.getSheetByName("RSVPs") || spreadsheet.insertSheet("RSVPs");
-  if (sheet.getLastRow() === 0) {
-    sheet.appendRow(["Submitted at", "Contact email", "Guest name", "Baseball game", "Saturday dinner", "Dietary needs"]);
-    sheet.setFrozenRows(1);
-  }
-  guests.forEach(function (row) { sheet.appendRow(row); });
-  return json_({ ok: true });
 }
 
 function clean_(value, maxLength) {
-  const text = String(value || "").replace(/[\u0000-\u001f\u007f]/g, "").trim().slice(0, maxLength);
+  const text = String(value || "").replace(/[\\u0000-\\u001f\\u007f]/g, "").trim().slice(0, maxLength);
   return /^[=+@-]/.test(text) ? "'" + text : text;
 }
 
-function json_(value) {
+function reply_(value) {
   return ContentService.createTextOutput(JSON.stringify(value))
     .setMimeType(ContentService.MimeType.JSON);
 }
