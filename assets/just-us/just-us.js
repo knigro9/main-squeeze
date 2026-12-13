@@ -3,6 +3,21 @@ const scene = document.querySelector('.scene');
 const main = document.querySelector('main');
 const caption = document.querySelector('.flip-caption');
 const description = document.getElementById('face-description');
+const mobileSoundtrack = document.querySelector('.mobile-soundtrack');
+const tracks = [...document.querySelectorAll('.back .track')].map(track => ({
+  title: track.querySelector('.track-title').textContent.replace(/\s+/g, ' ').trim(),
+  artist: track.querySelector('.track-artist').textContent.trim()
+}));
+for (const track of tracks) {
+  const item = document.createElement('li');
+  for (const [className, text] of [['song-name', track.title], ['song-artist', track.artist]]) {
+    const span = document.createElement('span');
+    span.className = className;
+    span.textContent = text;
+    item.append(span);
+  }
+  mobileSoundtrack.append(item);
+}
 const pointer = matchMedia('(hover:hover) and (pointer:fine)');
 
 function updateCaption() {
@@ -21,8 +36,9 @@ function flip() {
   album.setAttribute('aria-pressed', String(back));
   album.setAttribute('aria-label', back ? 'Turn record back to the Just Us cover' : 'Turn record over to see the set list');
   description.textContent = back
-    ? 'The set list. ' + [...document.querySelectorAll('.track')].map(track => track.innerText.replace(/\s+/g, ' ').trim()).join('. ') + '. Songs for our elopement.'
+    ? 'Just Us. Kat and Ben kissing in front of a lit parrot sign. The set list. ' + tracks.map(track => track.title + ' by ' + track.artist).join('. ') + '.'
     : 'Just Us. Our elopement. June 10, 2027. For the record, we do. Main Squeeze Records.';
+  mobileSoundtrack.hidden = !back;
   updateCaption();
 }
 album.addEventListener('click', flip);

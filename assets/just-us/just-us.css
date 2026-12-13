@@ -34,26 +34,12 @@ main{display:flex;align-items:center;justify-content:center;min-width:0;min-heig
 /* CSS viewports preserve the approved artwork without altering the image files. */
 .front .cover img{width:225.21994%;height:150.367%;left:-46.33431%;top:-26.284%;}
 .back .cover img{width:223.90671%;height:150.367%;left:-74.63557%;top:-26.137%;}
-/* Typeset reverse sleeve: live text over a subtle paper finish. */
-.back .cover{container-type:inline-size;background:#d9571c;box-shadow:inset 0 0 0 1px #9e421633,1px 1px 2px #173b5b19}
-.back-paper{position:absolute;inset:0;overflow:hidden;pointer-events:none}
-.back-paper span{position:absolute;width:29.3255%;height:23.4949%;background-image:url("./front.png");background-size:768% 640%;background-position:26.946% 63.657%}
-.back-design{position:absolute;inset:0;display:flex;flex-direction:column;padding:8% 7% 5%;text-align:left}
-.back-title{display:block;color:var(--paper);font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:13.8cqw;line-height:1;letter-spacing:-.35cqw;white-space:nowrap;margin:0 0 6%}
-.tracks{display:flex;flex:1;flex-direction:column;min-height:0}
-.track{display:flex;align-items:center;gap:5%;flex:1;border-bottom:1px solid #f7efdf65}
-.track:last-child{border-bottom:0}
-.track-number{font-family:'DM Serif Display',Georgia,serif;font-size:6.7cqw;color:var(--paper);width:12%;flex-shrink:0;line-height:1}
-.track-copy{display:flex;flex-direction:column;gap:.6cqw}
-.track-title{font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:5cqw;line-height:1.12}
-.track-artist{font-family:Georgia,serif;font-weight:400;font-size:2.8cqw;line-height:1.3}
-.back-footer{display:block;border-top:2px solid var(--yellow);padding-top:3%;margin-top:4%;font-family:Georgia,serif;font-style:italic;font-weight:400;font-size:3cqw;line-height:1.25}
-@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
- .record{transition:transform 650ms cubic-bezier(.2,.7,.25,1)}
- .album[aria-pressed="false"]:hover .rotor{transform:rotateY(-5deg) rotateZ(-2deg)}
- .album[aria-pressed="true"]:hover .rotor{transform:rotateY(185deg) rotateZ(-2deg)}
- .album[aria-pressed="false"]:hover .front .record{transform:translateX(29%) translateZ(-1px)}
-}
+/* Photo back: the lettering sits directly on the brick wall. */
+.back .cover{background:var(--paper)}
+.back-art{display:block;width:100%;height:100%}
+.back-art text{font-family:'Source Serif 4',Georgia,serif;font-weight:400}
+.back-art > g > text{font-weight:600}
+.mobile-soundtrack{display:none}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 @media(max-width:700px){.header{padding:23px 22px 18px;flex-direction:column;gap:19px;align-items:center}.brand{font-size:12px;letter-spacing:1px}.sun{font-size:26px}nav{gap:clamp(11px,3vw,22px);font-size:10px;justify-content:center;flex-wrap:wrap}main{padding:30px 18px}.scene{width:100%}}
 @media(prefers-reduced-motion:reduce){.rotor{transition:none}}
@@ -71,17 +57,24 @@ main{display:flex;align-items:center;justify-content:center;min-width:0;min-heig
 .just-us-page { --sleeve-ink:#173b5b; --sleeve-orange:#d9571c; }
 .just-us-page > main { flex-direction:column; padding-top:30px; padding-bottom:76px; }
 .just-us-page .scene { width:min(58vw,65svh,640px); aspect-ratio:1; flex:none; perspective:1800px; }
-.just-us-page .album { transform-style:preserve-3d; transition:transform 700ms cubic-bezier(.22,1,.36,1); }
-.just-us-page .rotor { transition:transform 1050ms cubic-bezier(.65,0,.25,1); }
+/* Keep the hit area still while the artwork moves, avoiding hover-edge jitter. */
+.just-us-page .album { transform-style:preserve-3d; }
+.just-us-page .album-motion {
+ position:absolute; inset:0; transform-style:preserve-3d;
+ transform:translateY(0) rotateY(0deg) rotateZ(0deg);
+ transition:transform 1100ms cubic-bezier(.3,0,.2,1);
+ will-change:transform;
+}
+.just-us-page .rotor { transform:rotateY(0deg); transition:transform 1500ms cubic-bezier(.4,0,.2,1); }
 .just-us-page .front { transform:translateZ(3px); }
 .just-us-page .back { transform:rotateY(180deg) translateZ(3px); }
-.just-us-page .record { inset:2%; width:96%; height:96%; aspect-ratio:1; border:1px solid #122e43; background:repeating-radial-gradient(circle at 50% 50%,#172f41 0 3px,#20394a 3.4px,#172f41 4px); transform:translateZ(0); transition:transform 850ms cubic-bezier(.22,1,.36,1); }
+.just-us-page .record { inset:2%; width:96%; height:96%; aspect-ratio:1; border:1px solid #122e43; background:repeating-radial-gradient(circle at 50% 50%,#172f41 0 3px,#20394a 3.4px,#172f41 4px); transform:translateZ(0); transition:transform 1100ms cubic-bezier(.3,0,.2,1); will-change:transform; }
 .just-us-page .front .record { right:2%; }
 .just-us-page .record::before,.just-us-page .record::after { content:none; }
 .just-us-page .record-label { inset:31.25%; width:37.5%; height:37.5%; overflow:visible; }
 .just-us-page .record-label text { fill:var(--sleeve-ink); font-family:'Source Serif 4',Georgia,serif; font-weight:400; letter-spacing:0; }
 .just-us-page .record-label .label-vow { font-size:18px; }
-.just-us-page .record-label .label-imprint { font-size:7.4px; letter-spacing:.75px; font-weight:600; }
+.just-us-page .record-label .label-imprint { font-size:8.88px; letter-spacing:.75px; font-weight:600; }
 .just-us-page .spindle { fill:#182f41; }
 .just-us-page .sleeve-art { position:absolute; inset:0; width:100%; height:100%; overflow:visible; transform:translateZ(2px); backface-visibility:hidden; -webkit-backface-visibility:hidden; filter:drop-shadow(0 1px 1px #173b5b15); }
 .just-us-page .sleeve-word { font-family:'Bodoni Moda','Didot','Times New Roman',serif; font-style:italic; font-weight:800; fill:var(--paper); }
@@ -95,10 +88,8 @@ main{display:flex;align-items:center;justify-content:center;min-width:0;min-heig
 .just-us-page .flip-caption { position:absolute; top:100%; left:50%; transform:translateX(-50%); margin:23px 0 0; padding:6px 12px; border:0; background:transparent; color:var(--navy); font-family:'Source Serif 4',Georgia,serif; font-style:italic; font-size:18px; font-weight:400; white-space:nowrap; cursor:pointer; }
 .just-us-page .album:focus-visible { outline:2px solid var(--orange); outline-offset:12px; border-radius:2px; }
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
- .just-us-page .album[aria-pressed="false"]:hover .rotor { transform:none; }
- .just-us-page .album[aria-pressed="true"]:hover .rotor { transform:rotateY(180deg); }
- .just-us-page .album:hover { transform:rotateY(-4deg) rotateZ(-1.25deg); }
- .just-us-page .album[aria-pressed="false"]:hover .front .record { transform:translateX(7%) translateZ(0); }
+ .just-us-page .album:hover .album-motion { transform:translateY(-4px) rotateY(-4.5deg) rotateZ(-1.2deg); }
+ .just-us-page .album[aria-pressed="false"]:hover .front .record { transform:translateX(10.5%) translateZ(0); }
 }
 @media(max-width:700px) {
  .just-us-page > main { padding-top:24px; padding-bottom:72px; }
@@ -106,5 +97,18 @@ main{display:flex;align-items:center;justify-content:center;min-width:0;min-heig
  .just-us-page .flip-caption { font-size:16px; margin-top:20px; }
 }
 @media(prefers-reduced-motion:reduce) {
- .just-us-page .album,.just-us-page .rotor,.just-us-page .record { transition:none; }
+ .just-us-page .album-motion,.just-us-page .rotor,.just-us-page .record { transition:none; will-change:auto; }
+}
+
+/* Let the printed credits remain legible on a phone without changing the cover. */
+@media(max-width:700px) {
+ .just-us-page .mobile-soundtrack:not([hidden]) {
+  position:absolute; top:100%; left:50%; transform:translateX(-50%);
+  display:grid; gap:12px; width:min(calc(100vw - 32px),420px); margin:64px 0 32px;
+  padding:0; list-style:none; counter-reset:track;
+ }
+ .mobile-soundtrack li { display:grid; grid-template-columns:24px 1fr; column-gap:10px; text-align:left; counter-increment:track; }
+ .mobile-soundtrack li::before { content:counter(track,decimal-leading-zero); grid-row:1 / 3; color:var(--orange); font-size:12px; padding-top:3px; }
+ .mobile-soundtrack .song-name { font-size:17px; line-height:1.25; }
+ .mobile-soundtrack .song-artist { font-size:14px; line-height:1.4; }
 }
