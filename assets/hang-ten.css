@@ -1,0 +1,127 @@
+/* Approved Hang Ten editorial layout. Scoped to this page. */
+.hang-ten-page .hang-ten-hero-copy h1 { font-size:6.15cqw; font-weight:700; line-height:.91; letter-spacing:-.15cqw; }
+.hang-ten-page .hang-ten-volume { margin-bottom:2.2cqw; letter-spacing:.09em; font-size:.9cqw; }
+.hang-ten-page .hang-ten-orange-rule { width:3.1cqw; height:.12cqw; margin:1.75cqw 0 1.55cqw; }
+.hang-ten-city { display:block; font-size:1.65cqw; font-style:italic; font-weight:600; letter-spacing:-.025em; line-height:1.2; }
+.hang-ten-trip-dates { display:block; font-size:1.02cqw; font-weight:400; letter-spacing:.025em; margin-top:.55cqw; }
+.hang-ten-page .hang-ten-tagline { font-size:1.05cqw; font-weight:400; font-style:normal; margin-top:1.35cqw; }
+.hang-ten-page .hang-ten-section-title { font-size:2cqw; font-family:'Source Serif 4',serif; font-weight:600; letter-spacing:-.035em; line-height:1.1; }
+.hang-ten-page .hang-ten-timeline { height:calc(100% - 5.1cqw); }
+.hang-ten-page .hang-ten-day { grid-template-columns:3.2cqw .8cqw 1fr; column-gap:.8cqw; }
+.hang-ten-page .hang-ten-date { gap:.25cqw; padding-top:.05cqw; }
+.hang-ten-page .hang-ten-date strong { font-size:.72cqw; font-weight:600; letter-spacing:.12em; color:var(--navy); }
+.hang-ten-page .hang-ten-date span { font-size:2.05cqw; font-weight:400; line-height:1; letter-spacing:-.05em; color:var(--orange); }
+.hang-ten-page .hang-ten-dot-line::after { background:#173b5b38; width:.06cqw; min-width:0; top:.6cqw; bottom:-.4cqw; }
+.hang-ten-page .hang-ten-dot-line i { width:.38cqw; height:.38cqw; margin-top:.28cqw; }
+.hang-ten-page .hang-ten-day-copy h3 { font-size:1.26cqw; font-weight:600; letter-spacing:-.02em; line-height:1.14; margin-bottom:.45cqw; }
+.hang-ten-page .hang-ten-day-copy p { font-size:.97cqw; line-height:1.45; }
+.hang-ten-page .hang-ten-side-column .hang-ten-section-title { font-size:1.7cqw; font-style:italic; }
+.hang-ten-page .hang-ten-side-column .hang-ten-title-wave { display:none; }
+.hang-ten-page .hang-ten-lemons-frame { top:3.2cqw; }
+.hang-ten-page .hang-ten-lemons { width:16cqw; transform:none; }
+.hang-ten-page .hang-ten-spotify { top:15.25cqw; width:auto; justify-content:flex-start; gap:.65cqw; padding:.35cqw 0; background:none; color:var(--navy); border-radius:0; font-size:1.02cqw; font-weight:400; letter-spacing:0; }
+.hang-ten-page .hang-ten-spotify svg { width:2.2cqw; height:2.2cqw; color:var(--orange); }
+.hang-ten-page .hang-ten-spotify span { text-decoration:underline; text-decoration-thickness:.05cqw; text-underline-offset:.3cqw; }
+.hang-ten-page .hang-ten-spotify:hover { box-shadow:none; transform:none; color:var(--orange); }
+.hang-ten-page .hang-ten-good-to-know { top:22.1cqw; }
+.hang-ten-page .hang-ten-good-to-know ul { padding-left:1.1cqw; margin-top:1.4cqw; font-size:1.03cqw; line-height:1.55; }
+.hang-ten-page .hang-ten-good-to-know li { margin-bottom:.65cqw; padding-left:.15cqw; }
+.hang-ten-page .hang-ten-place-card { grid-template-columns:45% 1fr; gap:1cqw; }
+.hang-ten-page .hang-ten-place-art { width:14.6cqw; }
+.hang-ten-page .hang-ten-place-copy .hang-ten-section-title { font-size:1.6cqw; font-style:italic; }
+.hang-ten-page .hang-ten-place-copy p { font-size:.96cqw; line-height:1.46; }
+@media(min-width:1000px) {
+ .hang-ten-page .hang-ten-page-hero,.hang-ten-page .hang-ten-place-card { width:36cqw; }
+ .hang-ten-page .hang-ten-plan-card { left:41cqw; width:34cqw; }
+ .hang-ten-page .hang-ten-side-column { left:77cqw; width:19cqw; }
+ .hang-ten-page .hang-ten-lemons-frame { left:0; width:19cqw; }
+ .hang-ten-page .hang-ten-whale-scene { left:18.2cqw; }
+ .hang-ten-page .hang-ten-hero-sun-art { left:27.3cqw; width:7.3cqw; }
+}
+@media(max-width:999px) {
+ .hang-ten-page .hang-ten-hero-copy h1 { font-size:clamp(68px,13vw,100px); letter-spacing:-2px; }
+ .hang-ten-page .hang-ten-volume { font-size:12px; margin-bottom:24px; }
+ .hang-ten-page .hang-ten-orange-rule { width:42px; height:1.5px; margin:20px 0 18px; }
+ .hang-ten-city { font-size:24px; }
+ .hang-ten-trip-dates { font-size:15px; margin-top:7px; }
+ .hang-ten-page .hang-ten-tagline { font-size:15px; margin-top:16px; }
+ .hang-ten-page .hang-ten-section-title { font-size:28px; }
+ .hang-ten-page .hang-ten-timeline { height:auto; }
+ .hang-ten-page .hang-ten-day { grid-template-columns:40px 10px 1fr; column-gap:12px; }
+ .hang-ten-page .hang-ten-date { gap:5px; }
+ .hang-ten-page .hang-ten-date strong { font-size:10px; }
+ .hang-ten-page .hang-ten-date span { font-size:30px; }
+ .hang-ten-page .hang-ten-dot-line i { width:5px; height:5px; margin-top:5px; }
+ .hang-ten-page .hang-ten-dot-line::after { top:8px; bottom:-5px; width:1px; }
+ .hang-ten-page .hang-ten-day-copy h3 { font-size:19px; margin-bottom:7px; }
+ .hang-ten-page .hang-ten-day-copy p { font-size:16px; }
+ .hang-ten-page .hang-ten-side-column .hang-ten-section-title { font-size:26px; }
+ .hang-ten-page .hang-ten-lemons-frame { top:auto; margin-top:22px; }
+ .hang-ten-page .hang-ten-lemons { width:min(65%,260px); }
+ .hang-ten-page .hang-ten-spotify { top:auto; width:fit-content; margin:0 auto; font-size:17px; gap:10px; padding:6px 0; }
+ .hang-ten-page .hang-ten-spotify svg { width:30px; height:30px; }
+ .hang-ten-page .hang-ten-spotify span { text-decoration-thickness:1px; text-underline-offset:4px; }
+ .hang-ten-page .hang-ten-good-to-know { top:auto; margin-top:36px; }
+ .hang-ten-page .hang-ten-good-to-know ul { font-size:16px; margin-top:20px; padding-left:18px; }
+ .hang-ten-page .hang-ten-good-to-know li { margin-bottom:10px; }
+ .hang-ten-page .hang-ten-place-card { grid-template-columns:1fr; }
+ .hang-ten-page .hang-ten-place-art { width:min(80%,260px); }
+ .hang-ten-page .hang-ten-place-copy .hang-ten-section-title { font-size:26px; }
+ .hang-ten-page .hang-ten-place-copy p { font-size:16px; }
+}
+
+/* Consistent section headings and a single centered sidebar composition. */
+.hang-ten-page .hang-ten-section-title,
+.hang-ten-page .hang-ten-side-column .hang-ten-section-title,
+.hang-ten-page .hang-ten-place-copy .hang-ten-section-title {
+ font-family:'Source Serif 4',serif;
+ font-size:1.7cqw; font-weight:600; font-style:italic;
+ line-height:1.1; letter-spacing:-.035em;
+}
+.hang-ten-page .hang-ten-side-column {
+ top:8.985cqw; display:flex; flex-direction:column; gap:3.1cqw;
+ height:auto; text-align:center;
+}
+.hang-ten-page .hang-ten-soundtrack,
+.hang-ten-page .hang-ten-good-to-know {
+ position:static; width:100%; margin:0; min-height:0;
+ display:flex; flex-direction:column; align-items:center;
+}
+.hang-ten-page .hang-ten-lemons-frame {
+ position:relative; top:auto; left:auto; width:100%;
+ margin:1.8cqw 0 .65cqw;
+}
+.hang-ten-page .hang-ten-lemons { width:16cqw; transform:translateX(-1.6cqw); }
+.hang-ten-page .hang-ten-spotify {
+ position:static; top:auto; left:auto; width:fit-content;
+ margin:0 auto; padding:.35cqw 0; justify-content:center;
+}
+.hang-ten-page .hang-ten-good-to-know ul {
+ width:100%; margin:1.35cqw 0 0; padding-left:1.05cqw;
+ text-align:left; font-size:1cqw; line-height:1.6;
+}
+.hang-ten-page .hang-ten-good-to-know li { margin-bottom:.6cqw; padding-left:.1cqw; }
+.hang-ten-page .hang-ten-good-to-know .hang-ten-shaka {
+ flex:none; margin:1.2cqw auto 0; width:6.9255cqw;
+}
+@media(max-width:999px) {
+ .hang-ten-page .hang-ten-section-title,
+ .hang-ten-page .hang-ten-side-column .hang-ten-section-title,
+ .hang-ten-page .hang-ten-place-copy .hang-ten-section-title { font-size:26px; }
+ .hang-ten-page .hang-ten-side-column { top:auto; gap:40px; }
+ .hang-ten-page .hang-ten-lemons-frame { margin:24px 0 12px; }
+ .hang-ten-page .hang-ten-lemons { width:min(75%,260px); transform:translateX(-22px); }
+ .hang-ten-page .hang-ten-spotify { padding:6px 0; }
+ .hang-ten-page .hang-ten-good-to-know ul { width:fit-content; max-width:100%; font-size:16px; margin-top:20px; padding-left:18px; }
+ .hang-ten-page .hang-ten-good-to-know li { margin-bottom:10px; }
+ .hang-ten-page .hang-ten-good-to-know .hang-ten-shaka { width:65px; margin:18px auto 0; }
+}
+
+/* Optical centering of the notes; a little more space above the hand. */
+@media(min-width:1000px) {
+ .hang-ten-page .hang-ten-good-to-know ul { transform:translateX(1.6cqw); }
+ .hang-ten-page .hang-ten-good-to-know .hang-ten-shaka { margin-top:3.35cqw; }
+}
+@media(max-width:999px) {
+ .hang-ten-page .hang-ten-good-to-know .hang-ten-shaka { margin-top:44px; }
+}
