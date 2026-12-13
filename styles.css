@@ -1917,3 +1917,129 @@ a {
     padding: 0;
   }
 }
+
+/* Center the navigation on the same line as the celebration wordmark. */
+@media (min-width: 1000px) {
+  .event-page-nav {
+    top: 50%;
+    transform: translateY(-50%);
+  }
+}
+
+/* Fit all seven destinations beside the shared wordmark. */
+@media (min-width: 1000px) {
+  .event-page-nav {
+    left: auto;
+    right: 0;
+    gap: 1.3cqw;
+  }
+  .event-page-nav a {
+    font-size: .95cqw;
+  }
+}
+
+/* Hang Ten: typography and motion polish, scoped to this page. */
+.hang-ten-page .hang-ten-plan-card,
+.hang-ten-page .hang-ten-place-card { border-width:.085cqw; }
+.hang-ten-page .hang-ten-day-copy p { font-size:.96cqw; font-weight:400; line-height:1.38; }
+.hang-ten-page .hang-ten-day-copy h3 { line-height:1.15; margin-bottom:.35cqw; }
+.hang-ten-page .hang-ten-place-copy p { font-weight:400; font-size:.94cqw; line-height:1.45; }
+.hang-ten-page .hang-ten-side-column { top:9.02cqw; }
+.hang-ten-page .hang-ten-good-to-know { top:22.4cqw; }
+.hang-ten-page .hang-ten-good-to-know ul { font-weight:400; }
+.hang-ten-page .hang-ten-spotify {
+  display:flex; align-items:center; justify-content:center; gap:.7cqw;
+  padding:.8cqw 1cqw; border-radius:1.2cqw; background:var(--ht-navy);
+  font:600 .88cqw/1.2 'Source Serif 4',Georgia,serif; letter-spacing:.07em;
+  transition:transform 300ms ease,box-shadow 300ms ease;
+}
+.hang-ten-page .hang-ten-spotify svg { width:1.6cqw; height:1.6cqw; flex:none; }
+.hang-ten-page .hang-ten-spotify:hover { transform:translateY(-2px); box-shadow:0 4px 9px #173b5b1c; }
+.hang-ten-page .hang-ten-spotify:focus-visible { outline:2px solid var(--ht-orange); outline-offset:4px; }
+.hang-ten-whale-scene { position:absolute; left:20.64cqw; top:11.77cqw; width:18.026cqw; z-index:2; }
+.hang-ten-page .hang-ten-hero-art { position:static; width:100%; animation:none; }
+.hang-ten-whale-splash { position:absolute; inset:0; width:100%; height:100%; overflow:visible; pointer-events:none; fill:var(--ht-navy); }
+.hang-ten-page .hang-ten-shaka { transform-origin:52% 84%; animation:shaka-easy-wave 6.4s cubic-bezier(.45,0,.55,1) infinite; }
+@keyframes shaka-easy-wave {
+  0%,35%,100% { transform:rotate(-3deg); }
+  49% { transform:rotate(9deg); }
+  63% { transform:rotate(-7deg); }
+  77% { transform:rotate(5deg); }
+  91% { transform:rotate(-3deg); }
+}
+@media(max-width:999px) {
+  .hang-ten-page .event-page-nav { flex-wrap:wrap; overflow:visible; gap:20px 22px; padding-bottom:12px; }
+  .hang-ten-page .event-page-nav a { flex:none; }
+  .hang-ten-page .hang-ten-shell { display:flex; flex-direction:column; gap:26px; }
+  .hang-ten-page .hang-ten-page-hero { order:0; min-height:0; height:400px; }
+  .hang-ten-page .hang-ten-place-card { order:1; margin:0; }
+  .hang-ten-page .hang-ten-info-grid { order:2; margin:0; gap:32px; }
+  .hang-ten-page .hang-ten-hero-copy { width:100%; padding:30px 26px; }
+  .hang-ten-page .hang-ten-hero-copy h1 { font-size:clamp(64px,13vw,100px); }
+  .hang-ten-page .hang-ten-location { font-size:15px; }
+  .hang-ten-page .hang-ten-tagline { font-size:17px; }
+  .hang-ten-page .hang-ten-hero-sun-art { left:auto; right:20px; top:24px; width:72px; }
+  .hang-ten-page .hang-ten-whale-scene { left:auto; right:-4px; top:auto; bottom:18px; width:46%; }
+  .hang-ten-page .hang-ten-plan-card { padding:26px 20px; min-height:0; border-width:1.25px; }
+  .hang-ten-page .hang-ten-place-card { border-width:1.25px; }
+  .hang-ten-page .hang-ten-day { height:auto; min-height:0; grid-template-columns:48px 12px 1fr; column-gap:10px; padding-bottom:26px; }
+  .hang-ten-page .hang-ten-day.last { padding-bottom:0; }
+  .hang-ten-page .hang-ten-timeline { grid-template-rows:none; grid-auto-rows:auto; }
+  .hang-ten-page .hang-ten-date { font-size:12px; line-height:1.25; }
+  .hang-ten-page .hang-ten-day-copy h3 { font-size:16px; margin-bottom:6px; }
+  .hang-ten-page .hang-ten-day-copy p { font-size:16px; line-height:1.45; }
+  .hang-ten-page .hang-ten-dot-line::after { bottom:-26px; width:1px; }
+  .hang-ten-page .hang-ten-place-copy p { font-size:16px; line-height:1.5; }
+  .hang-ten-page .hang-ten-side-column { top:auto; min-height:0; }
+  .hang-ten-page .hang-ten-good-to-know { top:auto; margin-top:32px; min-height:0; }
+  .hang-ten-page .hang-ten-spotify { font-size:14px; gap:10px; padding:13px 18px; border-radius:16px; }
+  .hang-ten-page .hang-ten-spotify svg { width:23px; height:23px; }
+  .hang-ten-page .hang-ten-shaka { position:relative; display:block; left:auto; top:auto; right:auto; bottom:auto; margin:-40px 30px 24px auto; width:64.98px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .hang-ten-page .hang-ten-whale-splash { display:none; }
+  .hang-ten-page .hang-ten-shaka { animation:none; }
+  .hang-ten-page .hang-ten-spotify { transition:none; }
+}
+
+/* Anchor the shaka to the center of its information section. */
+.hang-ten-page .hang-ten-good-to-know .hang-ten-shaka {
+  position:relative;
+  left:auto; right:auto; top:auto; bottom:auto;
+  display:block;
+  width:6.9255cqw;
+  margin:2cqw auto 0;
+}
+@media(max-width:999px) {
+  .hang-ten-page .hang-ten-good-to-know .hang-ten-shaka {
+    width:64.98px;
+    margin:28px auto 0;
+  }
+}
+
+/* Desktop columns occupy the header's 93cqw span, with two equal gutters. */
+@media(min-width:1000px) {
+  .hang-ten-page .hang-ten-plan-card {
+    left:43.55cqw;
+    width:34.964cqw;
+  }
+  .hang-ten-page .hang-ten-side-column {
+    left:80.514cqw;
+    right:auto;
+    width:15.486cqw;
+    text-align:left;
+  }
+  .hang-ten-page .hang-ten-lemons-frame,
+  .hang-ten-page .hang-ten-spotify {
+    left:0;
+    width:15.486cqw;
+  }
+}
+
+/* Optical centering of the lemon artwork; a little less space above the shaka. */
+.hang-ten-page .hang-ten-lemons { transform:translateX(-.85cqw); }
+.hang-ten-page .hang-ten-good-to-know .hang-ten-shaka { margin-top:.85cqw; }
+@media(max-width:999px) {
+  .hang-ten-page .hang-ten-lemons { transform:translateX(-8px); }
+  .hang-ten-page .hang-ten-good-to-know .hang-ten-shaka { margin-top:14px; }
+}

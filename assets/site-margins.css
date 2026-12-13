@@ -167,3 +167,80 @@
   }
   .home-page .event-card:hover::before { opacity:1; }
 }
+
+/* Homepage polish: quieter navigation and more room for the printed artwork. */
+.home-page .menu a:nth-child(n+5) { font-size:.85em; color:var(--navy); }
+.home-page .menu a:nth-child(5) { margin-top:12px; }
+.home-page .menu a:hover,
+.home-page .menu a:focus-visible { color:var(--orange); }
+.home-page .celebrations .event-card {
+  border-width:1.5px;
+  box-shadow:0 2px 5px #173b5b08;
+  transition:transform 550ms cubic-bezier(.22,1,.36,1),box-shadow 550ms ease;
+}
+.home-page .event-card::after { opacity:.035; }
+.home-page .event-card.just-us-card .just-us-scene { max-width:300px!important; top:20%!important; }
+.home-page .event-card.with-family-card .with-family-scene { max-width:300px!important; top:25%!important; }
+.home-page .event-card.party-time-card .party-time-scene { max-width:260px!important; top:19%!important; }
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .home-page .event-card:hover,
+  .home-page .event-card:nth-child(even):hover {
+    transform:perspective(1000px) translateY(-5px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));
+    box-shadow:0 10px 20px #173b5b1c,0 2px 4px #173b5b0a;
+  }
+  .home-page .event-card::before { transition:opacity 550ms ease; }
+  .home-page .event-card .just-us-clink-burst { animation-duration:4s!important; }
+  .home-page .event-card :is(.wf-whole,.wf-bite) { animation-duration:6s!important; }
+  .home-page .event-card :is(.party-inner-turn,.party-tiles-a,.party-tiles-b) { animation-duration:6.4s!important; }
+  .home-page .event-card .party-sparkles { animation-duration:3.2s!important; }
+  .home-page .event-card .splash-svg { opacity:.45; transition:opacity 550ms ease; }
+  .home-page .event-card:hover .splash-svg { opacity:1; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .home-page .celebrations .event-card { transition:none; }
+  .home-page .celebrations .event-card:hover { transform:none; }
+}
+
+/* All four cards share a 3.6-second phrase followed by 4.4 seconds of rest. */
+.home-page .celebrations .event-card :is(.just-us-clink-burst,.wf-whole,.wf-bite,.party-inner-turn,.party-tiles-a,.party-tiles-b,.party-sparkles) {
+  animation-duration:3.6s!important;
+  animation-play-state:running!important;
+}
+.home-page .celebrations .event-card:not(.is-performing) :is(.just-us-clink-burst,.wf-whole,.wf-bite,.party-inner-turn,.party-tiles-a,.party-tiles-b,.party-sparkles) { animation:none!important; }
+.home-page .celebrations .event-card:not(.is-performing) .just-us-clink-burst { opacity:0; }
+.home-page .celebrations .event-card:not(.is-performing) .wf-whole { opacity:1; }
+.home-page .celebrations .event-card:not(.is-performing) .wf-bite { opacity:0; }
+.home-page .celebrations .event-card .splash-svg { opacity:0; transition:opacity 450ms ease; }
+.home-page .celebrations .event-card.is-performing .splash-svg { opacity:1; }
+.home-page .celebrations .event-card .party-inner-turn { animation-name:home-disco-phrase!important; }
+.home-page .celebrations .event-card .party-tiles-b { opacity:0; animation-name:home-disco-tiles!important; }
+.home-page .celebrations .event-card .party-sparkles { opacity:.45; }
+@keyframes home-disco-phrase {
+  0%,100% { transform:translateX(0) scaleX(1); }
+  30% { transform:translateX(-8px) scaleX(.94); }
+  70% { transform:translateX(8px) scaleX(1.04); }
+}
+@keyframes home-disco-tiles {
+  0%,100% { opacity:0; }
+  50% { opacity:1; }
+}
+
+/* Each celebration uses its title ink for every text element. */
+.home-page .hang-ten-card { --card-ink:var(--navy); }
+.home-page .just-us-card { --card-ink:var(--cream); }
+.home-page .with-family-card { --card-ink:var(--yellow); }
+.home-page .party-time-card { --card-ink:var(--orange); }
+.home-page .celebrations .event-card .volume-label,
+.home-page .celebrations .event-card .event-card-copy :is(h2,p,small) {
+  color:var(--card-ink)!important;
+}
+
+/* Matching accent rules within each card, distinct from its text ink. */
+.home-page .hang-ten-card { --card-rule:var(--orange); }
+.home-page .just-us-card { --card-rule:var(--navy); }
+.home-page .with-family-card { --card-rule:var(--orange); }
+.home-page .party-time-card { --card-rule:var(--yellow); }
+.home-page .celebrations .event-card .volume-label::after,
+.home-page .celebrations .event-card .event-card-copy p::after {
+  background:var(--card-rule)!important;
+}

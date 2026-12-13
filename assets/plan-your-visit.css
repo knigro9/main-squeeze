@@ -1,0 +1,91 @@
+.key-guide { padding: 24px 0 40px; }
+.key-heading h1 {
+  font: 400 clamp(44px, 6vw, 82px)/1 "DM Serif Display", Georgia, serif;
+  color: var(--orange);
+  letter-spacing: -.035em;
+}
+.key-heading p { font-size: 18px; margin-top: 12px; }
+.key-rack {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(16px, 4vw, 60px);
+  max-width: 940px;
+  margin: 24px auto 36px;
+}
+.key-tab {
+  min-width: 0;
+  padding: 8px 0 16px;
+  border: 0;
+  background: none;
+  color: var(--navy);
+  cursor: pointer;
+  transition: transform 500ms ease;
+}
+.illustrated-book {
+  display: block;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 390 / 510;
+  overflow: hidden;
+  mix-blend-mode: multiply;
+}
+.illustrated-book img {
+  position: absolute;
+  top: -39.2157%;
+  width: 454.8718%;
+  max-width: none;
+  height: auto;
+}
+.key-tab:hover { transform: translateY(-5px); }
+.key-tab[aria-selected="true"] { transform: translateY(9px); }
+.key-tab:focus-visible { outline: 2px solid var(--orange); outline-offset: 4px; }
+.key-label, .key-picks h2 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.key-picks { padding: 8px 0 0; }
+.key-picks-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 900px;
+  margin: auto;
+  gap: 48px;
+}
+.key-picks h3 {
+  font: italic 600 18px/1.2 "Source Serif 4", Georgia, serif;
+  color: #737b50;
+  margin-bottom: 10px;
+}
+.key-picks .place {
+  font: 400 clamp(25px, 2.8vw, 36px)/1.1 "DM Serif Display", Georgia, serif;
+  margin-bottom: 9px;
+}
+.venue-placeholder { border-bottom: 1px solid #173b5b40; padding-bottom: 2px; }
+.key-picks .note { font-size: 16px; line-height: 1.5; max-width: 25ch; }
+.durham-note { max-width: 540px; margin: 50px auto 0; text-align: center; }
+.durham-note p {
+  font: 400 16px/1.65 "Source Serif 4", Georgia, serif;
+  color: #737b50;
+}
+@keyframes picks-arrive {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.key-picks-grid.is-changing { animation: picks-arrive 400ms ease-out both; }
+@media (max-width: 650px) {
+  .key-rack { gap: 10px; margin-bottom: 30px; }
+  .key-picks-grid { gap: 20px; }
+  .key-picks .place { font-size: 23px; }
+  .key-picks .note { font-size: 14px; }
+  .durham-note { margin-top: 36px; text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .key-tab { transition: none; }
+  .key-picks-grid.is-changing { animation: none; }
+}
