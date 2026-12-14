@@ -21,13 +21,20 @@
   cursor: pointer;
   transition: transform 500ms ease;
 }
+.key-tab:nth-child(1) { --matchbook-backing: #aeb798; --matchbook-shadow: #173b5b35; }
+.key-tab:nth-child(2) { --matchbook-backing: #e9bd48; --matchbook-shadow: #173b5b35; }
+.key-tab:nth-child(3) { --matchbook-backing: #d58a70; --matchbook-shadow: #173b5b35; }
+.key-tab:nth-child(4) { --matchbook-backing: #bcc8c8; --matchbook-shadow: #173b5b35; }
 .illustrated-book {
   display: block;
   position: relative;
   width: 100%;
   aspect-ratio: 390 / 510;
   overflow: hidden;
-  mix-blend-mode: multiply;
+  isolation: isolate;
+  background: var(--matchbook-backing, #dedfbf);
+  border: 1px solid #173b5b66;
+  box-shadow: 5px 6px 0 var(--matchbook-shadow, #173b5b35);
 }
 .illustrated-book img {
   position: absolute;
