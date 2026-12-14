@@ -249,3 +249,43 @@ details[open] p {
     margin-top: 10px;
   }
 }
+
+/* Give the illustration more room and keep the fund rows light. */
+.registry-spread .turntable {
+  width: min(100%, 240px);
+}
+.fund-card {
+  padding: 10px 0 0;
+  border: 0;
+  border-top: 1px solid #aaa18f;
+}
+.fund-card h2 {
+  font-size: clamp(23px, 3vw, 36px);
+  margin-bottom: 4px;
+}
+.fund-card p {
+  margin-bottom: 6px;
+}
+@media (max-width: 720px) {
+  .registry-spread .turntable {
+    width: min(100%, 168px);
+  }
+  .fund-card p {
+    font-size: 15px;
+    line-height: 1.25;
+  }
+}
+@media (max-width: 720px) and (max-height: 740px) {
+  .generosity-page main {
+    padding-top: 22px;
+  }
+  .generosity-page h1 {
+    margin-inline-end: 137px;
+  }
+  .generosity-page .registry-spread {
+    margin-top: 66px;
+  }
+  .registry-spread .turntable {
+    width: 136px;
+  }
+}
