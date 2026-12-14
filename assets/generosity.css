@@ -174,3 +174,54 @@ details[open] p {
     width: 100%;
   }
 }
+
+/* Keep the full registry in view on common screen sizes. */
+.generosity-page main {
+  padding-block: clamp(16px, 3vh, 32px);
+}
+.generosity-page h1 {
+  font-size: clamp(44px, 7vw, 84px);
+}
+.generosity-page .registry-spread {
+  margin-top: 12px;
+}
+.registry-spread .turntable {
+  width: min(100%, 150px);
+  margin-bottom: 14px;
+}
+.fund-card {
+  padding: clamp(14px, 2vw, 24px);
+}
+.fund-card h2 {
+  font-size: clamp(26px, 3vw, 40px);
+}
+.fund-card p {
+  font-size: clamp(16px, 1.6vw, 20px);
+  line-height: 1.35;
+  margin-bottom: 10px;
+}
+.registry-spread .other-gifts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 16px;
+  margin-top: 14px;
+  padding-top: 10px;
+}
+.other-gifts h3,
+.other-gifts .item {
+  margin: 0;
+}
+.other-gifts .item small {
+  display: inline;
+  margin-left: 0.45em;
+}
+@media (max-width: 720px) {
+  .registry-spread .turntable {
+    width: min(100%, 105px);
+    margin-bottom: 10px;
+  }
+  .fund-grid {
+    gap: 10px;
+  }
+}
