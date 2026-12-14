@@ -289,3 +289,23 @@ details[open] p {
     width: 136px;
   }
 }
+
+@media (min-width: 721px) {
+  .registry-spread {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    column-gap: clamp(24px, 5vw, 64px);
+    align-items: center;
+  }
+  .registry-spread .turntable {
+    width: min(100%, 360px);
+    margin: 0;
+  }
+  .fund-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .registry-spread .other-gifts {
+    grid-column: 2;
+  }
+}
