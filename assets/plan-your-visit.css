@@ -42,6 +42,7 @@
   width: 454.8718%;
   max-width: none;
   height: auto;
+  mix-blend-mode: multiply;
 }
 .key-tab:hover { transform: translateY(-5px); }
 .key-tab[aria-selected="true"] { transform: translateY(9px); }
