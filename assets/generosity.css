@@ -106,3 +106,71 @@ details[open] p {
   .vinyl-spin { animation: none; }
   .moving-vinyl { display: none; }
 }
+
+/* Registry layout */
+.registry-spread {
+  max-width: 64rem;
+  margin-top: clamp(24px, 5vw, 60px);
+}
+.registry-spread .turntable {
+  display: block;
+  width: min(100%, 250px);
+  height: auto;
+  margin: 0 auto clamp(18px, 3vw, 36px);
+}
+.fund-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 3vw, 32px);
+}
+.fund-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(18px, 3vw, 34px);
+  border: 1px solid #aaa18f;
+}
+.fund-card h2 {
+  font-size: clamp(29px, 3.5vw, 46px);
+}
+.fund-card .fund-goal {
+  margin-top: auto;
+  font-weight: 700;
+}
+.fund-card .fund-button {
+  box-sizing: border-box;
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 18px;
+  background: #173b5b;
+  color: #f7efdf;
+  font: 700 1rem/1.3 "Source Serif 4", Georgia, serif;
+  text-align: center;
+  text-decoration: none;
+}
+.fund-card .fund-button:hover {
+  background: #245477;
+}
+.fund-card .fund-button:focus-visible {
+  outline: 2px solid #173b5b;
+  outline-offset: 4px;
+}
+.registry-spread .other-gifts {
+  margin-top: 28px;
+  padding: 16px 0 0;
+  border: 0;
+  border-top: 1px solid #aaa18f;
+}
+@media (max-width: 720px) {
+  .registry-spread .turntable {
+    width: min(100%, 175px);
+  }
+  .fund-grid {
+    grid-template-columns: 1fr;
+  }
+  .fund-card .fund-button {
+    width: 100%;
+  }
+}
