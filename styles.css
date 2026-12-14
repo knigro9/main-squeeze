@@ -2045,7 +2045,8 @@ a {
 }
 
 /* RSVP lives beneath With Family in the celebration navigation. */
-.event-page-nav .nav-with-family {
+.event-page-nav .nav-with-family,
+.event-page-nav .nav-with-party-time {
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -2070,7 +2071,9 @@ a {
   box-shadow: 4px 4px 0 var(--orange, #d9571c);
 }
 .event-page-nav .nav-with-family:hover .nav-submenu,
-.event-page-nav .nav-with-family:focus-within .nav-submenu {
+.event-page-nav .nav-with-family:focus-within .nav-submenu,
+.event-page-nav .nav-with-party-time:hover .nav-submenu,
+.event-page-nav .nav-with-party-time:focus-within .nav-submenu {
   display: block;
 }
 .event-page-nav .nav-submenu a {
@@ -2093,7 +2096,8 @@ a {
   background: #d9571c0d;
 }
 @media (max-width: 999px) {
-  .event-page-nav .nav-with-family {
+  .event-page-nav .nav-with-family,
+.event-page-nav .nav-with-party-time {
     flex-direction: column;
     align-items: flex-start;
     gap: 5px;
@@ -2115,7 +2119,8 @@ a {
     font-size: .68rem;
   }
 }
-.home-page .menu .menu-with-family {
+.home-page .menu .menu-with-family,
+.home-page .menu .menu-with-party-time {
   display: flex;
   flex-direction: column;
   gap: 8px;
