@@ -255,9 +255,8 @@ details[open] p {
   width: min(100%, 240px);
 }
 .fund-card {
-  padding: 10px 0 0;
-  border: 0;
-  border-top: 1px solid #aaa18f;
+  padding: 10px 12px;
+  border: 1px solid #aaa18f;
 }
 .fund-card h2 {
   font-size: clamp(23px, 3vw, 36px);
