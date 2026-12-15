@@ -338,3 +338,26 @@ details[open] p {
     margin-top: 24px;
   }
 }
+
+.registry-spread .fund-grid {
+  gap: clamp(16px, 2vw, 24px);
+}
+.registry-spread .other-gifts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding-top: 0;
+  border-top: 0;
+}
+.other-gifts .gift-option {
+  padding: 7px 10px;
+  background: #efe3cd;
+  font: 600 0.92rem/1.25 "Source Serif 4", Georgia, serif;
+}
+.gift-option strong,
+.gift-option span {
+  display: block;
+}
+.gift-option span {
+  font-weight: 400;
+}
