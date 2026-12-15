@@ -133,9 +133,8 @@ details[open] p {
 .fund-card h2 {
   font-size: clamp(29px, 3.5vw, 46px);
 }
-.fund-card .fund-goal {
+.fund-card .fund-button {
   margin-top: auto;
-  font-weight: 700;
 }
 .fund-card .fund-button {
   box-sizing: border-box;
@@ -311,7 +310,7 @@ details[open] p {
 
 .registry-spread .registry-note {
   max-width: 34rem;
-  margin: 14px 0 12px;
+  margin: clamp(22px, 3vw, 36px) 0 12px;
   font-size: clamp(15px, 1.45vw, 18px);
   line-height: 1.4;
 }
@@ -336,9 +335,6 @@ details[open] p {
 
 @media (min-width: 350px) and (max-width: 720px) and (max-height: 740px) {
   .registry-spread .registry-note {
-    margin-top: 16px;
-  }
-  .fund-card p:not(.fund-goal) {
-    display: none;
+    margin-top: 24px;
   }
 }
