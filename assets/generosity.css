@@ -308,3 +308,18 @@ details[open] p {
     grid-column: 2;
   }
 }
+
+.registry-spread .registry-note {
+  max-width: 34rem;
+  margin: 10px 0 14px;
+  font-size: clamp(15px, 1.45vw, 18px);
+  line-height: 1.4;
+}
+@media (max-width: 720px) and (max-height: 740px) {
+  .generosity-page .registry-spread {
+    margin-top: 10px;
+  }
+  .registry-spread .registry-note {
+    padding-inline-end: 128px;
+  }
+}
