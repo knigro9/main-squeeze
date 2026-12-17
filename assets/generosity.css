@@ -384,3 +384,18 @@ details[open] p {
     padding: 12px;
   }
 }
+
+.generosity-page h1 {
+  font-size: clamp(36px, 5.5vw, 64px);
+}
+@media (min-width: 721px) {
+  .generosity-page .registry-spread {
+    margin-top: 8px;
+    align-items: start;
+  }
+}
+@media (max-width: 720px) {
+  .registry-spread .registry-note {
+    margin-bottom: 4px;
+  }
+}
