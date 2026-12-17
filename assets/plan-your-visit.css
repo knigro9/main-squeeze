@@ -2,14 +2,15 @@
 .key-heading {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: clamp(32px, 5vw, 72px);
-  padding: 14px 0 22px;
+  gap: clamp(32px, 4vw, 56px);
+  min-height: 220px;
+  padding: 16px 0 22px;
   border-bottom: 1px solid var(--orange);
 }
 .key-heading-title {
-  flex: 1 1 auto;
+  flex: 1 1 600px;
   min-width: 0;
+  text-align: left;
 }
 .key-eyebrow {
   margin: 0 0 7px;
@@ -19,17 +20,19 @@
 }
 .key-heading h1 {
   margin: 0;
-  font: 400 clamp(44px, 6vw, 82px)/1 "DM Serif Display", Georgia, serif;
   color: var(--orange);
+  font: 400 clamp(44px, 5.4vw, 78px)/1 "DM Serif Display", Georgia, serif;
   letter-spacing: -.035em;
+  white-space: nowrap;
+  text-align: left;
 }
 .durham-intro {
-  flex: 0 1 540px;
-  width: 100%;
+  flex: 1 1 540px;
   max-width: 540px;
   margin: 0;
   color: var(--navy);
   font: 400 16px/1.5 "Source Serif 4", Georgia, serif;
+  text-align: left;
 }
 .key-rack {
   display: grid;
@@ -106,12 +109,12 @@
     align-items: flex-start;
     flex-direction: column;
     gap: 18px;
+    min-height: 0;
     padding-top: 8px;
   }
-  .durham-intro {
-    flex: none;
-    max-width: 68ch;
-  }
+  .key-heading-title { flex: none; width: 100%; }
+  .key-heading h1 { white-space: normal; }
+  .durham-intro { flex: none; width: 100%; max-width: 68ch; }
 }
 @media (max-width: 650px) {
   .key-rack { gap: 10px; margin: 26px auto 30px; }
