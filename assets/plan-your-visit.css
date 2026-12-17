@@ -1,10 +1,10 @@
 .key-guide { padding: 24px 0 40px; }
 .key-heading {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(280px, 380px);
+  grid-template-columns: minmax(0, 1fr) minmax(440px, 520px);
   grid-template-rows: auto auto;
   align-items: end;
-  column-gap: clamp(24px, 5vw, 80px);
+  column-gap: clamp(32px, 5vw, 72px);
   padding: 14px 0 22px;
   border-bottom: 1px solid var(--orange);
 }
@@ -28,10 +28,10 @@
   grid-column: 2;
   grid-row: 1 / 3;
   align-self: center;
-  max-width: 40ch;
+  max-width: 58ch;
   margin: 0;
   color: var(--navy);
-  font: 400 16px/1.55 "Source Serif 4", Georgia, serif;
+  font: 400 16px/1.5 "Source Serif 4", Georgia, serif;
 }
 .key-rack {
   display: grid;
@@ -49,20 +49,15 @@
   cursor: pointer;
   transition: transform 500ms ease;
 }
-.key-tab:nth-child(1) { --matchbook-backing: #aeb798; --matchbook-shadow: #173b5b35; }
-.key-tab:nth-child(2) { --matchbook-backing: #e9bd48; --matchbook-shadow: #173b5b35; }
-.key-tab:nth-child(3) { --matchbook-backing: #d58a70; --matchbook-shadow: #173b5b35; }
-.key-tab:nth-child(4) { --matchbook-backing: #bcc8c8; --matchbook-shadow: #173b5b35; }
 .illustrated-book {
   display: block;
   position: relative;
   width: 100%;
   aspect-ratio: 390 / 510;
-  overflow: hidden;
-  isolation: isolate;
-  background: var(--matchbook-backing, #dedfbf);
-  border: 1px solid #173b5b66;
-  box-shadow: 5px 6px 0 var(--matchbook-shadow, #173b5b35);
+  overflow: visible;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
 }
 .illustrated-book img {
   position: absolute;
@@ -70,7 +65,6 @@
   width: 454.8718%;
   max-width: none;
   height: auto;
-  mix-blend-mode: multiply;
 }
 .key-tab:hover { transform: translateY(-5px); }
 .key-tab[aria-selected="true"] { transform: translateY(9px); }
@@ -109,7 +103,7 @@
   to { opacity: 1; transform: translateY(0); }
 }
 .key-picks-grid.is-changing { animation: picks-arrive 400ms ease-out both; }
-@media (max-width: 650px) {
+@media (max-width: 900px) {
   .key-heading {
     grid-template-columns: 1fr;
     grid-template-rows: auto auto auto;
@@ -121,9 +115,11 @@
   .durham-intro {
     grid-column: 1;
     grid-row: 3;
-    max-width: none;
+    max-width: 68ch;
     margin-top: 18px;
   }
+}
+@media (max-width: 650px) {
   .key-rack { gap: 10px; margin: 26px auto 30px; }
   .key-picks-grid { gap: 20px; }
   .key-picks .place { font-size: 23px; }
