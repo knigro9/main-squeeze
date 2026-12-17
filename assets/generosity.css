@@ -361,3 +361,26 @@ details[open] p {
 .gift-option span {
   font-weight: 400;
 }
+
+.registry-spread .fund-card {
+  padding: clamp(14px, 1.65vw, 22px);
+}
+.registry-spread .fund-card h2 {
+  margin-bottom: 6px;
+}
+.registry-spread .fund-card p {
+  margin-bottom: 12px;
+}
+.registry-spread .other-gifts {
+  margin-top: 16px;
+}
+@media (min-width: 721px) {
+  .registry-spread .fund-grid {
+    grid-auto-rows: 1fr;
+  }
+}
+@media (max-width: 720px) {
+  .registry-spread .fund-card {
+    padding: 12px;
+  }
+}
