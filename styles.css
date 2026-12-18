@@ -2043,3 +2043,91 @@ a {
   .hang-ten-page .hang-ten-lemons { transform:translateX(-8px); }
   .hang-ten-page .hang-ten-good-to-know .hang-ten-shaka { margin-top:14px; }
 }
+
+/* RSVP lives beneath With Family in the celebration navigation. */
+.event-page-nav .nav-with-family {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: .3em;
+}
+.event-page-nav .nav-caret {
+  color: var(--ht-orange, var(--orange));
+  font-size: .78em;
+  line-height: 1;
+  transform: translateY(-.12em);
+}
+.event-page-nav .nav-submenu {
+  display: none;
+  position: absolute;
+  z-index: 1000;
+  top: 100%;
+  left: 0;
+  min-width: 100%;
+  padding: 7px 0;
+  background: var(--cream, #f7efdf);
+  border: 1px solid var(--navy, #173b5b);
+  box-shadow: 4px 4px 0 var(--orange, #d9571c);
+}
+.event-page-nav .nav-with-family:hover .nav-submenu,
+.event-page-nav .nav-with-family:focus-within .nav-submenu {
+  display: block;
+}
+.event-page-nav .nav-submenu a {
+  display: block;
+  position: static;
+  padding: 9px 14px;
+  color: var(--navy, #173b5b);
+  font-size: .82em;
+  text-align: left;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.event-page-nav .nav-submenu a::after {
+  display: none;
+}
+.event-page-nav .nav-submenu a:hover,
+.event-page-nav .nav-submenu a:focus-visible,
+.event-page-nav .nav-submenu a.active {
+  color: var(--orange, #d9571c);
+  background: #d9571c0d;
+}
+@media (max-width: 999px) {
+  .event-page-nav .nav-with-family {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+  }
+  .event-page-nav .nav-caret {
+    display: none;
+  }
+  .event-page-nav .nav-submenu {
+    display: block;
+    position: static;
+    min-width: 0;
+    padding: 0 0 0 10px;
+    border: 0;
+    border-left: 1px solid var(--orange, #d9571c);
+    box-shadow: none;
+  }
+  .event-page-nav .nav-submenu a {
+    padding: 0;
+    font-size: .68rem;
+  }
+}
+.home-page .menu .menu-with-family {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.home-page .menu .menu-subpage {
+  margin-left: 12px;
+  padding-left: 12px;
+  border-left: 1px solid var(--orange);
+  color: var(--olive);
+  font-size: .85em;
+}
+.home-page .menu .menu-subpage:hover,
+.home-page .menu .menu-subpage:focus-visible {
+  color: var(--orange);
+}
