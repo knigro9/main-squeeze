@@ -48,7 +48,7 @@
   background: none;
   color: var(--navy);
   cursor: pointer;
-  transition: transform 500ms ease;
+  transition: none;
 }
 .illustrated-book {
   display: block;
@@ -67,8 +67,41 @@
   max-width: none;
   height: auto;
 }
-.key-tab:hover { transform: translateY(-5px); }
-.key-tab[aria-selected="true"] { transform: translateY(9px); }
+.matchbook-overlay {
+  position: absolute;
+  z-index: 2;
+  display: block;
+}
+.matchbook-overlay svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.coffee-overlay {
+  left: 15%;
+  top: 43%;
+  width: 70%;
+  height: 43%;
+  background: #e7be45;
+}
+.food-overlay {
+  left: 3%;
+  top: 13%;
+  width: 27%;
+  height: 69%;
+  background: #a5b38f;
+}
+.town-overlay {
+  left: 25%;
+  top: 73%;
+  width: 50%;
+  height: 14%;
+  background: #f0efe4;
+}
+.key-tab:nth-child(1) { transform: rotate(-1.6deg) translateY(8px); }
+.key-tab:nth-child(2) { transform: rotate(1.1deg) translateY(-7px); }
+.key-tab:nth-child(3) { transform: rotate(-1deg) translateY(5px); }
+.key-tab:nth-child(4) { transform: rotate(1.4deg) translateY(-5px); }
 .key-tab:focus-visible { outline: 2px solid var(--orange); outline-offset: 4px; }
 .key-label, .key-picks h2 {
   position: absolute;
