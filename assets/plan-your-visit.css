@@ -35,6 +35,7 @@
   text-align: left;
 }
 .key-rack {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(16px, 4vw, 60px);
@@ -55,14 +56,14 @@
   position: relative;
   width: 100%;
   aspect-ratio: 390 / 510;
-  overflow: hidden;
+  overflow: visible;
   background: transparent;
   border: 0;
   box-shadow: none;
 }
 .illustrated-book img {
   position: absolute;
-  top: -33.5%;
+  top: -39.2157%;
   width: 454.8718%;
   max-width: none;
   height: auto;
@@ -78,24 +79,24 @@
   height: 100%;
 }
 .coffee-overlay {
-  left: 14%;
-  top: 28%;
-  width: 72%;
-  height: 50%;
+  left: 15.5%;
+  top: 50%;
+  width: 15%;
+  height: 24%;
   background: #e7be45;
 }
 .food-overlay {
-  left: 7%;
-  top: 15%;
-  width: 45%;
+  left: 55%;
+  top: 8%;
+  width: 8%;
   height: 55%;
   background: #a5b38f;
 }
 .town-overlay {
-  left: 30%;
-  top: 63%;
-  width: 40%;
-  height: 22%;
+  left: 83%;
+  top: 48%;
+  width: 10%;
+  height: 16%;
   background: #f0efe4;
 }
 
