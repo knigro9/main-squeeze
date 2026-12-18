@@ -408,15 +408,17 @@ details[open] p {
 @media (min-width: 721px) {
   .generosity-page .registry-spread {
     grid-template-areas:
-      "title gifts"
+      "title title"
       "art gifts";
-    grid-template-rows: auto 1fr;
-    row-gap: 24px;
+    row-gap: 32px;
     margin-top: 0;
   }
   .registry-spread > h1 { grid-area: title; }
   .registry-spread > .art { grid-area: art; }
   .registry-gifts { grid-area: gifts; }
+  .registry-spread .fund-card {
+    padding-block: 14px;
+  }
 }
 @media (max-width: 720px) {
   .registry-spread > h1 {
