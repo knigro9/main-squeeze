@@ -106,3 +106,386 @@ details[open] p {
   .vinyl-spin { animation: none; }
   .moving-vinyl { display: none; }
 }
+
+/* Registry layout */
+.registry-spread {
+  max-width: 64rem;
+  margin-top: clamp(24px, 5vw, 60px);
+}
+.registry-spread .turntable {
+  display: block;
+  width: min(100%, 250px);
+  height: auto;
+  margin: 0 auto clamp(18px, 3vw, 36px);
+}
+.fund-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 3vw, 32px);
+}
+.fund-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(18px, 3vw, 34px);
+  border: 1px solid #aaa18f;
+}
+.fund-card h2 {
+  font-size: clamp(29px, 3.5vw, 46px);
+}
+.fund-card .fund-button {
+  margin-top: auto;
+}
+.fund-card .fund-button {
+  box-sizing: border-box;
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 18px;
+  background: #173b5b;
+  color: #f7efdf;
+  font: 700 1rem/1.3 "Source Serif 4", Georgia, serif;
+  text-align: center;
+  text-decoration: none;
+}
+.fund-card .fund-button:hover {
+  background: #245477;
+}
+.fund-card .fund-button:focus-visible {
+  outline: 2px solid #173b5b;
+  outline-offset: 4px;
+}
+.registry-spread .other-gifts {
+  margin-top: 28px;
+  padding: 16px 0 0;
+  border: 0;
+  border-top: 1px solid #aaa18f;
+}
+@media (max-width: 720px) {
+  .registry-spread .turntable {
+    width: min(100%, 175px);
+  }
+  .fund-grid {
+    grid-template-columns: 1fr;
+  }
+  .fund-card .fund-button {
+    width: 100%;
+  }
+}
+
+/* Keep the full registry in view on common screen sizes. */
+.generosity-page main {
+  padding-block: clamp(16px, 3vh, 32px);
+}
+.generosity-page h1 {
+  font-size: clamp(44px, 7vw, 84px);
+}
+.generosity-page .registry-spread {
+  margin-top: 12px;
+}
+.registry-spread .turntable {
+  width: min(100%, 150px);
+  margin-bottom: 14px;
+}
+.fund-card {
+  padding: clamp(14px, 2vw, 24px);
+}
+.fund-card h2 {
+  font-size: clamp(26px, 3vw, 40px);
+}
+.fund-card p {
+  font-size: clamp(16px, 1.6vw, 20px);
+  line-height: 1.35;
+  margin-bottom: 10px;
+}
+.registry-spread .other-gifts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 16px;
+  margin-top: 14px;
+  padding-top: 10px;
+}
+.other-gifts h3,
+.other-gifts .item {
+  margin: 0;
+}
+.other-gifts .item small {
+  display: inline;
+  margin-left: 0.45em;
+}
+@media (max-width: 720px) {
+  .registry-spread .turntable {
+    width: min(100%, 105px);
+    margin-bottom: 10px;
+  }
+  .fund-grid {
+    gap: 10px;
+  }
+}
+
+@media (max-width: 720px) and (max-height: 740px) {
+  .generosity-page main {
+    position: relative;
+    padding-block: 10px;
+  }
+  .generosity-page h1 {
+    margin-inline-end: 76px;
+    font-size: clamp(36px, 10vw, 44px);
+  }
+  .registry-spread .turntable {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: 16px;
+    width: 64px;
+    margin: 0;
+  }
+  .fund-card {
+    padding: 12px;
+  }
+  .registry-spread .other-gifts {
+    margin-top: 10px;
+  }
+}
+
+/* Give the illustration more room and keep the fund rows light. */
+.registry-spread .turntable {
+  width: min(100%, 240px);
+}
+.fund-card {
+  padding: 10px 12px;
+  border: 1px solid #aaa18f;
+}
+.fund-card h2 {
+  font-size: clamp(23px, 3vw, 36px);
+  margin-bottom: 4px;
+}
+.fund-card p {
+  margin-bottom: 6px;
+}
+@media (max-width: 720px) {
+  .registry-spread .turntable {
+    width: min(100%, 168px);
+  }
+  .fund-card p {
+    font-size: 15px;
+    line-height: 1.25;
+  }
+}
+@media (max-width: 720px) and (max-height: 740px) {
+  .generosity-page main {
+    padding-top: 22px;
+  }
+  .generosity-page h1 {
+    margin-inline-end: 137px;
+  }
+  .generosity-page .registry-spread {
+    margin-top: 66px;
+  }
+  .registry-spread .turntable {
+    width: 136px;
+  }
+}
+
+@media (min-width: 721px) {
+  .registry-spread {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    column-gap: clamp(24px, 5vw, 64px);
+    align-items: center;
+  }
+  .registry-spread .turntable {
+    width: min(100%, 360px);
+    margin: 0;
+  }
+  .fund-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .registry-spread .other-gifts {
+    grid-column: 2;
+  }
+}
+
+.registry-spread .registry-note {
+  max-width: 34rem;
+  margin: clamp(22px, 3vw, 36px) 0 12px;
+  font-size: clamp(15px, 1.45vw, 18px);
+  line-height: 1.4;
+}
+
+@media (min-width: 350px) and (max-width: 720px) {
+  .fund-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .fund-card {
+    padding: 10px;
+  }
+  .fund-card h2 {
+    font-size: 20px;
+  }
+  .fund-card p {
+    font-size: 14px;
+  }
+  .fund-card .fund-button {
+    padding-inline: 6px;
+    font-size: 14px;
+    line-height: 1.15;
+  }
+}
+
+@media (min-width: 350px) and (max-width: 720px) and (max-height: 740px) {
+  .registry-spread .registry-note {
+    margin-top: 24px;
+  }
+}
+
+.registry-spread .fund-grid {
+  gap: clamp(16px, 2vw, 24px);
+}
+.registry-spread .other-gifts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding-top: 0;
+  border-top: 0;
+}
+.other-gifts .gift-option {
+  padding: 7px 10px;
+  background: #efe3cd;
+  font: 600 0.92rem/1.25 "Source Serif 4", Georgia, serif;
+}
+.gift-option strong,
+.gift-option span {
+  display: block;
+}
+.gift-option span {
+  font-weight: 400;
+}
+
+.registry-spread .fund-card {
+  padding: clamp(14px, 1.65vw, 22px);
+}
+.registry-spread .fund-card h2 {
+  margin-bottom: 6px;
+}
+.registry-spread .fund-card p {
+  margin-bottom: 12px;
+}
+.registry-spread .other-gifts {
+  margin-top: 16px;
+}
+@media (min-width: 721px) {
+  .registry-spread .fund-grid {
+    grid-auto-rows: 1fr;
+  }
+}
+@media (max-width: 720px) {
+  .registry-spread .fund-card {
+    padding: 12px;
+  }
+}
+
+.generosity-page h1 {
+  font-size: clamp(36px, 5.5vw, 64px);
+}
+@media (min-width: 721px) {
+  .generosity-page .registry-spread {
+    margin-top: 8px;
+    align-items: start;
+  }
+}
+@media (max-width: 720px) {
+  .registry-spread .registry-note {
+    margin-bottom: 4px;
+  }
+}
+
+.registry-spread .other-gifts > h3 {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 16px;
+}
+@media (min-width: 721px) {
+  .generosity-page .registry-spread {
+    grid-template-areas:
+      "title gifts"
+      "art gifts";
+    grid-template-rows: auto 1fr;
+    row-gap: 54px;
+    margin-top: 0;
+  }
+  .registry-spread > h1 { grid-area: title; }
+  .registry-spread > .art { grid-area: art; }
+  .registry-gifts {
+    grid-area: gifts;
+    margin-top: clamp(18px, 2vw, 28px);
+  }
+  .registry-spread .fund-card {
+    padding-block: 14px;
+  }
+}
+@media (max-width: 720px) {
+  .registry-spread > h1 {
+    margin-bottom: 12px;
+  }
+}
+@media (max-width: 720px) and (max-height: 740px) {
+  .generosity-page .registry-spread {
+    margin-top: 0;
+  }
+  .registry-spread > h1 {
+    margin-bottom: 66px;
+  }
+}
+
+@media (max-width: 720px) and (max-height: 740px) {
+  .registry-spread .fund-card {
+    padding: 8px;
+  }
+  .registry-spread .fund-card p {
+    margin-bottom: 6px;
+  }
+  .registry-spread .other-gifts {
+    margin-top: 10px;
+  }
+}
+
+@media (min-width: 350px) and (max-width: 720px) and (max-height: 740px) {
+  .registry-spread .registry-note {
+    line-height: 1.33;
+  }
+  .other-gifts .gift-option {
+    padding-block: 5px;
+  }
+}
+
+@media (min-width: 721px) and (max-height: 800px) {
+  .registry-spread .fund-grid {
+    gap: 14px;
+  }
+  .registry-spread .fund-card {
+    padding-block: 9px;
+  }
+  .registry-spread .fund-card p {
+    font-size: 18px;
+    margin-bottom: 8px;
+  }
+}
+
+@media (min-width: 350px) and (max-width: 720px) {
+  .fund-card--gift-card {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 720px) and (max-height: 740px) {
+  .registry-spread .fund-grid {
+    gap: 12px;
+  }
+  .registry-spread .fund-card {
+    padding-block: 6px;
+  }
+}

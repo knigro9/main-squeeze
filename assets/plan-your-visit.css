@@ -1,33 +1,72 @@
 .key-guide { padding: 24px 0 40px; }
-.key-heading h1 {
-  font: 400 clamp(44px, 6vw, 82px)/1 "DM Serif Display", Georgia, serif;
-  color: var(--orange);
-  letter-spacing: -.035em;
+.key-heading {
+  display: flex;
+  align-items: center;
+  gap: clamp(32px, 4vw, 56px);
+  min-height: 220px;
+  padding: 16px 0 22px;
+  border-bottom: 1px solid var(--orange);
 }
-.key-heading p { font-size: 18px; margin-top: 12px; }
+.key-heading-title {
+  flex: 1 1 600px;
+  min-width: 0;
+  text-align: left;
+}
+.key-eyebrow {
+  margin: 0 0 7px;
+  color: var(--navy);
+  font: italic 600 21px/1.2 "Source Serif 4", Georgia, serif;
+  letter-spacing: .045em;
+}
+.key-heading h1 {
+  margin: 0;
+  color: var(--orange);
+  font: 400 clamp(44px, 5.4vw, 78px)/1 "DM Serif Display", Georgia, serif;
+  letter-spacing: -.035em;
+  white-space: nowrap;
+  text-align: left;
+}
+.durham-intro {
+  flex: 1 1 540px;
+  max-width: 540px;
+  margin: 0;
+  color: var(--navy);
+  font: 400 16px/1.5 "Source Serif 4", Georgia, serif;
+  text-align: left;
+}
 .key-rack {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(16px, 4vw, 60px);
   max-width: 940px;
-  margin: 24px auto 36px;
+  margin: 32px auto 36px;
 }
 .key-tab {
+  --book-tilt: 0deg;
   min-width: 0;
   padding: 8px 0 16px;
   border: 0;
   background: none;
   color: var(--navy);
   cursor: pointer;
-  transition: transform 500ms ease;
 }
+.key-tab:nth-child(1) { --book-tilt: -1deg; }
+.key-tab:nth-child(2) { --book-tilt: .8deg; }
+.key-tab:nth-child(3) { --book-tilt: -.7deg; }
+.key-tab:nth-child(4) { --book-tilt: 1deg; }
 .illustrated-book {
   display: block;
   position: relative;
   width: 100%;
   aspect-ratio: 390 / 510;
   overflow: hidden;
-  mix-blend-mode: multiply;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  transform-origin: 50% 88%;
+  transition: transform 240ms ease;
+  will-change: transform;
 }
 .illustrated-book img {
   position: absolute;
@@ -36,8 +75,19 @@
   max-width: none;
   height: auto;
 }
-.key-tab:hover { transform: translateY(-5px); }
-.key-tab[aria-selected="true"] { transform: translateY(9px); }
+.key-tab:hover .illustrated-book,
+.key-tab:focus-visible .illustrated-book {
+  transform: translateY(-8px) rotate(var(--book-tilt));
+}
+@keyframes matchbook-pop {
+  0% { transform: translateY(0) rotate(0); }
+  45% { transform: translateY(-13px) rotate(var(--book-tilt)); }
+  72% { transform: translateY(-4px) rotate(0); }
+  100% { transform: translateY(0) rotate(0); }
+}
+.key-tab.just-selected .illustrated-book {
+  animation: matchbook-pop 520ms cubic-bezier(.2, .8, .25, 1);
+}
 .key-tab:focus-visible { outline: 2px solid var(--orange); outline-offset: 4px; }
 .key-label, .key-picks h2 {
   position: absolute;
@@ -68,24 +118,33 @@
 }
 .venue-placeholder { border-bottom: 1px solid #173b5b40; padding-bottom: 2px; }
 .key-picks .note { font-size: 16px; line-height: 1.5; max-width: 25ch; }
-.durham-note { max-width: 540px; margin: 50px auto 0; text-align: center; }
-.durham-note p {
-  font: 400 16px/1.65 "Source Serif 4", Georgia, serif;
-  color: #737b50;
-}
 @keyframes picks-arrive {
   from { opacity: 0; transform: translateY(4px); }
   to { opacity: 1; transform: translateY(0); }
 }
 .key-picks-grid.is-changing { animation: picks-arrive 400ms ease-out both; }
+@media (max-width: 900px) {
+  .key-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 18px;
+    min-height: 0;
+    padding-top: 8px;
+  }
+  .key-heading-title { flex: none; width: 100%; }
+  .key-heading h1 { white-space: normal; }
+  .durham-intro { flex: none; width: 100%; max-width: 68ch; }
+}
 @media (max-width: 650px) {
-  .key-rack { gap: 10px; margin-bottom: 30px; }
+  .key-rack { gap: 10px; margin: 26px auto 30px; }
   .key-picks-grid { gap: 20px; }
   .key-picks .place { font-size: 23px; }
   .key-picks .note { font-size: 14px; }
-  .durham-note { margin-top: 36px; text-align: left; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .key-tab { transition: none; }
+  .illustrated-book { transition: none; }
+  .key-tab:hover .illustrated-book,
+  .key-tab:focus-visible .illustrated-book { transform: none; }
+  .key-tab.just-selected .illustrated-book { animation: none; }
   .key-picks-grid.is-changing { animation: none; }
 }
