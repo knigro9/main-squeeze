@@ -43,14 +43,18 @@
   margin: 32px auto 36px;
 }
 .key-tab {
+  --book-tilt: 0deg;
   min-width: 0;
   padding: 8px 0 16px;
   border: 0;
   background: none;
   color: var(--navy);
   cursor: pointer;
-  transition: none;
 }
+.key-tab:nth-child(1) { --book-tilt: -1deg; }
+.key-tab:nth-child(2) { --book-tilt: .8deg; }
+.key-tab:nth-child(3) { --book-tilt: -.7deg; }
+.key-tab:nth-child(4) { --book-tilt: 1deg; }
 .illustrated-book {
   display: block;
   position: relative;
@@ -60,6 +64,9 @@
   background: transparent;
   border: 0;
   box-shadow: none;
+  transform-origin: 50% 88%;
+  transition: transform 240ms ease;
+  will-change: transform;
 }
 .illustrated-book img {
   position: absolute;
@@ -67,6 +74,19 @@
   width: 454.8718%;
   max-width: none;
   height: auto;
+}
+.key-tab:hover .illustrated-book,
+.key-tab:focus-visible .illustrated-book {
+  transform: translateY(-8px) rotate(var(--book-tilt));
+}
+@keyframes matchbook-pop {
+  0% { transform: translateY(0) rotate(0); }
+  45% { transform: translateY(-13px) rotate(var(--book-tilt)); }
+  72% { transform: translateY(-4px) rotate(0); }
+  100% { transform: translateY(0) rotate(0); }
+}
+.key-tab.just-selected .illustrated-book {
+  animation: matchbook-pop 520ms cubic-bezier(.2, .8, .25, 1);
 }
 .key-tab:focus-visible { outline: 2px solid var(--orange); outline-offset: 4px; }
 .key-label, .key-picks h2 {
@@ -122,7 +142,9 @@
   .key-picks .note { font-size: 14px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .key-tab { transition: none; }
-.key-tab:hover, .key-tab[aria-selected="true"], .key-tab.just-selected { transform: none; }
+  .illustrated-book { transition: none; }
+  .key-tab:hover .illustrated-book,
+  .key-tab:focus-visible .illustrated-book { transform: none; }
+  .key-tab.just-selected .illustrated-book { animation: none; }
   .key-picks-grid.is-changing { animation: none; }
 }
