@@ -399,3 +399,35 @@ details[open] p {
     margin-bottom: 4px;
   }
 }
+
+.registry-spread .other-gifts > h3 {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 16px;
+}
+@media (min-width: 721px) {
+  .generosity-page .registry-spread {
+    grid-template-areas:
+      "title gifts"
+      "art gifts";
+    grid-template-rows: auto 1fr;
+    row-gap: 24px;
+    margin-top: 0;
+  }
+  .registry-spread > h1 { grid-area: title; }
+  .registry-spread > .art { grid-area: art; }
+  .registry-gifts { grid-area: gifts; }
+}
+@media (max-width: 720px) {
+  .registry-spread > h1 {
+    margin-bottom: 12px;
+  }
+}
+@media (max-width: 720px) and (max-height: 740px) {
+  .generosity-page .registry-spread {
+    margin-top: 0;
+  }
+  .registry-spread > h1 {
+    margin-bottom: 66px;
+  }
+}
