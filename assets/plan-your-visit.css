@@ -68,38 +68,6 @@
   max-width: none;
   height: auto;
 }
-.matchbook-overlay {
-  position: absolute;
-  z-index: 2;
-  display: block;
-}
-.matchbook-overlay svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-.coffee-overlay {
-  left: 10%;
-  top: 42%;
-  width: 46%;
-  height: 40%;
-  background: #e7be45;
-}
-.food-overlay {
-  left: 4%;
-  top: 5%;
-  width: 32%;
-  height: 72%;
-  background: #a5b38f;
-}
-.town-overlay {
-  left: 30%;
-  top: 54%;
-  width: 40%;
-  height: 30%;
-  background: #f0efe4;
-}
-
 .key-tab:focus-visible { outline: 2px solid var(--orange); outline-offset: 4px; }
 .key-label, .key-picks h2 {
   position: absolute;
