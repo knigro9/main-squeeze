@@ -63,7 +63,7 @@
 }
 .illustrated-book img {
   position: absolute;
-  top: -33.5%;
+  top: -39.2157%;
   width: 454.8718%;
   max-width: none;
   height: auto;
@@ -79,24 +79,24 @@
   height: 100%;
 }
 .coffee-overlay {
-  left: 12%;
-  top: 35%;
-  width: 76%;
-  height: 48%;
+  left: 10%;
+  top: 42%;
+  width: 46%;
+  height: 40%;
   background: #e7be45;
 }
 .food-overlay {
-  left: 8%;
-  top: 12%;
-  width: 35%;
-  height: 67%;
+  left: 4%;
+  top: 5%;
+  width: 32%;
+  height: 72%;
   background: #a5b38f;
 }
 .town-overlay {
-  left: 28%;
-  top: 55%;
-  width: 44%;
-  height: 20%;
+  left: 30%;
+  top: 54%;
+  width: 40%;
+  height: 30%;
   background: #f0efe4;
 }
 
