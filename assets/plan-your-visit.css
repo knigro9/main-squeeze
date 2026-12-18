@@ -55,14 +55,14 @@
   position: relative;
   width: 100%;
   aspect-ratio: 390 / 510;
-  overflow: visible;
+  overflow: hidden;
   background: transparent;
   border: 0;
   box-shadow: none;
 }
 .illustrated-book img {
   position: absolute;
-  top: -39.2157%;
+  top: -33.5%;
   width: 454.8718%;
   max-width: none;
   height: auto;
@@ -78,30 +78,27 @@
   height: 100%;
 }
 .coffee-overlay {
-  left: 15%;
-  top: 43%;
-  width: 70%;
-  height: 43%;
+  left: 14%;
+  top: 30%;
+  width: 72%;
+  height: 40%;
   background: #e7be45;
 }
 .food-overlay {
-  left: 3%;
-  top: 13%;
+  left: 15%;
+  top: 8%;
   width: 27%;
-  height: 69%;
+  height: 70%;
   background: #a5b38f;
 }
 .town-overlay {
-  left: 25%;
-  top: 73%;
-  width: 50%;
-  height: 14%;
+  left: 28%;
+  top: 50%;
+  width: 44%;
+  height: 22%;
   background: #f0efe4;
 }
-.key-tab:nth-child(1) { transform: rotate(-1.6deg) translateY(8px); }
-.key-tab:nth-child(2) { transform: rotate(1.1deg) translateY(-7px); }
-.key-tab:nth-child(3) { transform: rotate(-1deg) translateY(5px); }
-.key-tab:nth-child(4) { transform: rotate(1.4deg) translateY(-5px); }
+
 .key-tab:focus-visible { outline: 2px solid var(--orange); outline-offset: 4px; }
 .key-label, .key-picks h2 {
   position: absolute;
@@ -157,5 +154,6 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .key-tab { transition: none; }
+.key-tab:hover, .key-tab[aria-selected="true"], .key-tab.just-selected { transform: none; }
   .key-picks-grid.is-changing { animation: none; }
 }
