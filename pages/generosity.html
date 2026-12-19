@@ -28,12 +28,16 @@
 <div class="registry-spread">
 <h1>Generosity</h1>
 <div class="art">
-<svg class="turntable" viewBox="0 0 440 380" role="img" aria-label="Our turntable with a slowly spinning record">
+<svg class="turntable" viewBox="0 0 440 380" role="img" aria-label="Our turntable with a slowly spinning orange record">
   <defs>
     <filter id="record-ink-only" color-interpolation-filters="sRGB">
-<feColorMatrix type="matrix" values="0 0 0 0 0.0902  0 0 0 0 0.2314  0 0 0 0 0.3569  -0.8504 -2.8608 -0.2888 0 3"/>
-<feComposite in2="SourceGraphic" operator="in"/>
-</filter>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.0902  0 0 0 0 0.2314  0 0 0 0 0.3569  -0.8504 -2.8608 -0.2888 0 3"/>
+      <feComposite in2="SourceGraphic" operator="in"/>
+    </filter>
+    <filter id="orange-vinyl-ink" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="0 0 0 0 0.7569  0 0 0 0 0.3255  0 0 0 0 0.1725  -0.8504 -2.8608 -0.2888 0 3"/>
+      <feComposite in2="SourceGraphic" operator="in"/>
+    </filter>
     <image id="player-drawing" href="../assets/generosity-player.png" width="440" height="380"/>
     <!-- Mirror the unobstructed half to recover the grooves underneath the tonearm. -->
     <clipPath id="groove-half"><rect x="-96" y="-96" width="96" height="192"/></clipPath>
@@ -41,15 +45,27 @@
       <image href="../assets/generosity-player.png" width="440" height="380"
              transform="scale(1 2) translate(-171.5 -232)"/>
     </g>
-    <mask id="moving-vinyl" maskUnits="userSpaceOnUse" x="0" y="0" width="440" height="380">
-      <ellipse cx="171.5" cy="232" rx="90" ry="45" fill="white"/>
-      <path d="M211 252 L237 236 L242 236 L276 192 L289 194 L250 246 L249 254 L228 269 L212 264 Z"/>
-      <ellipse cx="171.5" cy="230" rx="5.8" ry="6.5"/>
+    <ellipse id="vinyl-shape" cx="171.5" cy="232" rx="90" ry="45"/>
+    <path id="tonearm-shape" d="M211 252 L237 236 L242 236 L276 192 L289 194 L250 246 L249 254 L228 269 L212 264 Z"/>
+    <ellipse id="spindle-shape" cx="171.5" cy="230" rx="5.8" ry="6.5"/>
+    <mask id="vinyl-area" maskUnits="userSpaceOnUse" x="0" y="0" width="440" height="380">
+      <use href="#vinyl-shape" fill="white"/>
+      <use href="#tonearm-shape" fill="black"/>
+      <use href="#spindle-shape" fill="black"/>
+    </mask>
+    <mask id="player-area" maskUnits="userSpaceOnUse" x="0" y="0" width="440" height="380">
+      <rect width="440" height="380" fill="white"/>
+      <use href="#vinyl-shape" fill="black"/>
+      <use href="#tonearm-shape" fill="white"/>
+      <use href="#spindle-shape" fill="white"/>
     </mask>
   </defs>
-  <g filter="url(#record-ink-only)">
+  <g mask="url(#player-area)" filter="url(#record-ink-only)">
     <use href="#player-drawing"/>
-    <g class="moving-vinyl" mask="url(#moving-vinyl)">
+  </g>
+  <g mask="url(#vinyl-area)" filter="url(#orange-vinyl-ink)">
+    <use href="#player-drawing"/>
+    <g class="moving-vinyl">
       <g transform="translate(171.5 232) scale(1 .5)">
         <g class="vinyl-spin">
           <use href="#left-grooves"/>
@@ -59,7 +75,6 @@
       </g>
     </g>
   </g>
-  <ellipse cx="171.5" cy="232" rx="17" ry="7" fill="none" stroke="#c1532c" stroke-width="3"/>
 </svg>
 <p class="registry-note">Your presence is all we want. If you’d like to give, here are a few things we’ll reach for when we have you over again. We’re lucky to have what we need, so there’s no pressure to give.</p>
 </div>
