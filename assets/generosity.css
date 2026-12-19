@@ -506,3 +506,40 @@ details[open] p {
     padding-block: 4px;
   }
 }
+
+@media (min-width: 721px) {
+  .registry-gifts {
+    inline-size: 85%;
+  }
+  .registry-spread .fund-grid {
+    gap: clamp(14px, 1.7vw, 20px);
+  }
+  .registry-spread .fund-card {
+    padding: 12px clamp(12px, 1.4vw, 19px);
+  }
+  .registry-spread .fund-card h2 {
+    font-size: clamp(20px, 2.55vw, 31px);
+    margin-bottom: 5px;
+  }
+  .registry-spread .fund-card p {
+    font-size: clamp(14px, 1.36vw, 17px);
+    margin-bottom: 10px;
+  }
+  .registry-spread .fund-button {
+    min-height: 44px;
+    padding: 8px 15px;
+    font-size: 0.875rem;
+  }
+}
+@media (min-width: 721px) and (max-height: 800px) {
+  .registry-spread .fund-grid {
+    gap: 12px;
+  }
+  .registry-spread .fund-card {
+    padding-block: 7px;
+  }
+  .registry-spread .fund-card p {
+    font-size: 15.5px;
+    margin-bottom: 7px;
+  }
+}
