@@ -1,6 +1,17 @@
-.story {
+/* The masthead and the opening share the first screen. The story flows below it. */
+.our-story-page {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  block-size: 100svh;
+}
+body.our-story-page > .story {
   container-type: inline-size;
-  padding-bottom: 32px;
+  padding-block-end: 0;
+}
+.story-first-screen {
+  display: flow-root;
+  min-block-size: 100%;
+  padding-block-end: clamp(28px, 6svh, 52px);
 }
 .story-heading {
   display: flex;
@@ -91,11 +102,6 @@
 }
 /* Let the story and portrait share the space above the film strip. */
 @media (min-width: 651px) {
-  .our-story-page {
-    display: grid;
-    grid-template-rows: auto 1fr;
-    min-height: 100svh;
-  }
   .story-opening {
     display: grid;
     grid-template-rows: auto 1fr auto;
@@ -115,13 +121,11 @@
   .story-portrait { min-height: 100px; height: min(22svh, 54cqw); aspect-ratio: auto; }
   .story-spread { gap: 12px; }
   .story-film { margin-top: 14px; height: 58px; }
-  .story { padding-bottom: 14px; }
 }
 
 .story-continuation {
-  margin-top: clamp(40px, 7svh, 76px);
-  padding-bottom: clamp(24px, 5vw, 56px);
-  scroll-margin-top: 90px;
+  padding-block: clamp(32px, 6svh, 64px) clamp(24px, 5vw, 56px);
+  scroll-margin-top: 24px;
 }
 .story-feature {
   max-width: 64ch;
