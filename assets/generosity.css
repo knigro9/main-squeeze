@@ -536,10 +536,10 @@ details[open] p {
     gap: 12px;
   }
   .registry-spread .fund-card {
-    padding-block: 7px;
+    padding: 7px clamp(11px, 1vw, 14px);
   }
   .registry-spread .fund-card p {
-    font-size: 15.5px;
+    font-size: 15px;
     margin-bottom: 7px;
   }
 }
