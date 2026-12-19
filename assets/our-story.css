@@ -132,14 +132,7 @@
   font: 400 clamp(30px, 4.7cqw, 62px)/1.05 "DM Serif Display", Georgia, serif;
 }
 .story-continuation-spread {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-  gap: clamp(24px, 4vw, 64px);
   margin-top: clamp(16px, 3vw, 36px);
-}
-.story-continuation-spread h3 {
-  margin: 0;
-  font: 400 clamp(25px, 3cqw, 42px)/1.05 "DM Serif Display", Georgia, serif;
 }
 .story-feature .story-text {
   min-block-size: 0;
@@ -148,27 +141,52 @@
   padding-block: .25em;
   overflow-wrap: anywhere;
 }
-.story-photo-gallery > p {
-  margin: .5em 0 1em;
+.story-photo-gallery {
+  max-width: 50rem;
+  margin-top: clamp(38px, 7cqw, 72px);
 }
-.story-gallery-row {
-  height: clamp(88px, 12cqw, 160px);
+.story-photo-gallery h3 {
+  margin: 0;
+  font: 400 clamp(28px, 3.5cqw, 44px)/1.05 "DM Serif Display", Georgia, serif;
+}
+.story-photo-gallery > p {
+  margin: .5em 0 1.5em;
+}
+.story-timeline {
+  margin: 0;
+  padding: 0 0 0 clamp(17px, 3cqw, 34px);
+  border-left: 1px solid var(--orange);
+  list-style: none;
+}
+.story-timeline li {
+  position: relative;
+  padding-bottom: clamp(22px, 4cqw, 40px);
+}
+.story-timeline li:last-child { padding-bottom: 0; }
+.story-timeline li::before {
+  content: "";
+  position: absolute;
+  top: .65em;
+  left: calc(-1 * clamp(17px, 3cqw, 34px) - 4.5px);
+  width: 8px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--orange);
+}
+.story-timeline h4 {
+  margin: 0 0 .55em;
+  font: 400 clamp(21px, 2.4cqw, 28px)/1.1 "DM Serif Display", Georgia, serif;
+}
+.story-timeline .story-timeline-photos {
+  grid-template-columns: none;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  height: clamp(96px, 20cqw, 192px);
   margin-top: 0;
 }
-.story-gallery-row + .story-gallery-row {
-  margin-top: clamp(10px, 1.3cqw, 18px);
-}
-.story-gallery-row img {
+.story-timeline-photos img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
-@media (max-width: 650px) {
-  .story-continuation-spread {
-    grid-template-columns: 1fr;
-  }
-  .story-gallery-row {
-    height: clamp(88px, 27cqw, 140px);
-  }
 }
