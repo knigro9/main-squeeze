@@ -6,7 +6,7 @@
   const visibleCards = new Set();
   const cardsAboveReplayPoint = new Set();
   const visibleRatio = 0.38;
-  const replayRatio = 0.72;
+  const replayRatio = 0.64;
 
   const render = () => cards.forEach(card => {
     const active = hover.matches ? card.matches(':hover') : visibleCards.has(card);
