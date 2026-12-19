@@ -133,6 +133,7 @@
     width: min(100%, 540px);
     max-width: none;
     justify-self: end;
+    align-self: end;
     font-size: 13.6px;
     line-height: 1.42;
   }
