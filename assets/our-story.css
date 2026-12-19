@@ -176,14 +176,16 @@ body.our-story-page > .story {
 .story-timeline li:last-child { padding-bottom: 0; }
 .story-timeline h4 {
   position: relative;
-  margin: 0 0 .45em;
-  color: #9f3516;
-  font: 600 clamp(26px, 2.9cqw, 35px)/1.1 "Caveat", "Segoe Print", cursive;
+  margin: 0 0 .9em;
+  color: var(--navy);
+  font: 700 clamp(13px, 1.45cqw, 17px)/1.35 "Source Serif 4", Georgia, serif;
+  letter-spacing: .085em;
+  text-transform: uppercase;
 }
 .story-timeline h4::before {
   content: "";
   position: absolute;
-  top: calc(.55em - 4px);
+  top: calc(.675em - 4px);
   left: calc(-1 * clamp(17px, 3cqw, 34px) - 4.5px);
   width: 8px;
   aspect-ratio: 1;
