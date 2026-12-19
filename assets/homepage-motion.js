@@ -4,7 +4,7 @@
   const reduced = matchMedia('(prefers-reduced-motion:reduce)');
   const hover = matchMedia('(hover:hover) and (pointer:fine)');
   const visibleCards = new Set();
-  const visibleRatio = 0.5;
+  const visibleRatio = 0.38;
 
   const render = () => cards.forEach(card => {
     const active = hover.matches ? card.matches(':hover') : visibleCards.has(card);
