@@ -96,11 +96,11 @@
     grid-template-rows: auto 1fr;
     min-height: 100svh;
   }
-  .story {
+  .story-opening {
     display: grid;
     grid-template-rows: auto 1fr auto;
     gap: clamp(12px, 2.1svh, 24px);
-    padding-bottom: clamp(16px, 3svh, 32px);
+    min-block-size: 74svh;
   }
   .story-heading { margin-bottom: 0; }
   .story-heading img { max-height: 8svh; object-fit: contain; object-position: right; }
@@ -118,30 +118,18 @@
   .story { padding-bottom: 14px; }
 }
 
-.story-page-link {
-  display: inline-flex;
-  align-items: center;
-  gap: .6em;
-  min-height: 44px;
-  width: fit-content;
-  color: var(--navy);
-  font-weight: 700;
-  text-decoration: underline;
-  text-decoration-color: var(--orange);
-  text-underline-offset: .22em;
-}
-.story-copy .story-page-link { margin-top: .65em; }
-.story-page-link:hover { color: var(--orange); }
-
-.story--continuation {
-  display: block;
+.story-continuation {
+  margin-top: clamp(40px, 7svh, 76px);
   padding-bottom: clamp(24px, 5vw, 56px);
+  scroll-margin-top: 90px;
 }
-.story--continuation .story-heading {
-  margin-bottom: clamp(8px, 1.5vw, 20px);
+.story-continuation .story-heading {
+  margin-bottom: 0;
 }
-.story--continuation .story-heading h1 {
-  font-size: clamp(32px, 4.7cqw, 68px);
+.story-continuation .story-heading h2 {
+  margin: 0;
+  color: var(--orange);
+  font: 400 clamp(30px, 4.7cqw, 62px)/1.05 "DM Serif Display", Georgia, serif;
 }
 .story-continuation-spread {
   display: grid;
@@ -149,7 +137,7 @@
   gap: clamp(24px, 4vw, 64px);
   margin-top: clamp(16px, 3vw, 36px);
 }
-.story-continuation-spread h2 {
+.story-continuation-spread h3 {
   margin: 0;
   font: 400 clamp(25px, 3cqw, 42px)/1.05 "DM Serif Display", Georgia, serif;
 }
