@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="../styles.css?v=full-menu-1107">
   <link rel="stylesheet" href="../assets/event-header.css?v=full-menu-1107">
   <link rel="stylesheet" href="../assets/site-margins.css?v=story">
-  <link rel="stylesheet" href="../assets/our-story.css?v=story-continuation">
+  <link rel="stylesheet" href="../assets/our-story.css?v=scrolling-story">
 <link rel="stylesheet" href="../assets/mobile-layout.css?v=3">
 <script src="../script.js?v=mobile-menu" defer></script>
 </head>
@@ -31,24 +31,51 @@
     </nav>
   </header>
   <main class="story">
-    <div class="story-heading">
-      <h1>Our Story</h1>
-      <span class="story-rule" aria-hidden="true"></span>
-      <img src="../assets/our-story-cats.png" alt="" width="428" height="270">
-    </div>
-    <section class="story-spread" aria-labelledby="couple">
-      <div class="story-photo story-portrait">Your photo</div>
-      <div class="story-copy">
-        <h2 id="couple">Kat + Ben</h2>
-        <div class="story-text">
-          <!-- Add the story paragraphs here. -->
+    <div class="story-opening">
+      <div class="story-heading">
+        <h1>Our Story</h1>
+        <span class="story-rule" aria-hidden="true"></span>
+        <img src="../assets/our-story-cats.png" alt="" width="428" height="270">
+      </div>
+      <section class="story-spread" aria-labelledby="couple">
+        <div class="story-photo story-portrait">Your photo</div>
+        <div class="story-copy">
+          <h2 id="couple">Kat + Ben</h2>
+          <div class="story-text">
+            <!-- Add the story paragraphs here. -->
+          </div>
+          <a class="story-page-link" href="our-story-continued.html">A Story Inspired by Ours <span aria-hidden="true">→</span></a>
         </div>
-        <a class="story-page-link" href="our-story-continued.html">A Story Inspired by Ours <span aria-hidden="true">→</span></a>
+      </section>
+      <div class="story-film" role="img" aria-label="Film strip with four spaces for childhood photos">
+        <span></span><span></span><span></span><span></span>
+      </div>
+    </div>
+    <section class="story-continuation" id="story-inspired-by-ours" aria-labelledby="story-continuation-title">
+      <div class="story-heading">
+        <h2 id="story-continuation-title">A Story Inspired by Ours</h2>
+        <span class="story-rule" aria-hidden="true"></span>
+      </div>
+      <div class="story-continuation-spread">
+        <article class="story-feature" aria-label="A story inspired by ours">
+          <div class="story-text">
+            <!-- Replace this note with the writer's piece and byline. -->
+            <p>We’ll share our friend’s story here soon.</p>
+          </div>
+        </article>
+        <section class="story-photo-gallery" aria-labelledby="photo-gallery-title">
+          <h3 id="photo-gallery-title">Us Through the Years</h3>
+          <p>Photos from our 10+ years together are coming soon.</p>
+          <!-- Add one photo with descriptive alt text inside each frame. -->
+          <div class="story-film story-gallery-row">
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <div class="story-film story-gallery-row">
+            <span></span><span></span><span></span><span></span>
+          </div>
+        </section>
       </div>
     </section>
-    <div class="story-film" role="img" aria-label="Film strip with four spaces for childhood photos">
-      <span></span><span></span><span></span><span></span>
-    </div>
   </main>
 </body>
 </html>
