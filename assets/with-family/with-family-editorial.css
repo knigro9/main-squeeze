@@ -125,6 +125,12 @@
 .with-family-page .event-address address { margin: 0; color: #40596b; font-style: normal; }
 .with-family-page .address-line { display: block; }
 
+.with-family-page .low .event-note-grid {
+  grid-template-columns: minmax(0, 1fr) minmax(max-content, 1fr);
+}
+
+.with-family-page .low .address-line { white-space: nowrap; }
+
 .with-family-page .caption .event-attire {
   max-width: 360px;
   margin: 10px auto 0;
@@ -143,11 +149,32 @@
 
 @media (min-width: 1000px) {
   .with-family-page .event-page-logo { left: 0; }
-  .with-family-page .event-page-header { margin-bottom: max(36px, calc(var(--event-unit) * 2 + 10px)); }
+  .with-family-page .event-page-header {
+    /* Keep the shared header position until it crowds the event details. */
+    margin-top: min(
+      calc(max(0px, 100svh - var(--event-unit) * 54.964539) / 2 + var(--event-unit) * 2.2),
+      max(clamp(20px, calc(22svh - 116px), 46px), calc(64svh - 428px))
+    );
+    margin-bottom: max(36px, calc(var(--event-unit) * 2 + 10px));
+  }
 }
 
 @media (min-width: 1000px) and (max-height: 740px) {
   .with-family-page .family-intro h1 { font-size: clamp(42px, 4vw, 58px); }
+}
+
+/* Browser toolbars can leave considerably less height than the screen size. */
+@media (min-width: 1000px) and (max-height: 720px) {
+  .with-family-page .event-page-header { margin-bottom: clamp(18px, calc(20svh - 108px), 36px); }
+  .with-family-page .family-intro { margin-bottom: clamp(20px, calc(40svh - 232px), 56px); }
+  .with-family-page .venues { --family-door-height: clamp(130px, calc(60svh - 185px), 232px); }
+}
+
+@media (min-width: 1000px) and (max-height: 690px) {
+  .with-family-page .venues { gap: 24px; }
+  .with-family-page .event-note-grid { grid-template-columns: minmax(0, 1fr) minmax(min(10rem, 57%), 1fr); }
+  .with-family-page .event-when { padding-right: 10px; }
+  .with-family-page .event-address { padding-left: 10px; }
 }
 
 @media (max-width: 999px) {
