@@ -419,27 +419,22 @@
 
 <link rel="stylesheet" href="assets/site-margins.css?v=20261130-dashes">
 <link rel="stylesheet" href="assets/homepage.css?v=20261208-smoother">
+<link rel="stylesheet" href="assets/mobile-layout.css?v=3">
+<script src="script.js?v=mobile-menu" defer></script>
 </head>
 
 <body class="home-page">
-  <header class="site-header">
-    <a class="site-logo" href="index.html">
-      <span>☀</span>
+  <header class="site-header site-masthead">
+    <a class="site-logo site-wordmark" href="index.html">
+      <span class="site-sun" aria-hidden="true"></span>
       OUR UNION CELEBRATIONS
     </a>
 
-    <button
-      class="menu-button"
-      type="button"
-      aria-label="Open menu"
-      aria-expanded="false"
-    >
-      <span></span>
-      <span></span>
-      <span></span>
+<button class="site-menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-navigation">
+      <span class="site-menu-label">Menu</span>
+      <span class="site-menu-icon" aria-hidden="true"></span>
     </button>
-
-    <nav class="menu">
+    <nav class="menu site-navigation" id="site-navigation" aria-label="Celebrations">
       <a href="pages/hang-ten.html">Hang Ten</a>
       <a href="pages/just-us.html">Just Us</a>
       <div class="menu-with-family"><a href="pages/with-family.html">With Family</a><a class="menu-subpage" href="pages/rsvp.html">RSVP</a></div>
@@ -636,7 +631,6 @@
 
   </main>
 
-  <script src="script.js"></script>
 
 <script src="assets/homepage-motion.js?v=20261208-cards"></script>
 
