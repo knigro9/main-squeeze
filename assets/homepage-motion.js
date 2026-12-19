@@ -4,7 +4,9 @@
   const reduced = matchMedia('(prefers-reduced-motion:reduce)');
   const hover = matchMedia('(hover:hover) and (pointer:fine)');
   const visibleCards = new Set();
+  const cardsAboveReplayPoint = new Set();
   const visibleRatio = 0.38;
+  const replayRatio = 0.72;
 
   const render = () => cards.forEach(card => {
     const active = hover.matches ? card.matches(':hover') : visibleCards.has(card);
@@ -21,12 +23,30 @@
   });
 
   const observer = new IntersectionObserver(entries => {
-    entries.forEach(({target, intersectionRatio}) => {
-      if (intersectionRatio >= visibleRatio) visibleCards.add(target);
-      else visibleCards.delete(target);
+    entries.forEach(({target, intersectionRatio, boundingClientRect, rootBounds}) => {
+      const clippedAtTop = boundingClientRect.top < (rootBounds?.top ?? 0);
+      const returnRatio = rootBounds && rootBounds.height < boundingClientRect.height * replayRatio
+        ? visibleRatio : replayRatio;
+      const returning = cardsAboveReplayPoint.has(target) && intersectionRatio >= returnRatio;
+
+      if (clippedAtTop && intersectionRatio < returnRatio) cardsAboveReplayPoint.add(target);
+      else cardsAboveReplayPoint.delete(target);
+
+      if (intersectionRatio < visibleRatio) visibleCards.delete(target);
+      else if (!clippedAtTop || intersectionRatio >= returnRatio) visibleCards.add(target);
+
+      if (returning && !hover.matches && target.classList.contains('is-performing')) {
+        // Apply the still frame before re-adding the class so the CSS animations restart.
+        target.classList.remove('is-performing');
+        void target.offsetWidth;
+      }
     });
     render();
-  }, { threshold: visibleRatio });
+  }, {
+    // The fixed mobile masthead covers the first 64 pixels of the viewport.
+    rootMargin: '-64px 0px 0px',
+    threshold: [visibleRatio, replayRatio],
+  });
 
   cards.forEach(card => {
     const splash = card.querySelector('.splash-svg');
