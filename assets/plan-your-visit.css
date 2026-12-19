@@ -129,7 +129,13 @@
     grid-template-columns: minmax(max-content, 2fr) minmax(0, 3fr);
     gap: clamp(24px, 3vw, 44px);
   }
-  .durham-intro { max-width: none; font-size: 13.6px; }
+  .durham-intro {
+    width: min(100%, 540px);
+    max-width: none;
+    justify-self: end;
+    font-size: 13.6px;
+    line-height: 1.42;
+  }
   .key-guide { padding: 4px 0 8px; }
   .key-heading {
     min-height: 124px;
