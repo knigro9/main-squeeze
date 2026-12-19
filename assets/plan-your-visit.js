@@ -5,7 +5,7 @@ const picks = document.querySelector('.key-picks-grid');
 const names = {
   Coffee: 'Coffee spot',
   Bars: 'Favorite bar',
-  Food: 'Favorite restaurant',
+  Food: 'Restaurant',
   'Around town': 'Favorite stop'
 };
 function selectTab(tab) {
