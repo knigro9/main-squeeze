@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="../styles.css?v=full-menu-1107">
   <link rel="stylesheet" href="../assets/event-header.css?v=full-menu-1107">
   <link rel="stylesheet" href="../assets/site-margins.css?v=story">
-  <link rel="stylesheet" href="../assets/our-story.css?v=scrolling-story">
+  <link rel="stylesheet" href="../assets/our-story.css?v=photo-timeline">
 <link rel="stylesheet" href="../assets/mobile-layout.css?v=3">
 <script src="../script.js?v=mobile-menu" defer></script>
 </head>
@@ -65,13 +65,27 @@
         <section class="story-photo-gallery" aria-labelledby="photo-gallery-title">
           <h3 id="photo-gallery-title">Us Through the Years</h3>
           <p>Photos from our 10+ years together are coming soon.</p>
-          <!-- Add one photo with descriptive alt text inside each frame. -->
-          <div class="story-film story-gallery-row">
-            <span></span><span></span><span></span><span></span>
-          </div>
-          <div class="story-film story-gallery-row">
-            <span></span><span></span><span></span><span></span>
-          </div>
+          <!-- Add dates and captions as photos are selected. Use descriptive alt text for each photo. -->
+          <ol class="story-timeline" role="list">
+            <li>
+              <h4>The early years</h4>
+              <div class="story-film story-timeline-photos">
+                <span></span><span></span><span></span>
+              </div>
+            </li>
+            <li>
+              <h4>Along the way</h4>
+              <div class="story-film story-timeline-photos">
+                <span></span><span></span><span></span>
+              </div>
+            </li>
+            <li>
+              <h4>These days</h4>
+              <div class="story-film story-timeline-photos">
+                <span></span><span></span>
+              </div>
+            </li>
+          </ol>
         </section>
       </div>
     </section>
