@@ -23,8 +23,7 @@
 .story-spread {
   display: grid;
   grid-template-columns: 46% 1fr;
-  grid-template-rows: auto 1fr;
-  gap: 1.8cqw 4cqw;
+  column-gap: 4cqw;
 }
 .story-photo, .story-film span { background: #868d70; }
 .story-photo {
@@ -36,29 +35,33 @@
   letter-spacing: .09em;
   text-transform: uppercase;
 }
-.story-portrait { grid-row: span 2; min-height: 35cqw; }
+.story-portrait { min-height: 35cqw; }
+.story-copy {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-width: 0;
+}
 .story-copy h2 { font-size: clamp(32px, 4cqw, 60px); }
-.story-copy p {
+.story-text {
   position: relative;
-  max-width: 36ch;
+  min-block-size: 112px;
   margin-top: 1.2cqw;
   padding: 0 0 0 2.7cqw;
   border-left: 3px solid var(--orange);
   font-size: clamp(16px, 1.95cqw, 29px);
   line-height: 1.35;
 }
-.story-copy p::before, .story-copy p::after {
+.story-text::before, .story-text::after {
   content: "";
   position: absolute;
   left: 0;
   width: .6em;
   border-top: 3px solid var(--orange);
 }
-.story-copy p::before { top: 0; }
-.story-copy p::after { bottom: 0; }
-.story-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3.2cqw; align-self: end; }
-.story-pair .story-photo { aspect-ratio: 1.38; }
-.story-pair figcaption { margin-top: .45em; font-size: clamp(14px, 1.55cqw, 22px); font-style: italic; }
+.story-text::before { top: 0; }
+.story-text::after { bottom: 0; }
+.story-text p { margin: 0; }
+.story-text p + p { margin-top: .75em; }
 .story-film {
   position: relative;
   display: grid;
@@ -82,11 +85,11 @@
   .story-heading { gap: 12px; margin: 12px 0 22px; }
   .story-heading img { width: 19%; }
   .story-spread { grid-template-columns: 1fr; gap: 22px; }
-  .story-portrait { grid-row: auto; aspect-ratio: 1.45; }
-  .story-copy p { padding-left: 16px; margin-top: 12px; }
+  .story-portrait { aspect-ratio: 1.45; }
+  .story-text { padding-left: 16px; margin-top: 12px; }
   .story-film { margin-top: 24px; }
 }
-/* Let the photo areas share the space left by the navigation and copy. */
+/* Let the story and portrait share the space above the film strip. */
 @media (min-width: 651px) {
   .our-story-page {
     display: grid;
@@ -102,20 +105,15 @@
   .story-heading { margin-bottom: 0; }
   .story-heading img { max-height: 8svh; object-fit: contain; object-position: right; }
   .story-heading h1 { font-size: clamp(42px, min(6.4cqw, 8svh), 92px); }
-  .story-spread { grid-template-rows: auto minmax(min-content, 1fr); row-gap: 1.8svh; }
   .story-portrait { min-height: 0; }
-  .story-pair { align-self: stretch; }
-  .story-pair figure { display: grid; grid-template-rows: minmax(9svh, 1fr) auto; }
-  .story-pair .story-photo { aspect-ratio: auto; }
   .story-copy h2 { font-size: clamp(30px, min(3.5cqw, 4.7svh), 52px); }
-  .story-copy p { max-width: none; font-size: clamp(16px, min(1.8cqw, 2.6svh), 26px); }
+  .story-text { font-size: clamp(16px, min(1.8cqw, 2.6svh), 26px); }
   .story-film { height: clamp(140px, 25svh, 240px); margin-top: 0; }
 }
 @media (max-width: 650px) {
   .story-heading { margin: 4px 0 12px; }
   .story-portrait { min-height: 100px; height: min(22svh, 54cqw); aspect-ratio: auto; }
   .story-spread { gap: 12px; }
-  .story-pair .story-photo { height: min(13svh, 30cqw); aspect-ratio: auto; }
   .story-film { margin-top: 14px; height: 58px; }
   .story { padding-bottom: 14px; }
 }
