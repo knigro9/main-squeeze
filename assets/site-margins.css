@@ -191,7 +191,7 @@
   .home-page .event-card::before { transition:opacity 550ms ease; }
   .home-page .event-card .just-us-clink-burst { animation-duration:4s!important; }
   .home-page .event-card :is(.wf-whole,.wf-bite) { animation-duration:6s!important; }
-  .home-page .event-card :is(.party-inner-turn,.party-tiles-a,.party-tiles-b) { animation-duration:6.4s!important; }
+  .home-page .event-card .party-inner-turn { animation-duration:6.4s!important; }
   .home-page .event-card .party-sparkles { animation-duration:3.2s!important; }
   .home-page .event-card .splash-svg { opacity:.45; transition:opacity 550ms ease; }
   .home-page .event-card:hover .splash-svg { opacity:1; }
@@ -202,31 +202,17 @@
 }
 
 /* All four cards share a 3.6-second phrase followed by 4.4 seconds of rest. */
-.home-page .celebrations .event-card :is(.just-us-clink-burst,.wf-whole,.wf-bite,.party-inner-turn,.party-tiles-a,.party-tiles-b,.party-sparkles) {
+.home-page .celebrations .event-card :is(.just-us-clink-burst,.wf-whole,.wf-bite,.party-inner-turn,.party-sparkles) {
   animation-duration:3.6s!important;
   animation-play-state:running!important;
 }
-.home-page .celebrations .event-card:not(.is-performing) :is(.just-us-clink-burst,.wf-whole,.wf-bite,.party-inner-turn,.party-tiles-a,.party-tiles-b,.party-sparkles) { animation:none!important; }
+.home-page .celebrations .event-card:not(.is-performing) :is(.just-us-clink-burst,.wf-whole,.wf-bite,.party-inner-turn,.party-sparkles) { animation:none!important; }
 .home-page .celebrations .event-card:not(.is-performing) .just-us-clink-burst { opacity:0; }
 .home-page .celebrations .event-card:not(.is-performing) .wf-whole { opacity:1; }
 .home-page .celebrations .event-card:not(.is-performing) .wf-bite { opacity:0; }
 .home-page .celebrations .event-card .splash-svg { opacity:0; transition:opacity 450ms ease; }
 .home-page .celebrations .event-card.is-performing .splash-svg { opacity:1; }
-.home-page .celebrations .event-card .party-inner-turn {
-  animation-name:home-disco-phrase!important;
-  animation-timing-function:cubic-bezier(.45,0,.55,1)!important;
-}
-.home-page .celebrations .event-card .party-tiles-b { opacity:0; animation-name:home-disco-tiles!important; }
 .home-page .celebrations .event-card .party-sparkles { opacity:.45; }
-@keyframes home-disco-phrase {
-  0%,100% { transform:translateX(0); }
-  25% { transform:translateX(-6px); }
-  75% { transform:translateX(6px); }
-}
-@keyframes home-disco-tiles {
-  0%,100% { opacity:0; }
-  50% { opacity:.58; }
-}
 
 /* Each celebration uses its title ink for every text element. */
 .home-page .hang-ten-card { --card-ink:var(--navy); }
