@@ -75,12 +75,12 @@ const recommendations = {
         {
           "name": "Ideal’s",
           "url": "https://idealsdeli.com/",
-          "note": "Sandwiches."
+          "note": "Worth the wait. The Primo & Chopped Cheese are insane."
         },
         {
           "name": "Rose’s",
           "url": "https://rosesdurham.com/",
-          "note": "Noodles & dumplings."
+          "note": "Katsu sandwich, buns, ramen. Do not leave the building without getting an ice cream sandwich."
         }
       ]
     },
@@ -89,7 +89,7 @@ const recommendations = {
         {
           "name": "Taqueria La Becerrita",
           "url": "https://www.discoverdurham.com/directory/taqueria-la-becerrita/",
-          "note": "Tacos."
+          "note": "Al pastor is delicious but their birria is best in town."
         },
         {
           "name": "Mateo",
