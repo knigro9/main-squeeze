@@ -150,7 +150,7 @@
   border-color: var(--orange);
 }
 .venue-link:focus-visible { outline: 1px solid var(--orange); outline-offset: 3px; }
-.key-picks .note { font-size: 15px; line-height: 1.35; max-width: 28ch; }
+.key-picks .note { font-size: 15px; line-height: 1.35; max-width: none; }
 .pick-entry + .pick-entry { margin-top: 7px; }
 .meal-label, .mention-label {
   display: block;
@@ -159,11 +159,15 @@
 }
 .meal-label { margin: 0 0 2px; }
 .honorable-mention {
-  margin: 8px 0 0;
-  font: 400 15px/1.35 "Source Serif 4", Georgia, serif;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px 5px;
+  margin: 14px 0 0;
+  font: 400 13px/1.35 "Source Serif 4", Georgia, serif;
   color: var(--navy);
 }
-.mention-label { margin-bottom: 2px; }
+.mention-label { display: inline; margin: 0; }
 .key-picks-grid[data-category="Food"] .place { font-size: clamp(22px, 2.1vw, 27px); }
 @keyframes picks-arrive {
   from { opacity: 0; transform: translateY(4px); }
