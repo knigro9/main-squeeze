@@ -175,13 +175,14 @@
 }
 .key-picks-grid.is-changing { animation: picks-arrive 400ms ease-out both; }
 @media (min-width: 901px) {
+  .key-picks-grid { max-width: 940px; gap: 36px; }
   .key-picks-grid article { position: relative; }
   .key-picks-grid article + article::before {
     content: "";
     position: absolute;
     top: 0;
     bottom: 0;
-    left: -24px;
+    left: -18px;
     width: 1px;
     background: rgba(194, 83, 44, .34);
   }
@@ -203,7 +204,7 @@
     min-height: 124px;
     padding: 10px 0 12px;
   }
-  .key-rack { margin: 28px auto 12px; }
+  .key-rack { margin: 28px auto 8px; }
   .key-tab { padding: 4px 0 8px; }
 }
 @media (min-width: 901px) and (max-height: 690px) {
