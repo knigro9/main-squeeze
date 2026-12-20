@@ -9,7 +9,7 @@ const recommendations = {
         {
           "name": "Cocoa Cinnamon",
           "url": "https://littlewaves.coffee/pages/orderccpickup",
-          "note": "Coffee, chocolate & spiced drinks."
+          "note": "Get a Dr. Durham, a copy of The Indy, and sit outside to people watch. Don’t sleep on their sipping chocolate."
         }
       ]
     },
@@ -18,7 +18,7 @@ const recommendations = {
         {
           "name": "Perfect Lovers",
           "url": "https://www.perfectlovers.org/",
-          "note": "Espresso, art & sound."
+          "note": "Carrie makes a mean maple latte. Grab a donut or breakfast sando at Redstart next door."
         }
       ]
     },
@@ -27,7 +27,7 @@ const recommendations = {
         {
           "name": "The Durham Hotel",
           "url": "https://www.thedurham.com/coffee-bar/",
-          "note": "Coffee in the hotel lobby."
+          "note": "DELICIOUS lattes. Their summer coffee soda is famous ’round these parts."
         }
       ],
       "honorable": {
@@ -181,7 +181,7 @@ function renderRecommendations(category) {
     if (group.honorable) {
       const mention = document.createElement('p');
       mention.className = 'honorable-mention';
-      mention.append(makeText('span', 'mention-label', 'Honorable mention'), makeVenueLink(group.honorable));
+      mention.append(makeText('span', 'mention-label', 'Honorable mention:'), makeVenueLink(group.honorable));
       column.append(mention);
     }
   });
