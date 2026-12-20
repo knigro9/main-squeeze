@@ -163,9 +163,9 @@
   display: flex;
   align-items: baseline;
   flex-wrap: wrap;
-  gap: 3px 7px;
+  gap: 3px 5px;
   margin: 16px 0 0;
-  font: 400 14px/1.35 "Source Serif 4", Georgia, serif;
+  font: 400 13.5px/1.35 "Source Serif 4", Georgia, serif;
   color: var(--navy);
 }
 .mention-label { display: inline; margin: 0; }
