@@ -2,12 +2,190 @@
 const tabs = [...document.querySelectorAll('.key-tab')];
 const panel = document.getElementById('picks');
 const picks = document.querySelector('.key-picks-grid');
-const names = {
-  Coffee: 'Coffee spot',
-  Bars: 'Favorite bar',
-  Food: 'Restaurant',
-  'Around town': 'Favorite stop'
+const recommendations = {
+  "Coffee": [
+    {
+      "picks": [
+        {
+          "name": "Cocoa Cinnamon",
+          "url": "https://littlewaves.coffee/pages/orderccpickup",
+          "note": "Coffee, chocolate & spiced drinks."
+        }
+      ]
+    },
+    {
+      "picks": [
+        {
+          "name": "Perfect Lovers",
+          "url": "https://www.perfectlovers.org/",
+          "note": "Espresso, art & sound."
+        }
+      ]
+    },
+    {
+      "picks": [
+        {
+          "name": "The Durham Hotel",
+          "url": "https://www.thedurham.com/coffee-bar/",
+          "note": "Coffee in the hotel lobby."
+        }
+      ],
+      "honorable": {
+        "name": "Soif",
+        "url": "https://www.discoverdurham.com/directory/soif/"
+      }
+    }
+  ],
+  "Bars": [
+    {
+      "picks": [
+        {
+          "name": "Delafia",
+          "url": "https://www.delafiabar.com/",
+          "note": "Natural wine bar & bottle shop."
+        }
+      ]
+    },
+    {
+      "picks": [
+        {
+          "name": "Green Room",
+          "url": "https://www.greenroomdurham.com/",
+          "note": "Pool hall & neighborhood bar."
+        }
+      ]
+    },
+    {
+      "picks": [
+        {
+          "name": "Surf Club",
+          "url": "https://downtowndurham.com/directory/surf-club/",
+          "note": "A neighborhood dive bar."
+        }
+      ],
+      "honorable": {
+        "name": "Soif",
+        "url": "https://www.discoverdurham.com/directory/soif/"
+      }
+    }
+  ],
+  "Food": [
+    {
+      "picks": [
+        {
+          "name": "Ideal’s",
+          "url": "https://idealsdeli.com/",
+          "label": "Lunch"
+        },
+        {
+          "name": "Rose’s",
+          "url": "https://rosesdurham.com/",
+          "label": "Dinner"
+        }
+      ]
+    },
+    {
+      "picks": [
+        {
+          "name": "Taqueria La Becerrita",
+          "url": "https://www.discoverdurham.com/directory/taqueria-la-becerrita/",
+          "label": "Lunch"
+        },
+        {
+          "name": "Mateo",
+          "url": "https://mateotapas.com/",
+          "label": "Dinner"
+        }
+      ]
+    },
+    {
+      "picks": [
+        {
+          "name": "Little Bull",
+          "url": "https://littlebullnc.com/",
+          "note": "Shareable plates."
+        }
+      ],
+      "honorable": {
+        "name": "Pizzeria Toro",
+        "url": "https://www.pizzeriatoro.com/"
+      }
+    }
+  ],
+  "Around town": [
+    {
+      "picks": [
+        {
+          "name": "American Tobacco Trail",
+          "url": "https://www.dprplaymore.org/596/American-Tobacco-Trail",
+          "note": "Walk, run or ride."
+        }
+      ]
+    },
+    {
+      "picks": [
+        {
+          "name": "Hunky Dory",
+          "url": "https://hunkydoryvinyl.com/durham",
+          "note": "Records & beer."
+        }
+      ]
+    },
+    {
+      "picks": [
+        {
+          "name": "Carolina Theatre",
+          "url": "https://carolinatheatre.org/",
+          "note": "Films, live music & shows."
+        }
+      ],
+      "honorable": {
+        "name": "Durham Farmers’ Market",
+        "url": "https://www.durhamfarmersmarket.com/"
+      }
+    }
+  ]
 };
+function makeVenueLink(venue) {
+  const link = document.createElement('a');
+  link.className = 'venue-link';
+  link.href = venue.url;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  link.textContent = venue.name;
+  return link;
+}
+function makeText(tag, className, value) {
+  const el = document.createElement(tag);
+  el.className = className;
+  el.textContent = value;
+  return el;
+}
+function renderRecommendations(category) {
+  picks.dataset.category = category;
+  const columns = picks.querySelectorAll('.pick-entries');
+  recommendations[category].forEach((group, index) => {
+    const column = columns[index];
+    column.replaceChildren();
+    group.picks.forEach(venue => {
+      const entry = document.createElement('div');
+      entry.className = 'pick-entry';
+      if (venue.label) entry.append(makeText('p', 'meal-label', venue.label));
+      const place = document.createElement('p');
+      place.className = 'place';
+      place.append(makeVenueLink(venue));
+      entry.append(place);
+      if (venue.note) entry.append(makeText('p', 'note', venue.note));
+      column.append(entry);
+    });
+    if (group.honorable) {
+      const mention = document.createElement('p');
+      mention.className = 'honorable-mention';
+      mention.append(makeText('span', 'mention-label', 'Honorable mention'), makeVenueLink(group.honorable));
+      column.append(mention);
+    }
+  });
+}
 function selectTab(tab) {
   if (tab.getAttribute('aria-selected') === 'true') return;
   tabs.forEach(item => {
@@ -18,9 +196,7 @@ function selectTab(tab) {
   tab.classList.add('just-selected');
   panel.setAttribute('aria-labelledby', tab.id);
   document.getElementById('category-title').textContent = tab.dataset.category;
-  document.querySelectorAll('.venue-placeholder').forEach(place => {
-    place.textContent = names[tab.dataset.category];
-  });
+  renderRecommendations(tab.dataset.category);
   picks.classList.remove('is-changing');
   void picks.offsetWidth;
   picks.classList.add('is-changing');
