@@ -1,4 +1,4 @@
-/* Hover and focus play immediately. On touch screens, playback follows the scroll. */
+/* Touch screens play one pass per visit. Hover and focus play continuously on desktop. */
 (() => {
   const cards = [...document.querySelectorAll('.celebrations .event-card')];
   const reduced = matchMedia('(prefers-reduced-motion:reduce)');
@@ -12,66 +12,56 @@
   let mobileCard;
   let finishTimer = null;
 
-  function cancelFinish() {
-    if (finishTimer === null) return;
-    clearTimeout(finishTimer);
-    finishTimer = null;
-    mobileCard.querySelectorAll('.splash-svg :is(animate, animateMotion)').forEach(animation => {
-      animation.setAttribute('repeatCount', 'indefinite');
-    });
-  }
-
-  function remainingLoopTime(card) {
+  function passDuration(card) {
     const splash = card.querySelector('.splash-svg');
     if (splash) {
       const drops = [...splash.querySelectorAll('animate[attributeName="opacity"]')];
       const duration = parseFloat(drops[0].getAttribute('dur'));
       const lastDrop = Math.max(...drops.map(drop => parseFloat(drop.getAttribute('begin'))));
-      const time = splash.getCurrentTime();
-      const cycles = Math.floor(time / duration) + 1;
-      // Finish all staggered drops from this splash before another cycle can start.
-      splash.querySelectorAll('animate, animateMotion').forEach(animation => {
-        animation.setAttribute('repeatCount', String(cycles));
-      });
-      return (cycles * duration + lastDrop - time) * 1000;
+      return (duration + lastDrop) * 1000;
     }
 
     const artwork = card.querySelector('.just-us-clink-burst, .wf-whole, .party-inner-turn');
-    const timing = artwork?.getAnimations()[0]?.effect.getComputedTiming();
-    if (!timing || timing.duration <= 0) return 0;
-    return timing.duration - (timing.localTime ?? 0) % timing.duration;
+    return artwork?.getAnimations()[0]?.effect.getComputedTiming().duration ?? 0;
   }
 
-  function setPlayback(card, playing) {
-    if (!card || playing === card.classList.contains('is-performing')) return;
+  function setPlayback(card, playing, once = false) {
+    if (playing === card.classList.contains('is-performing')) return;
     card.classList.toggle('is-performing', playing);
     const splash = card.querySelector('.splash-svg');
     if (splash) {
+      splash.pauseAnimations();
+      splash.querySelectorAll('animate, animateMotion').forEach(animation => {
+        animation.setAttribute('repeatCount', once ? '1' : 'indefinite');
+      });
       splash.setCurrentTime(0);
-      playing ? splash.unpauseAnimations() : splash.pauseAnimations();
+      if (playing) splash.unpauseAnimations();
     }
   }
 
-  function startMobileCard(card) {
-    cancelFinish();
+  function stopMobileCard() {
+    if (!mobileCard) return;
+    clearTimeout(finishTimer);
+    finishTimer = null;
     setPlayback(mobileCard, false);
-    // Commit the still frame before restarting an animation on the same card.
-    if (card && card === mobileCard) void card.offsetWidth;
-    mobileCard = card;
-    pendingCards.delete(card);
-    setPlayback(card, true);
+    mobileCard = undefined;
   }
 
-  function nextMobileCard() {
-    return cards.find(card => card.matches(':focus-visible')) ??
-      pendingCards.values().next().value ??
-      (visibleCards.has(mobileCard) ? mobileCard : visibleCards.values().next().value);
+  function startMobileCard(card) {
+    mobileCard = card;
+    pendingCards.delete(card);
+    setPlayback(card, true, true);
+    finishTimer = setTimeout(() => {
+      stopMobileCard();
+      render();
+    }, passDuration(card));
   }
 
   function render() {
     const motionAllowed = !document.hidden && !reduced.matches;
     if (hover.matches || !motionAllowed) {
-      if (mobileCard) startMobileCard();
+      if (visibleCards.has(mobileCard)) pendingCards.add(mobileCard);
+      stopMobileCard();
       cards.forEach(card => {
         setPlayback(card, motionAllowed && (card.matches(':hover') || card.matches(':focus-visible')));
       });
@@ -83,20 +73,11 @@
       if (card !== mobileCard) setPlayback(card, false);
     });
 
-    let next = nextMobileCard();
-    if (next !== mobileCard && !intersectingCards.has(mobileCard)) {
-      startMobileCard(next);
-      next = nextMobileCard();
-    }
+    if (mobileCard && !intersectingCards.has(mobileCard)) stopMobileCard();
+    if (mobileCard) return;
 
-    if (next === mobileCard) {
-      cancelFinish();
-    } else if (finishTimer === null) {
-      finishTimer = setTimeout(() => {
-        startMobileCard(nextMobileCard());
-        render();
-      }, remainingLoopTime(mobileCard));
-    }
+    const next = pendingCards.values().next().value;
+    if (next) startMobileCard(next);
   }
 
   const observer = new IntersectionObserver(entries => {
@@ -117,14 +98,20 @@
       if (isIntersecting) intersectingCards.add(target);
       else intersectingCards.delete(target);
 
-      if (!visibleCards.has(target)) pendingCards.delete(target);
-      else if (!wasVisible || returning) pendingCards.add(target);
-
-      if (returning && target === mobileCard) replayCurrent = true;
+      if (!visibleCards.has(target)) {
+        pendingCards.delete(target);
+      } else if (!wasVisible || returning) {
+        pendingCards.add(target);
+        if (target === mobileCard) replayCurrent = true;
+      }
     });
 
     if (replayCurrent && !hover.matches && !reduced.matches && !document.hidden) {
-      startMobileCard(mobileCard);
+      const returningCard = mobileCard;
+      stopMobileCard();
+      // Commit the still frame before replaying the same card from the start.
+      void returningCard.offsetWidth;
+      startMobileCard(returningCard);
     }
     render();
   }, {
