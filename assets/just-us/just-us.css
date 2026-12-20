@@ -37,10 +37,11 @@ main{display:flex;align-items:center;justify-content:center;min-width:0;min-heig
 /* Leave the photograph visible around the printed set list. */
 .back .cover{background:var(--paper)}
 .back-art{display:block;width:100%;height:100%}
-.back-tracklist{--track-accent:#9f3516;font-family:'Source Serif 4',Georgia,serif}
-.back-tracklist .track-paper{fill:var(--paper);fill-opacity:.97;stroke:#cbbba2;stroke-width:2}
-.back-tracklist .track-heading{fill:var(--track-accent);font-size:28px;font-weight:700;letter-spacing:1px}
-.back-tracklist .track-number{fill:var(--track-accent);font-size:20px;font-weight:600;letter-spacing:1px}
+.back-tracklist{font-family:'Source Serif 4',Georgia,serif}
+.back-tracklist .track-paper{fill:#f1d685;stroke:#c5a95e;stroke-width:2}
+.back-tracklist .track-heading{font-size:28px;font-weight:700;letter-spacing:1px}
+.back-tracklist .track-rule{stroke:var(--navy);stroke-width:2}
+.back-tracklist .track-number{font-size:20px;font-weight:600;letter-spacing:1px}
 .back-tracklist .track-title{font-size:34px;font-weight:700}
 .back-tracklist .track-artist{font-size:23px;font-weight:400}
 .mobile-soundtrack{display:none}
