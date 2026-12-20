@@ -42,7 +42,7 @@ const recommendations = {
         {
           "name": "Delafia",
           "url": "https://www.delafiabar.com/",
-          "note": "Natural wine bar & bottle shop."
+          "note": "Sit at the bar and let them choose for you."
         }
       ]
     },
@@ -60,7 +60,7 @@ const recommendations = {
         {
           "name": "Surf Club",
           "url": "https://downtowndurham.com/directory/surf-club/",
-          "note": "A neighborhood dive bar."
+          "note": "You already know. We love this spot so much. I proposed to Ben here!"
         }
       ],
       "honorable": {
