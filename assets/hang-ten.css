@@ -125,3 +125,27 @@
 @media(max-width:999px) {
  .hang-ten-page .hang-ten-good-to-know .hang-ten-shaka { margin-top:44px; }
 }
+
+
+/* The original villa illustration is reused inside this north-up schematic. */
+.hang-ten-page .hang-ten-coordinates { grid-template-columns:minmax(0, 1.28fr) minmax(0, 1fr); gap:.85cqw; }
+.hang-ten-page .hang-ten-local-map { min-width:0; margin:0; text-align:center; }
+.hang-ten-page .hang-ten-local-map svg { display:block; width:100%; height:auto; max-height:10.65cqw; margin:0 auto; overflow:visible; }
+.hang-ten-page .hang-ten-local-map figcaption { font-size:.61cqw; line-height:1.2; color:#536575; margin-top:.1cqw; white-space:nowrap; }
+.hang-ten-page .hang-ten-local-map figcaption a { color:inherit; text-decoration:none; }
+.hang-ten-page .hang-ten-local-map figcaption a:hover { text-decoration:underline; }
+.hang-ten-page .hang-ten-coordinates .hang-ten-place-copy { min-width:0; }
+.hang-ten-page .hang-ten-coordinates .hang-ten-section-title { font-size:1.55cqw; white-space:nowrap; }
+.hang-ten-page .hang-ten-coordinates .hang-ten-villa-name { font-weight:700; margin-bottom:.28cqw; }
+.hang-ten-page .hang-ten-coordinates address { font-style:normal; font-size:.91cqw; line-height:1.35; color:var(--navy); }
+.hang-ten-page .hang-ten-coordinates .hang-ten-villa-note { margin-top:.55cqw; font-size:.91cqw; line-height:1.34; }
+@media(max-width:999px) {
+  .hang-ten-page .hang-ten-coordinates { grid-template-columns:1fr; gap:20px; }
+  .hang-ten-page .hang-ten-local-map svg { width:min(100%,350px); max-height:none; }
+  .hang-ten-page .hang-ten-local-map figcaption { font-size:10px; margin-top:5px; }
+  .hang-ten-page .hang-ten-coordinates .hang-ten-section-title { font-size:26px; white-space:normal; }
+  .hang-ten-page .hang-ten-coordinates .hang-ten-villa-name { margin-bottom:5px; }
+  .hang-ten-page .hang-ten-coordinates address,
+  .hang-ten-page .hang-ten-coordinates .hang-ten-villa-note { font-size:16px; }
+  .hang-ten-page .hang-ten-coordinates .hang-ten-villa-note { margin-top:10px; }
+}
