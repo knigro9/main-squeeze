@@ -159,6 +159,8 @@ body.our-story-page > .story {
 .story-feature-copy > :first-child { margin-top: clamp(24px, 4cqw, 44px); }
 .story-feature-copy p + p { margin-top: .75em; }
 .story-photo-gallery {
+  --album-paper: #fdf8ee;
+  --album-border: #cec2a9;
   max-width: 64rem;
   margin: clamp(42px, 6cqw, 68px) auto 0;
 }
@@ -176,15 +178,20 @@ body.our-story-page > .story {
 .story-timeline li:last-child { padding-bottom: 0; }
 .story-timeline h4 {
   position: relative;
-  margin: 0 0 .42em;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  margin: 0 0 .65rem;
+  padding: .4em .72em;
+  border: 1px solid var(--album-border);
+  background: var(--album-paper);
   color: var(--navy);
-  font: 400 clamp(25px, 2.8cqw, 35px)/1.16 "Instrument Serif", "Times New Roman", serif;
+  font: 400 clamp(14px, 1.5cqw, 17px)/1.32 "IBM Plex Mono", "Courier New", monospace;
 }
 .story-timeline h4::before {
   content: "";
   position: absolute;
-  top: calc(.58em - 4px);
-  left: calc(-1 * clamp(17px, 3cqw, 34px) - 4.5px);
+  top: calc(50% - 4px);
+  left: calc(-1 * clamp(17px, 3cqw, 34px) - 5.5px);
   width: 8px;
   aspect-ratio: 1;
   border-radius: 50%;
@@ -199,8 +206,8 @@ body.our-story-page > .story {
 .story-print {
   position: relative;
   aspect-ratio: 4 / 3;
-  border: 1px solid #cec2a9;
-  background: #fdf8ee;
+  border: 1px solid var(--album-border);
+  background: var(--album-paper);
 }
 .story-print > :is(span, img) {
   position: absolute;
