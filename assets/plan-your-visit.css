@@ -241,7 +241,7 @@
 }
 /* Give the recommendations room at shorter desktop heights without changing the rack when tabs switch. */
 @media (min-width: 901px) and (min-height: 691px) and (max-height: 800px) {
-  .key-rack { max-width: clamp(840px, calc(100vh + 141px), 940px); }
+  .key-rack { max-width: clamp(790px, calc(100vh + 91px), 940px); margin-top: 20px; }
 }
 @media (min-width: 901px) and (max-height: 690px) {
   .key-guide { padding: 0 0 8px; }
