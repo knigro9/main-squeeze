@@ -20,7 +20,12 @@
 .home-page .celebrations .event-card::before { display:none; }
 .home-page .celebrations .event-card:hover,
 .home-page .celebrations .event-card:nth-child(even):hover { transform:translateY(-3px); box-shadow:0 8px 16px #173b5b12; }
-.home-page .celebrations .event-card :is(.just-us-clink-burst,.wf-whole,.wf-bite,.party-inner-turn,.party-tiles-a,.party-tiles-b,.party-sparkles) { animation-duration:2.3s!important; }
+.home-page .celebrations .event-card :is(.just-us-clink-burst,.wf-whole,.wf-bite,.party-inner-turn,.party-tiles-a,.party-tiles-b,.party-sparkles) {
+ animation-duration:calc(2.3s * var(--card-time-scale, 1))!important;
+}
+@media (hover: none), (pointer: coarse) {
+ .home-page .celebrations { --card-time-scale:1.13; }
+}
 
 
 

@@ -51,8 +51,24 @@
   cards.forEach(card => {
     const splash = card.querySelector('.splash-svg');
     if (splash) {
+      // Keep the SVG splash at the same pace as the other card animations.
+      const timings = [...splash.querySelectorAll('animate, animateMotion')].map(animation => ({
+        animation,
+        duration: parseFloat(animation.getAttribute('dur')),
+        delay: parseFloat(animation.getAttribute('begin')),
+      }));
+      const syncSplashSpeed = () => {
+        const scale = Number(getComputedStyle(splash).getPropertyValue('--card-time-scale')) || 1;
+        timings.forEach(({animation, duration, delay}) => {
+          animation.setAttribute('dur', `${(duration * scale).toFixed(3)}s`);
+          animation.setAttribute('begin', `${(delay * scale).toFixed(3)}s`);
+        });
+      };
+
       splash.pauseAnimations();
+      syncSplashSpeed();
       splash.setCurrentTime(0);
+      hover.addEventListener('change', syncSplashSpeed);
     }
     observer.observe(card);
     ['pointerenter', 'pointerleave', 'focus', 'blur'].forEach(event => card.addEventListener(event, render));
