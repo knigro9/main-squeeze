@@ -3,10 +3,11 @@
   const cards = [...document.querySelectorAll('.celebrations .event-card')];
   const reduced = matchMedia('(prefers-reduced-motion:reduce)');
   const hover = matchMedia('(hover:hover) and (pointer:fine)');
-  const visibleCards = new Set();
+  const eligibleCards = new Set();
   const intersectingCards = new Set();
+  const visibleArtwork = new Set();
+  const readyCards = new Set(cards);
   const pendingCards = new Set();
-  const cardsAboveReplayPoint = new Set();
   const visibleRatio = 0.38;
   const replayRatio = 0.64;
   let mobileCard;
@@ -50,9 +51,12 @@
   function startMobileCard(card) {
     mobileCard = card;
     pendingCards.delete(card);
+    readyCards.delete(card);
     setPlayback(card, true, true);
     finishTimer = setTimeout(() => {
       stopMobileCard();
+      // A return during the previous pass can queue this same card again.
+      if (pendingCards.has(card)) void card.offsetWidth;
       render();
     }, passDuration(card));
   }
@@ -60,7 +64,10 @@
   function render() {
     const motionAllowed = !document.hidden && !reduced.matches;
     if (hover.matches || !motionAllowed) {
-      if (visibleCards.has(mobileCard)) pendingCards.add(mobileCard);
+      if (eligibleCards.has(mobileCard) && visibleArtwork.has(mobileCard)) {
+        readyCards.add(mobileCard);
+        pendingCards.add(mobileCard);
+      }
       stopMobileCard();
       cards.forEach(card => {
         setPlayback(card, motionAllowed && (card.matches(':hover') || card.matches(':focus-visible')));
@@ -81,38 +88,39 @@
   }
 
   const observer = new IntersectionObserver(entries => {
-    let replayCurrent = false;
-    entries.forEach(({target, isIntersecting, intersectionRatio, boundingClientRect, rootBounds}) => {
-      const wasVisible = visibleCards.has(target);
-      const clippedAtTop = boundingClientRect.top < (rootBounds?.top ?? 0);
-      const returnRatio = rootBounds && rootBounds.height < boundingClientRect.height * replayRatio
-        ? visibleRatio : replayRatio;
-      const returning = cardsAboveReplayPoint.has(target) && intersectionRatio >= returnRatio;
+    const changedCards = new Set();
+    for (const {target, isIntersecting, intersectionRatio, boundingClientRect, rootBounds} of entries) {
+      if (target.hasAttribute('data-card-art')) {
+        const card = target.closest('.event-card');
+        changedCards.add(card);
+        if (isIntersecting) {
+          visibleArtwork.add(card);
+        } else {
+          visibleArtwork.delete(card);
+          // Card edges can cross a percentage threshold without the artwork leaving.
+          readyCards.add(card);
+        }
+        continue;
+      }
 
-      if (clippedAtTop && intersectionRatio < returnRatio) cardsAboveReplayPoint.add(target);
-      else cardsAboveReplayPoint.delete(target);
-
-      if (intersectionRatio < visibleRatio) visibleCards.delete(target);
-      else if (!clippedAtTop || intersectionRatio >= returnRatio) visibleCards.add(target);
-
+      changedCards.add(target);
       if (isIntersecting) intersectingCards.add(target);
       else intersectingCards.delete(target);
 
-      if (!visibleCards.has(target)) {
-        pendingCards.delete(target);
-      } else if (!wasVisible || returning) {
-        pendingCards.add(target);
-        if (target === mobileCard) replayCurrent = true;
+      const clippedAtTop = boundingClientRect.top < (rootBounds?.top ?? 0);
+      const roomForReplay = rootBounds && rootBounds.height >= boundingClientRect.height * replayRatio;
+      const requiredRatio = clippedAtTop && roomForReplay ? replayRatio : visibleRatio;
+      if (intersectionRatio >= requiredRatio) eligibleCards.add(target);
+      else eligibleCards.delete(target);
+    }
+
+    changedCards.forEach(card => {
+      if (readyCards.has(card) && eligibleCards.has(card) && visibleArtwork.has(card)) {
+        pendingCards.add(card);
+      } else {
+        pendingCards.delete(card);
       }
     });
-
-    if (replayCurrent && !hover.matches && !reduced.matches && !document.hidden) {
-      const returningCard = mobileCard;
-      stopMobileCard();
-      // Commit the still frame before replaying the same card from the start.
-      void returningCard.offsetWidth;
-      startMobileCard(returningCard);
-    }
     render();
   }, {
     // The fixed mobile masthead covers the first 64 pixels of the viewport.
@@ -146,6 +154,7 @@
       hover.addEventListener('change', syncSplashSpeed);
     }
     observer.observe(card);
+    observer.observe(card.querySelector('[data-card-art]'));
     ['pointerenter', 'pointerleave', 'focus', 'blur'].forEach(event => card.addEventListener(event, render));
   });
 
