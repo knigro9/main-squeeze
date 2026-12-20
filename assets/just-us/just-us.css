@@ -110,7 +110,7 @@ main{display:flex;align-items:center;justify-content:center;min-width:0;min-heig
  .back-tracklist { display:none; }
  .just-us-page .mobile-soundtrack:not([hidden]) {
   position:absolute; top:100%; left:50%; transform:translateX(-50%);
-  display:grid; gap:12px; width:min(calc(100vw - 32px),420px); margin:64px 0 32px;
+  display:grid; gap:16px; width:min(calc(100vw - 32px),420px); margin:64px 0 32px;
   padding:0; list-style:none; counter-reset:track;
  }
  .mobile-soundtrack li { display:grid; grid-template-columns:24px 1fr; column-gap:10px; text-align:left; counter-increment:track; }
