@@ -191,6 +191,23 @@
 @media (min-width: 901px) {
   .key-picks { padding-top: 4px; }
   .key-picks-grid { max-width: 940px; gap: 36px; }
+  .key-picks-grid[data-category="Food"] article:nth-child(-n+2) .pick-entry {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+    gap: 12px;
+    align-items: baseline;
+    min-height: 48px;
+  }
+  .key-guide .key-picks-grid[data-category="Food"] article:nth-child(-n+2) .pick-entry .place {
+    font-size: clamp(20px, 1.8vw, 23px);
+    margin: 0;
+  }
+  .key-picks-grid[data-category="Food"] article:nth-child(-n+2) .pick-entry + .pick-entry {
+    margin-top: 8px;
+  }
+  .key-picks-grid[data-category="Food"] article:nth-child(-n+2) .pick-entry .note {
+    margin: 0;
+  }
   .key-picks-grid article { position: relative; }
   .key-picks-grid article + article::before {
     content: "";
