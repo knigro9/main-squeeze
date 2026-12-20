@@ -10,7 +10,7 @@
   const pendingCards = new Set();
   const visibleRatio = 0.38;
   const replayRatio = 0.64;
-  const handoffPause = 200;
+  const handoffPause = 300;
   let mobileCard;
   let finishTimer = null;
   let handoffTimer = null;
