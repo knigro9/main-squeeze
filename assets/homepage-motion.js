@@ -10,8 +10,10 @@
   const pendingCards = new Set();
   const visibleRatio = 0.38;
   const replayRatio = 0.64;
+  const handoffPause = 200;
   let mobileCard;
   let finishTimer = null;
+  let handoffTimer = null;
 
   function passDuration(card) {
     const splash = card.querySelector('.splash-svg');
@@ -55,9 +57,10 @@
     setPlayback(card, true, true);
     finishTimer = setTimeout(() => {
       stopMobileCard();
-      // A return during the previous pass can queue this same card again.
-      if (pendingCards.has(card)) void card.offsetWidth;
-      render();
+      handoffTimer = setTimeout(() => {
+        handoffTimer = null;
+        render();
+      }, handoffPause);
     }, passDuration(card));
   }
 
@@ -69,6 +72,8 @@
         pendingCards.add(mobileCard);
       }
       stopMobileCard();
+      clearTimeout(handoffTimer);
+      handoffTimer = null;
       cards.forEach(card => {
         setPlayback(card, motionAllowed && (card.matches(':hover') || card.matches(':focus-visible')));
       });
@@ -81,7 +86,7 @@
     });
 
     if (mobileCard && !intersectingCards.has(mobileCard)) stopMobileCard();
-    if (mobileCard) return;
+    if (mobileCard || handoffTimer !== null) return;
 
     const next = pendingCards.values().next().value;
     if (next) startMobileCard(next);
