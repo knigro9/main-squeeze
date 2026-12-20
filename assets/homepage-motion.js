@@ -4,16 +4,19 @@
   const reduced = matchMedia('(prefers-reduced-motion:reduce)');
   const hover = matchMedia('(hover:hover) and (pointer:fine)');
   const visibleCards = new Set();
+  const intersectingCards = new Set();
+  const pendingCards = new Set();
   const cardsAboveReplayPoint = new Set();
-  const finishTimers = new Map();
   const visibleRatio = 0.38;
   const replayRatio = 0.64;
+  let mobileCard;
+  let finishTimer = null;
 
-  function cancelFinish(card) {
-    if (!finishTimers.has(card)) return;
-    clearTimeout(finishTimers.get(card));
-    finishTimers.delete(card);
-    card.querySelectorAll('.splash-svg :is(animate, animateMotion)').forEach(animation => {
+  function cancelFinish() {
+    if (finishTimer === null) return;
+    clearTimeout(finishTimer);
+    finishTimer = null;
+    mobileCard.querySelectorAll('.splash-svg :is(animate, animateMotion)').forEach(animation => {
       animation.setAttribute('repeatCount', 'indefinite');
     });
   }
@@ -35,29 +38,69 @@
 
     const artwork = card.querySelector('.just-us-clink-burst, .wf-whole, .party-inner-turn');
     const timing = artwork?.getAnimations()[0]?.effect.getComputedTiming();
-    if (!timing || timing.localTime === null || timing.duration <= 0) return 0;
-    return timing.duration - timing.localTime % timing.duration;
+    if (!timing || timing.duration <= 0) return 0;
+    return timing.duration - (timing.localTime ?? 0) % timing.duration;
   }
 
-  const render = () => cards.forEach(card => {
-    const motionAllowed = !document.hidden && !reduced.matches;
-    if (hover.matches || !motionAllowed) cancelFinish(card);
-
-    const active = hover.matches
-      ? card.matches(':hover')
-      : visibleCards.has(card) || finishTimers.has(card);
-    const playing = motionAllowed && (active || card.matches(':focus-visible'));
-    if (playing === card.classList.contains('is-performing')) return;
-
+  function setPlayback(card, playing) {
+    if (!card || playing === card.classList.contains('is-performing')) return;
     card.classList.toggle('is-performing', playing);
     const splash = card.querySelector('.splash-svg');
     if (splash) {
       splash.setCurrentTime(0);
       playing ? splash.unpauseAnimations() : splash.pauseAnimations();
     }
-  });
+  }
+
+  function startMobileCard(card) {
+    cancelFinish();
+    setPlayback(mobileCard, false);
+    // Commit the still frame before restarting an animation on the same card.
+    if (card && card === mobileCard) void card.offsetWidth;
+    mobileCard = card;
+    pendingCards.delete(card);
+    setPlayback(card, true);
+  }
+
+  function nextMobileCard() {
+    return cards.find(card => card.matches(':focus-visible')) ??
+      pendingCards.values().next().value ??
+      (visibleCards.has(mobileCard) ? mobileCard : visibleCards.values().next().value);
+  }
+
+  function render() {
+    const motionAllowed = !document.hidden && !reduced.matches;
+    if (hover.matches || !motionAllowed) {
+      if (mobileCard) startMobileCard();
+      cards.forEach(card => {
+        setPlayback(card, motionAllowed && (card.matches(':hover') || card.matches(':focus-visible')));
+      });
+      return;
+    }
+
+    // A pointer change can leave a desktop hover animation running.
+    cards.forEach(card => {
+      if (card !== mobileCard) setPlayback(card, false);
+    });
+
+    let next = nextMobileCard();
+    if (next !== mobileCard && !intersectingCards.has(mobileCard)) {
+      startMobileCard(next);
+      next = nextMobileCard();
+    }
+
+    if (next === mobileCard) {
+      cancelFinish();
+    } else if (finishTimer === null) {
+      finishTimer = setTimeout(() => {
+        startMobileCard(nextMobileCard());
+        render();
+      }, remainingLoopTime(mobileCard));
+    }
+  }
 
   const observer = new IntersectionObserver(entries => {
+    let replayCurrent = false;
     entries.forEach(({target, isIntersecting, intersectionRatio, boundingClientRect, rootBounds}) => {
       const wasVisible = visibleCards.has(target);
       const clippedAtTop = boundingClientRect.top < (rootBounds?.top ?? 0);
@@ -71,21 +114,18 @@
       if (intersectionRatio < visibleRatio) visibleCards.delete(target);
       else if (!clippedAtTop || intersectionRatio >= returnRatio) visibleCards.add(target);
 
-      if (!isIntersecting || visibleCards.has(target)) {
-        cancelFinish(target);
-      } else if (wasVisible && !hover.matches && target.classList.contains('is-performing')) {
-        finishTimers.set(target, setTimeout(() => {
-          cancelFinish(target);
-          render();
-        }, remainingLoopTime(target)));
-      }
+      if (isIntersecting) intersectingCards.add(target);
+      else intersectingCards.delete(target);
 
-      if (returning && !hover.matches && target.classList.contains('is-performing')) {
-        // Apply the still frame before re-adding the class so the CSS animations restart.
-        target.classList.remove('is-performing');
-        void target.offsetWidth;
-      }
+      if (!visibleCards.has(target)) pendingCards.delete(target);
+      else if (!wasVisible || returning) pendingCards.add(target);
+
+      if (returning && target === mobileCard) replayCurrent = true;
     });
+
+    if (replayCurrent && !hover.matches && !reduced.matches && !document.hidden) {
+      startMobileCard(mobileCard);
+    }
     render();
   }, {
     // The fixed mobile masthead covers the first 64 pixels of the viewport.
