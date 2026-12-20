@@ -396,7 +396,7 @@
 }
 @keyframes partyTilesA {
   0%, 100% { opacity: 1; }
-  50%      { opacity: 0.25; }
+  50%      { opacity: 0.62; }
 }
 @keyframes partyTilesB {
   0%, 100% { opacity: 0.25; }
@@ -417,7 +417,7 @@
 </style>
 
 
-<link rel="stylesheet" href="assets/site-margins.css?v=20261130-dashes">
+<link rel="stylesheet" href="assets/site-margins.css?v=smoother-disco">
 <link rel="stylesheet" href="assets/homepage.css?v=one-pass-cards">
 <link rel="stylesheet" href="assets/mobile-layout.css?v=3">
 <script src="script.js?v=mobile-menu" defer></script>
@@ -578,7 +578,7 @@
               <circle cx="160" cy="66" r="9" class="party-line"></circle>
               <circle cx="160" cy="145" r="78" class="party-line"></circle>
 
-              <g clip-path="url(#partyBallClip)" class="party-inner-turn">
+              <g clip-path="url(#partyBallClip)">
                 <path d="M72 145 H248" class="party-line party-thin"></path>
                 <path d="M77 116 C110 129 210 129 243 116" class="party-line party-thin"></path>
                 <path d="M77 174 C110 161 210 161 243 174" class="party-line party-thin"></path>
@@ -587,25 +587,27 @@
                 <path d="M117 75 C138 81 182 81 203 75" class="party-line party-thin"></path>
                 <path d="M117 215 C138 209 182 209 203 215" class="party-line party-thin"></path>
 
-                <path d="M160 67 V223" class="party-line party-thin"></path>
-                <path d="M137 69 C147 102 147 188 137 221" class="party-line party-thin"></path>
-                <path d="M183 69 C173 102 173 188 183 221" class="party-line party-thin"></path>
-                <path d="M113 80 C128 110 128 180 113 210" class="party-line party-thin"></path>
-                <path d="M207 80 C192 110 192 180 207 210" class="party-line party-thin"></path>
+                <g class="party-inner-turn">
+                  <path d="M160 67 V223" class="party-line party-thin"></path>
+                  <path d="M137 69 C147 102 147 188 137 221" class="party-line party-thin"></path>
+                  <path d="M183 69 C173 102 173 188 183 221" class="party-line party-thin"></path>
+                  <path d="M113 80 C128 110 128 180 113 210" class="party-line party-thin"></path>
+                  <path d="M207 80 C192 110 192 180 207 210" class="party-line party-thin"></path>
 
-                <g class="party-tiles-a">
-                  <rect x="107" y="111" width="20" height="19" class="party-fill"></rect>
-                  <rect x="142" y="135" width="20" height="19" class="party-fill"></rect>
-                  <rect x="181" y="104" width="20" height="19" class="party-fill"></rect>
-                  <rect x="194" y="155" width="20" height="19" class="party-fill"></rect>
-                  <rect x="124" y="170" width="20" height="19" class="party-fill"></rect>
-                </g>
-                <g class="party-tiles-b">
-                  <rect x="91" y="144" width="20" height="19" class="party-fill"></rect>
-                  <rect x="148" y="91" width="20" height="19" class="party-fill"></rect>
-                  <rect x="173" y="130" width="20" height="19" class="party-fill"></rect>
-                  <rect x="149" y="190" width="20" height="19" class="party-fill"></rect>
-                  <rect x="211" y="120" width="20" height="19" class="party-fill"></rect>
+                  <g class="party-tiles-a">
+                    <rect x="107" y="111" width="20" height="19" class="party-fill"></rect>
+                    <rect x="142" y="135" width="20" height="19" class="party-fill"></rect>
+                    <rect x="181" y="104" width="20" height="19" class="party-fill"></rect>
+                    <rect x="194" y="155" width="20" height="19" class="party-fill"></rect>
+                    <rect x="124" y="170" width="20" height="19" class="party-fill"></rect>
+                  </g>
+                  <g class="party-tiles-b">
+                    <rect x="91" y="144" width="20" height="19" class="party-fill"></rect>
+                    <rect x="148" y="91" width="20" height="19" class="party-fill"></rect>
+                    <rect x="173" y="130" width="20" height="19" class="party-fill"></rect>
+                    <rect x="149" y="190" width="20" height="19" class="party-fill"></rect>
+                    <rect x="211" y="120" width="20" height="19" class="party-fill"></rect>
+                  </g>
                 </g>
               </g>
 

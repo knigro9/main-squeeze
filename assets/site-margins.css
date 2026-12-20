@@ -212,17 +212,20 @@
 .home-page .celebrations .event-card:not(.is-performing) .wf-bite { opacity:0; }
 .home-page .celebrations .event-card .splash-svg { opacity:0; transition:opacity 450ms ease; }
 .home-page .celebrations .event-card.is-performing .splash-svg { opacity:1; }
-.home-page .celebrations .event-card .party-inner-turn { animation-name:home-disco-phrase!important; }
+.home-page .celebrations .event-card .party-inner-turn {
+  animation-name:home-disco-phrase!important;
+  animation-timing-function:cubic-bezier(.45,0,.55,1)!important;
+}
 .home-page .celebrations .event-card .party-tiles-b { opacity:0; animation-name:home-disco-tiles!important; }
 .home-page .celebrations .event-card .party-sparkles { opacity:.45; }
 @keyframes home-disco-phrase {
-  0%,100% { transform:translateX(0) scaleX(1); }
-  30% { transform:translateX(-8px) scaleX(.94); }
-  70% { transform:translateX(8px) scaleX(1.04); }
+  0%,100% { transform:translateX(0); }
+  25% { transform:translateX(-6px); }
+  75% { transform:translateX(6px); }
 }
 @keyframes home-disco-tiles {
   0%,100% { opacity:0; }
-  50% { opacity:1; }
+  50% { opacity:.58; }
 }
 
 /* Each celebration uses its title ink for every text element. */
