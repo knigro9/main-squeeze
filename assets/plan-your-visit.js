@@ -75,12 +75,12 @@ const recommendations = {
         {
           "name": "Ideal’s",
           "url": "https://idealsdeli.com/",
-          "label": "Lunch"
+          "note": "Sandwiches."
         },
         {
           "name": "Rose’s",
           "url": "https://rosesdurham.com/",
-          "label": "Dinner"
+          "note": "Noodles & dumplings."
         }
       ]
     },
@@ -89,12 +89,12 @@ const recommendations = {
         {
           "name": "Taqueria La Becerrita",
           "url": "https://www.discoverdurham.com/directory/taqueria-la-becerrita/",
-          "label": "Lunch"
+          "note": "Tacos."
         },
         {
           "name": "Mateo",
           "url": "https://mateotapas.com/",
-          "label": "Dinner"
+          "note": "Spanish tapas."
         }
       ]
     },
