@@ -289,3 +289,97 @@
   .story-heading { gap: 8px; }
   .story-heading img { width: 17%; }
 }
+
+/* Phone QA: make useful content the priority, without altering the desktop spreads. */
+@media (max-width: 700px) {
+  /* Keep the hand-drawn matchbooks together as a compact, labeled category selector. */
+  .key-guide .key-rack {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(5px, 2vw, 16px);
+    width: 100%;
+    max-width: 500px;
+    margin: 16px auto 14px;
+  }
+  .key-guide .key-tab {
+    --book-offset: 0px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 6px;
+    padding: 5px 0 9px;
+    min-height: 44px;
+  }
+  .key-guide .illustrated-book { width: min(100%, 108px); }
+  .key-guide .key-label {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+    font: 600 clamp(12px, 3.4vw, 14px)/1.15 "Source Serif 4", Georgia, serif;
+    text-align: center;
+  }
+  .key-guide .key-tab[aria-selected="true"] .key-label { color: #a33f1c; }
+  .key-guide .key-tab::after { width: min(70%, 42px); height: 2px; }
+  .key-guide .key-heading { gap: 12px; padding-bottom: 16px; }
+  .key-guide .key-heading h1 { font-size: clamp(38px, 10.8vw, 55px); }
+  .key-guide .durham-intro { font-size: 15px; line-height: 1.45; }
+  .key-guide .key-picks { padding-top: 0; }
+  .key-guide .key-picks-grid article {
+    display: block;
+    padding: 15px 0 19px;
+  }
+  .key-guide .key-picks-grid article:last-child { border-bottom: 0; }
+  .key-guide .key-picks-grid h3 { margin: 0 0 7px; font-size: 17px; }
+  .key-guide .key-picks-grid .place { font-size: 26px; line-height: 1.14; }
+  .key-guide .pick-entry .place:has(+ .note) { margin-bottom: 9px; }
+  .key-guide .key-picks-grid .note { font-size: 16px; line-height: 1.43; }
+  .key-guide .pick-entry + .pick-entry { margin-top: 16px; }
+  .key-guide .honorable-mention { margin-top: 14px; }
+
+  /* Show the event information before the future photo strip. */
+  .party-sketch .photobooth-details { gap: 30px; padding-top: 26px; }
+  .party-sketch .plain-events { grid-row: 1; min-width: 0; }
+  .party-sketch .photo-strip-wrap { grid-row: 2; margin: 8px auto 0; }
+  .party-sketch .plain-events article { padding-block: 23px; }
+  .party-sketch .plain-events article:first-child { padding-top: 0; }
+  .party-sketch .plain-events article:last-child { padding-bottom: 0; }
+
+  /* Let the story read continuously rather than forcing a blank first screen. */
+  body.our-story-page { display: block; block-size: auto; min-height: 100svh; }
+  .our-story-page .story-first-screen { min-block-size: 0; padding-block-end: 10px; }
+  .our-story-page .story-opening { min-block-size: 0; }
+  .our-story-page .story-text:not(:has(p)) { min-block-size: 32px; }
+  .our-story-page .story-continuation { padding-top: 28px; }
+
+  /* iOS-friendly form controls and status messaging. */
+  .rsvp-wrap .status:empty { display: none; }
+  .rsvp-wrap .rsvp-note { margin-top: 20px; }
+  .rsvp-wrap .remove-guest { min-height: 44px; padding: 0 4px; }
+  .rsvp-wrap .rsvp-card :is(input, select, textarea) { font-size: 16px; }
+  .rsvp-wrap .back { min-height: 44px; display: inline-flex; align-items: center; }
+}
+@media (max-width: 520px) {
+  /* Keep the registry's art, title and fund actions clear at every phone height. */
+  .generosity-page .registry-spread {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(64px, 28%);
+    align-items: center;
+    gap: 12px;
+    margin-top: 0;
+  }
+  .registry-spread > h1 { margin: 0; font-size: clamp(36px, 10vw, 47px); }
+  .registry-spread > .art { display: contents; }
+  .registry-spread > .art .turntable { position: static; margin: 0; width: 100%; }
+  .registry-spread :is(.registry-note, .registry-gifts) { grid-column: 1 / -1; }
+  .registry-spread .registry-note { margin: 0 0 8px; font-size: 16px; line-height: 1.45; }
+  .registry-spread .fund-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .registry-spread .fund-card { display: flex; padding: 15px; }
+  .registry-spread .fund-card h2 { font-size: 25px; line-height: 1.1; }
+  .registry-spread .fund-card p { font-size: 16px; line-height: 1.4; margin-bottom: 12px; }
+  .registry-spread .fund-button { min-height: 48px; width: 100%; font-size: 16px; }
+}
