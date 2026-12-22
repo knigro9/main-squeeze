@@ -24,7 +24,7 @@
  animation-duration:calc(2.3s * var(--card-time-scale, 1))!important;
  animation-iteration-count:var(--card-iterations, infinite)!important;
 }
-@media (hover: none), (pointer: coarse) {
+@media (max-width: 999px), (hover: none), (pointer: coarse) {
  .home-page .celebrations {
   --card-time-scale:1.13;
   --card-iterations:1;
@@ -102,4 +102,14 @@
 @keyframes home-clink-soft {
  0%,32%,72%,100% { opacity:0; }
  6%,18%,44%,56% { opacity:1; }
+}
+
+/* Phone cards play automatically when their artwork enters the viewport. */
+@media (max-width: 999px), (hover: none), (pointer: coarse) {
+ .home-page .celebrations .event-card:hover,
+ .home-page .celebrations .event-card:nth-child(even):hover { transform: none; box-shadow: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+ .home-page .celebrations .event-card .splash-svg { opacity: 0 !important; }
+ .home-page .celebrations .event-card :is(.just-us-clink-burst,.wf-whole,.wf-bite,.party-inner-turn,.party-tiles-a,.party-tiles-b,.party-sparkles) { animation: none !important; }
 }
