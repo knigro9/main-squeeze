@@ -1,0 +1,116 @@
+/* Chapter links act like the contents of a little printed photo journal. */
+.spread-nav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: clamp(14px, 1.7vw, 26px);
+  flex: 0 0 auto;
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: clamp(13px, 1.15vw, 17px);
+  font-weight: 600;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+.spread-nav a {
+  padding: 9px 0 6px;
+  border-bottom: 1px solid transparent;
+  color: var(--navy);
+  text-decoration: none;
+  transition: color .18s, border-color .18s;
+}
+.spread-nav a[aria-current="page"], .spread-nav a:hover { color: var(--orange); border-bottom-color: var(--orange); text-decoration: none; }
+.spread-nav a:focus-visible { outline: 2px solid var(--orange); outline-offset: 4px; }
+.story-intro .story-heading img { width: 11%; flex: 0 0 auto; }
+.story-intro .story-heading .spread-nav { margin-left: 4px; }
+.story-gallery { display: block; padding-bottom: 28px; }
+.story-gallery .story-heading { margin-bottom: clamp(13px, 2.4svh, 25px); }
+.story-gallery .story-rule { border-top-width: 1px; }
+.elopement-heading .story-rule { flex: 1; border-top: 1px solid var(--orange); }
+.photo-strips { display: grid; gap: clamp(14px, 2.1svh, 26px); }
+.photo-strip {
+  display: grid;
+  grid-template-columns: 14.2% minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(14px, 2vw, 30px);
+  padding-top: clamp(12px, 1.6svh, 22px);
+  border-top: 1px solid #d9571c55;
+}
+.photo-strip h2 {
+  font: 600 italic clamp(22px, 2.15cqw, 32px)/1.08 "Source Serif 4", Georgia, serif;
+  color: var(--navy);
+  max-width: 11ch;
+  margin-top: 2px;
+}
+.strip-photos {
+  display: flex;
+  align-items: start;
+  gap: clamp(8px, 1.05cqw, 18px);
+  padding-bottom: 5px;
+  min-width: 0;
+}
+.spread-frame {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  background: #dcd9c4;
+  border: 1px solid #81876b66;
+  height: clamp(110px, 19.7svh, 218px);
+  flex: var(--crop, 1) 1 0;
+}
+/* Warm blank paper frames, never synthetic stand-ins for the couple. */
+.spread-frame:nth-child(3n+2) { background: #b7bea5; border-color: #838a70; }
+.spread-frame:nth-child(3n) { background: #e8d6ae; border-color: #bc9f72; }
+.spread-frame::after { content: ''; position: absolute; inset: 5px; border: 1px solid #f7efdf6b; pointer-events: none; }
+.spread-frame:has(img) { background: transparent; border: 0; }
+.spread-frame:has(img)::after { content: none; }
+.spread-frame img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--photo-position, center); }
+/* Small intentional lifts keep the vertical grid intact without looking mechanical. */
+.strip-travels .spread-frame:nth-child(2), .strip-nights .spread-frame:nth-child(4),
+.strip-little .spread-frame:nth-child(2), .strip-proposal .spread-frame:nth-child(5) { margin-top: 6px; }
+.strip-halloween .spread-frame:nth-child(3), .strip-durham .spread-frame:nth-child(2) { height: clamp(100px, 18.7svh, 208px); margin-top: 7px; }
+/* The existing album remains interactive and its chapter link clears the flip caption. */
+.just-us-page > .record-main { position: relative; }
+.just-us-page .record-main .record-nav { position: absolute; top: 0; right: 0; justify-content: flex-end; }
+.just-us-page > .elopement-spread { display: block; padding: 0 0 30px; container-type: inline-size; }
+.elopement-heading { display: flex; align-items: center; gap: clamp(14px, 2vw, 30px); margin-bottom: clamp(18px, 3svh, 34px); }
+.elopement-heading h1 { font: 400 clamp(34px, min(5.2cqw, 7.2svh), 82px)/.98 "DM Serif Display", Georgia, serif; color: var(--orange); }
+.elopement-heading h1 em { font-weight: 400; }
+.elopement-heading p { font-size: clamp(13px, 1.35cqw, 18px); margin-top: 8px; }
+.elopement-heading p span { color: var(--orange); margin: 0 3px; }
+.elopement-layout { display: grid; grid-template-columns: 40% minmax(0, 1fr) 19%; grid-template-rows: auto 1fr; gap: clamp(12px, 1.6cqw, 24px); align-items: stretch; }
+.elopement-cover { grid-row: span 2; min-height: clamp(340px, 58svh, 580px); height: auto; background: #b7bea5; }
+.elopement-narration { grid-column: 2 / -1; padding: 2px 0 clamp(12px, 2svh, 22px) 15px; border-left: 2px solid var(--orange); }
+.elopement-narration h2 { font: 400 clamp(32px, 3.6cqw, 54px)/1 "DM Serif Display", Georgia, serif; }
+.elopement-narration p { margin-top: 9px; font-size: clamp(16px, 1.55cqw, 22px); line-height: 1.4; max-width: 42ch; }
+.elopement-details { display: grid; grid-template-columns: 1fr 1.13fr; grid-template-rows: 1fr 1fr; gap: clamp(8px, 1.2cqw, 16px); min-width: 0; }
+.elopement-details .spread-frame, .elopement-final { height: auto; min-height: 100px; }
+.elopement-final { margin-top: 22px; background: #e8d6ae; }
+@media (max-width: 850px) {
+  .story-heading, .elopement-heading { flex-wrap: wrap; gap: 10px 14px; }
+  .story-heading .spread-nav, .elopement-heading .spread-nav { order: 5; justify-content: flex-start; flex: 1 0 100%; }
+  .story-intro .story-heading .spread-nav { margin-left: 0; }
+  .story-gallery .story-heading { margin-bottom: 15px; }
+  .photo-strip { grid-template-columns: 1fr; gap: 12px; }
+  .photo-strip h2 { max-width: none; font-size: 24px; }
+  .strip-photos { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 9px; }
+  .strip-photos .spread-frame:nth-child(n) { grid-column: span 2; width: 100%; height: auto; aspect-ratio: 1; margin-top: 0; }
+  .strip-photos .spread-frame:nth-child(1), .strip-photos .spread-frame:nth-child(2) { grid-column: span 3; aspect-ratio: 1.2; }
+  .photo-strips { gap: 23px; }
+  .just-us-page .record-main .record-nav { position: static; align-self: stretch; margin-bottom: 14px; justify-content: flex-start; }
+  .elopement-heading h1 { font-size: clamp(36px, 8vw, 58px); }
+  .elopement-heading .story-rule { display: none; }
+  .elopement-layout { grid-template-columns: 1fr 1fr; grid-template-rows: auto; gap: 14px; }
+  .elopement-cover { grid-row: auto; grid-column: 1 / -1; min-height: 0; aspect-ratio: 1.25; }
+  .elopement-narration { grid-column: 1 / -1; order: -1; padding-bottom: 4px; }
+  .elopement-details { grid-column: 1 / -1; }
+  .elopement-details .spread-frame { aspect-ratio: 1.1; min-height: 0; }
+  .elopement-final { grid-column: 1 / -1; margin-top: 0; aspect-ratio: 1.65; }
+}
+@media(max-width: 390px) {
+  .spread-nav { gap: 17px; font-size: 12px; }
+  .story-intro .story-heading h1 { font-size: 38px; }
+}
+@media(prefers-reduced-motion:reduce) { .spread-nav a { transition: none; } }
+
+body.our-story-page > .story-gallery { padding-block-end: 28px; }
+@media(max-width:700px) { .just-us-page > .elopement-spread { padding-top: 26px; } }
