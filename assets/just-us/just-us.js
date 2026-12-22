@@ -1,6 +1,6 @@
 const album = document.querySelector('.album');
 const scene = document.querySelector('.scene');
-const main = document.querySelector('main');
+const main = document.querySelector('.record-screen') || document.querySelector('main');
 const caption = document.querySelector('.flip-caption');
 const description = document.getElementById('face-description');
 const mobileSoundtrack = document.querySelector('.mobile-soundtrack');
@@ -25,7 +25,9 @@ function updateCaption() {
     ? 'back to the cover' : pointer.matches && innerWidth > 700 ? 'click to flip' : 'tap to flip';
 }
 function fit() {
-  const headerBottom = document.querySelector('.header').getBoundingClientRect().bottom;
+  const headerBottom = document.querySelector('.header').getBoundingClientRect().bottom + window.scrollY;
+  const screenTop = main.getBoundingClientRect().top + window.scrollY;
+  main.style.setProperty('--record-masthead-height', screenTop + 'px');
   const mainStyle = getComputedStyle(main);
   const verticalSpace = innerHeight - headerBottom - parseFloat(mainStyle.paddingTop) - parseFloat(mainStyle.paddingBottom);
   const horizontalSpace = main.getBoundingClientRect().width * .9;

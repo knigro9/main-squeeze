@@ -1,0 +1,52 @@
+/* Two continuous editorial spreads: preserve the album viewport and let the photo essay follow in normal page flow. */
+body.just-us-page > main.just-us-continuous {
+  display: block;
+  padding: 0;
+}
+.just-us-continuous .record-screen {
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100svh - var(--record-masthead-height, 88px));
+  padding: 30px 0 76px;
+  min-width: 0;
+}
+.liner-scroll {
+  position: absolute;
+  right: 0;
+  bottom: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  font: italic 600 clamp(13px, 1.25vw, 17px)/1.25 "Source Serif 4", Georgia, serif;
+  color: var(--navy);
+}
+.liner-scroll span { color: var(--orange); font-size: 1.15em; }
+.liner-scroll:hover, .liner-scroll:focus-visible { color: var(--orange); }
+.just-us-continuous .elopement-spread {
+  display: block;
+  container-type: inline-size;
+  min-height: 100svh;
+  padding: clamp(30px, 5svh, 56px) 0 40px;
+  border-top: 1px solid #d9571c55;
+  scroll-margin-top: 12px;
+}
+.just-us-continuous .elopement-heading h2 {
+  font: 400 clamp(34px, min(5.2cqw, 7.2svh), 82px)/.98 "DM Serif Display", Georgia, serif;
+  color: var(--orange);
+}
+.just-us-continuous .elopement-heading h2 em { font-weight: 400; }
+.just-us-continuous .elopement-narration h3 {
+  font: 400 clamp(32px, 3.6cqw, 54px)/1 "DM Serif Display", Georgia, serif;
+}
+@media (max-width: 850px) {
+  .just-us-continuous .elopement-heading h2 { font-size: clamp(36px, 8vw, 58px); }
+}
+@media (max-width: 700px) {
+  .just-us-continuous .record-screen { padding: 30px 0; }
+  .liner-scroll { position: static; margin-top: 16px; }
+  .just-us-continuous .elopement-spread { min-height: 0; padding-top: 30px; }
+}

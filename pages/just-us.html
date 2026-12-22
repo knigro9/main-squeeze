@@ -31,6 +31,7 @@
 <script src="../script.js?v=mobile-menu" defer></script>
 <link rel="stylesheet" href="../assets/site-accessibility.css?v=20261222">
 <link rel="stylesheet" href="../assets/photo-spreads.css?v=editorial-2">
+<link rel="stylesheet" href="../assets/just-us/continuous-spread.css?v=1">
 </head>
 <body class="just-us-page">
 <header class="header event-page-header site-masthead">
@@ -44,12 +45,9 @@
       
     </nav>
 </header>
-<main class="record-main">
- <nav class="spread-nav record-nav" aria-label="Just Us chapters">
-    <a href="just-us.html" aria-current="page">The record</a>
-    <a href="just-us-2.html">Liner notes</a>
-  </nav>
- <h1 class="sr-only">Just Us — Our elopement</h1>
+<main class="just-us-continuous">
+ <section class="record-screen" aria-labelledby="record-title">
+ <h1 id="record-title" class="sr-only">Just Us — Our elopement</h1>
  <div class="scene">
   <button class="album" type="button" aria-label="Turn record over to see the set list" aria-pressed="false" aria-describedby="instructions">
    <span class="album-motion">
@@ -122,7 +120,32 @@
  </div>
  <p id="instructions" class="sr-only">Click or press Enter or Space to turn the album over. Click again to return to the front.</p>
  <p id="face-description" class="sr-only" role="status" aria-live="polite">Just Us. Our elopement. June 10, 2027. For the record, we do. Main Squeeze Records.</p>
+ <a class="liner-scroll" href="#liner-notes">Liner notes <span aria-hidden="true">↓</span></a>
+ </section>
+ <section class="elopement-spread" id="liner-notes" aria-labelledby="liner-notes-title">
+  <div class="elopement-heading">
+    <div>
+      <h2 id="liner-notes-title">For the record, <em>we do.</em></h2>
+      <p>June 10, 2027 <span aria-hidden="true">·</span> Durham, North Carolina</p>
+    </div>
+    <span class="story-rule" aria-hidden="true"></span>
+  </div>
+  <section class="elopement-layout" aria-label="Our elopement photo essay">
+    <div class="spread-frame elopement-cover" data-photo-slot="elopement-hero" role="img" aria-label="Elopement lead photo placeholder"></div>
+    <div class="elopement-narration">
+      <h3>Just us.</h3>
+      <p>A little note from our wedding day, coming June 2027.</p>
+    </div>
+    <div class="elopement-details">
+      <div class="spread-frame" data-photo-slot="elopement-2" role="img" aria-label="Elopement photo placeholder"></div>
+      <div class="spread-frame" data-photo-slot="elopement-3" role="img" aria-label="Elopement photo placeholder"></div>
+      <div class="spread-frame" data-photo-slot="elopement-4" role="img" aria-label="Elopement photo placeholder"></div>
+      <div class="spread-frame" data-photo-slot="elopement-5" role="img" aria-label="Elopement photo placeholder"></div>
+    </div>
+    <div class="spread-frame elopement-final" data-photo-slot="elopement-6" role="img" aria-label="Elopement closing photo placeholder"></div>
+  </section>
+ </section>
 </main>
-<script src="../assets/just-us/just-us.js?v=20261213-photo-back" defer></script>
+<script src="../assets/just-us/just-us.js?v=continuous-spread" defer></script>
 </body>
 </html>
