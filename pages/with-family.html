@@ -4,6 +4,125 @@
 <link rel="stylesheet" href="../assets/with-family/with-family-editorial.css?v=lowbar-address">
 <link rel="stylesheet" href="../assets/mobile-layout.css?v=3">
 <script src="../script.js?v=mobile-menu" defer></script>
+<style>
+/* Mobile uses native SVG images, not transformed HTML inside SVG.
+   Keep the original desktop entrance animation and artwork untouched. */
+.with-family-page .mobile-door-art { display: none; }
+@media (max-width: 999px), (hover: none) and (pointer: coarse) {
+  .with-family-page .venue button {
+    pointer-events: auto;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .with-family-page .venue button > svg > image:first-of-type { mask: none; }
+  .with-family-page .venue button > svg > foreignObject.hinge-box { display: none; }
+  .with-family-page .venue button > svg > .room {
+    opacity: 0;
+    transition: opacity .28s ease;
+  }
+  .with-family-page .sounds button > svg > .room { clip-path: none; }
+  .with-family-page .venue button > svg > .mobile-door-art {
+    display: inline;
+    opacity: 1;
+    transition: opacity .28s ease;
+  }
+  .with-family-page .venue button[aria-pressed="true"] > svg > .room { opacity: 1; }
+  .with-family-page .venue button[aria-pressed="true"] > svg > .mobile-door-art { opacity: 0; }
+}
+@media (max-width: 999px) {
+  .with-family-page > main {
+    width: min(calc(100% - 40px), 520px);
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 30px 0 48px;
+  }
+  .with-family-page .family-intro {
+    gap: 14px;
+    margin: 0 0 24px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid #b9532c55;
+  }
+  .with-family-page .family-intro h1 {
+    font-size: clamp(47px, 12.2vw, 65px);
+    line-height: 1.02;
+  }
+  .with-family-page .family-volume { margin-bottom: 8px; }
+  .with-family-page .family-rsvp {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px;
+    align-items: center;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+  .with-family-page .family-rsvp p { font-size: clamp(17px, 4.6vw, 22px); }
+  .with-family-page .family-rsvp a { padding: 11px 18px; min-height: 44px; }
+  .with-family-page .venues {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 30px;
+  }
+  .with-family-page .venue {
+    min-width: 0;
+    max-width: none;
+    margin: 0;
+  }
+  .with-family-page .venue + .venue {
+    border-top: 1px solid #b9532c55;
+    padding-top: 28px;
+  }
+  .with-family-page .venue button {
+    width: 100%;
+    height: clamp(226px, 65vw, 315px);
+  }
+  .with-family-page .venue button > svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+  .with-family-page .venue .caption {
+    width: 100%;
+    max-width: none;
+    padding-top: 0;
+    margin: 14px 0 0;
+    border-top: 0;
+  }
+  .with-family-page .caption .day { margin-bottom: 6px; gap: 5px 10px; }
+  .with-family-page .caption .day em { font-size: 21px; }
+  .with-family-page .caption .day time { font-size: 15px; }
+  .with-family-page .caption h2 {
+    margin-bottom: 15px;
+    font-size: clamp(25px, 6.5vw, 33px);
+    line-height: 1.12;
+    white-space: normal;
+  }
+  .with-family-page .venue .event-note-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    font-size: 15px;
+    line-height: 1.5;
+    padding: 0;
+  }
+  .with-family-page .event-when { padding-right: 10px; }
+  .with-family-page .event-address { padding-left: 10px; min-width: 0; }
+  .with-family-page .venue .address-line { white-space: normal; }
+  .with-family-page .caption .event-attire {
+    margin-top: 13px;
+    max-width: 310px;
+    font-size: 15px;
+    line-height: 1.45;
+  }
+}
+@media (max-width: 350px) {
+  .with-family-page .venue .event-note-grid { grid-template-columns: 1fr; gap: 8px; }
+  .with-family-page .event-when,
+  .with-family-page .event-address { padding: 0; border: 0; text-align: center; justify-content: center; }
+  .with-family-page .event-note-grid .note-time { margin-top: 2px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .with-family-page .venue button > svg > :is(.room, .mobile-door-art) { transition: none; }
+}
+</style>
 </head><body class="with-family-page"><header class="header event-page-header site-masthead"><a class="brand event-page-logo site-wordmark" href="../index.html"><span class="site-sun" aria-hidden="true"></span>OUR UNION CELEBRATIONS</a><button class="site-menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-navigation">
       <span class="site-menu-label">Menu</span>
       <span class="site-menu-icon" aria-hidden="true"></span>
@@ -15,7 +134,7 @@
 <div class="family-intro">
  <div class="family-heading"><p class="family-volume">VOL 3</p><h1>With <em>family</em></h1></div>
 <section class="family-rsvp" aria-label="RSVP"><p>Save your seat for Nashville</p><a href="rsvp.html">RSVP</a></section>
-</div><section class="venues" aria-label="Weekend events"><article class="venue sounds"><button type="button" aria-label="Open Sounds vs Durham Bulls entrance" aria-pressed="false"><svg viewBox="0 218 585 587" aria-hidden="true"><defs><clipPath id="sounds-boundary"><path d="M0 0H575V670H585V1024H0Z"/></clipPath><mask id="frame-sounds" maskUnits="userSpaceOnUse" x="0" y="0" width="1536" height="1024"><rect width="1536" height="1024" fill="white"/><rect x="144" y="418" width="322" height="348" fill="black"/></mask><clipPath id="field-gap"><rect id="field-gap-rect" x="305" y="418" width="0" height="348"/></clipPath></defs><image clip-path="url(#sounds-boundary)" mask="url(#frame-sounds)" href="../assets/with-family/entrances-ink.png" x="6.5610" y="28.1639" width="1507.9024" height="973.6393"/><g class="room" clip-path="url(#field-gap)"><image href="../assets/with-family/field-ink.png" x="144" y="418" width="322" height="348" preserveAspectRatio="xMidYMid slice"/><rect x="144" y="418" width="322" height="348" fill="none" stroke="#173b5b" stroke-width="3"/></g><foreignObject x="144.0" y="418" width="161.0" height="348" class="hinge-box"><div xmlns="http://www.w3.org/1999/xhtml" class="hinge-space"><div class="door-leaf" style="--hinge:left;--angle:78deg;--lag:0ms"><svg xmlns="http://www.w3.org/2000/svg" viewBox="144.0 418 161.0 348" preserveAspectRatio="none"><image href="../assets/with-family/entrances-ink.png" x="6.5610" y="28.1639" width="1507.9024" height="973.6393"/></svg><span class="leaf-shade"></span></div></div></foreignObject><foreignObject x="305.0" y="418" width="161.0" height="348" class="hinge-box"><div xmlns="http://www.w3.org/1999/xhtml" class="hinge-space"><div class="door-leaf" style="--hinge:right;--angle:-78deg;--lag:55ms"><svg xmlns="http://www.w3.org/2000/svg" viewBox="305.0 418 161.0 348" preserveAspectRatio="none"><image href="../assets/with-family/entrances-ink.png" x="6.5610" y="28.1639" width="1507.9024" height="973.6393"/></svg><span class="leaf-shade"></span></div></div></foreignObject><path class="entrance-hit" d="M38 783V350H63V284H88V263H112V350H137L238 287L252 250Q306 207 348 253L362 288L473 350V278H492V256H525V282H552V350H566V783Z" fill="transparent"/></svg></button>
+</div><section class="venues" aria-label="Weekend events"><article class="venue sounds"><button type="button" aria-label="Open Sounds vs Durham Bulls entrance" aria-pressed="false"><svg viewBox="0 218 585 587" preserveAspectRatio="xMidYMid meet" aria-hidden="true" xmlns:xlink="http://www.w3.org/1999/xlink"><defs><clipPath id="sounds-boundary"><path d="M0 0H575V670H585V1024H0Z"/></clipPath><mask id="frame-sounds" maskUnits="userSpaceOnUse" x="0" y="0" width="1536" height="1024"><rect width="1536" height="1024" fill="white"/><rect x="144" y="418" width="322" height="348" fill="black"/></mask><clipPath id="field-gap"><rect id="field-gap-rect" x="305" y="418" width="0" height="348"/></clipPath></defs><image clip-path="url(#sounds-boundary)" mask="url(#frame-sounds)" href="../assets/with-family/entrances-ink.png" xlink:href="../assets/with-family/entrances-ink.png" x="6.5610" y="28.1639" width="1507.9024" height="973.6393"/><g class="room" clip-path="url(#field-gap)"><image href="../assets/with-family/field-ink.png" xlink:href="../assets/with-family/field-ink.png" x="144" y="418" width="322" height="348" preserveAspectRatio="xMidYMid slice"/><rect x="144" y="418" width="322" height="348" fill="none" stroke="#173b5b" stroke-width="3"/></g><foreignObject x="144.0" y="418" width="161.0" height="348" class="hinge-box"><div xmlns="http://www.w3.org/1999/xhtml" class="hinge-space"><div class="door-leaf" style="--hinge:left;--angle:78deg;--lag:0ms"><svg xmlns="http://www.w3.org/2000/svg" viewBox="144.0 418 161.0 348" preserveAspectRatio="none"><image href="../assets/with-family/entrances-ink.png" xlink:href="../assets/with-family/entrances-ink.png" x="6.5610" y="28.1639" width="1507.9024" height="973.6393"/></svg><span class="leaf-shade"></span></div></div></foreignObject><foreignObject x="305.0" y="418" width="161.0" height="348" class="hinge-box"><div xmlns="http://www.w3.org/1999/xhtml" class="hinge-space"><div class="door-leaf" style="--hinge:right;--angle:-78deg;--lag:55ms"><svg xmlns="http://www.w3.org/2000/svg" viewBox="305.0 418 161.0 348" preserveAspectRatio="none"><image href="../assets/with-family/entrances-ink.png" xlink:href="../assets/with-family/entrances-ink.png" x="6.5610" y="28.1639" width="1507.9024" height="973.6393"/></svg><span class="leaf-shade"></span></div></div></foreignObject><path class="entrance-hit" d="M38 783V350H63V284H88V263H112V350H137L238 287L252 250Q306 207 348 253L362 288L473 350V278H492V256H525V282H552V350H566V783Z" fill="transparent"/></svg></button>
 <div class="caption">
   <p class="day"><em>Friday</em><time datetime="2027-08-20">August 20, 2027</time></p>
   <h2>Sounds vs Durham Bulls</h2>
@@ -33,7 +152,7 @@
   </div>
   <p class="event-attire">Ballpark casual.<br>Whatever goes with a hot dog.</p>
 </div>
-</article><article class="venue fancy"><button type="button" aria-label="Open Butcher &amp; Bee entrance" aria-pressed="false"><svg viewBox="585 230 480 575" aria-hidden="true"><defs><clipPath id="fancy-boundary"><rect x="600" y="0" width="460" height="1024"/></clipPath><mask id="frame-fancy" maskUnits="userSpaceOnUse" x="0" y="0" width="1536" height="1024"><rect width="1536" height="1024" fill="white"/><rect x="709" y="422" width="222" height="342" fill="black"/></mask></defs><image clip-path="url(#fancy-boundary)" mask="url(#frame-fancy)" href="../assets/with-family/entrances-ink.png" x="70.4074" y="63.8425" width="1403.2593" height="919.1811"/><svg x="650" y="358" width="340" height="38" viewBox="730 306 180 38" preserveAspectRatio="none" class="restaurant-sign-fabric"><image href="../assets/with-family/entrances-ink.png" x="70.4074" y="63.8425" width="1403.2593" height="919.1811"/></svg><text class="restaurant-sign-name" x="820" y="388" text-anchor="middle" textLength="278" lengthAdjust="spacingAndGlyphs">BUTCHER &amp; BEE</text><g class="room"><image href="../assets/with-family/dinner-aubergine-tapers.png" x="709" y="422" width="222" height="342" preserveAspectRatio="xMidYMid slice"/><rect x="709" y="422" width="222" height="342" fill="none" stroke="#173b5b" stroke-width="3"/></g><foreignObject x="709.0" y="422" width="111.0" height="342" class="hinge-box"><div xmlns="http://www.w3.org/1999/xhtml" class="hinge-space"><div class="door-leaf" style="--hinge:left;--angle:78deg;--lag:0ms"><svg xmlns="http://www.w3.org/2000/svg" viewBox="709.0 422 111.0 342" preserveAspectRatio="none"><image href="../assets/with-family/entrances-ink.png" x="70.4074" y="63.8425" width="1403.2593" height="919.1811"/></svg><span class="leaf-shade"></span></div></div></foreignObject><foreignObject x="820.0" y="422" width="111.0" height="342" class="hinge-box"><div xmlns="http://www.w3.org/1999/xhtml" class="hinge-space"><div class="door-leaf" style="--hinge:right;--angle:-78deg;--lag:55ms"><svg xmlns="http://www.w3.org/2000/svg" viewBox="820.0 422 111.0 342" preserveAspectRatio="none"><image href="../assets/with-family/entrances-ink.png" x="70.4074" y="63.8425" width="1403.2593" height="919.1811"/></svg><span class="leaf-shade"></span></div></div></foreignObject><path class="entrance-hit" d="M600 788V655L607 620V575L625 595V293H606V249H1049V293H1028V589L1058 574V678L1049 788Z" fill="transparent"/></svg></button>
+</article><article class="venue fancy"><button type="button" aria-label="Open Butcher &amp; Bee entrance" aria-pressed="false"><svg viewBox="585 230 480 575" preserveAspectRatio="xMidYMid meet" aria-hidden="true" xmlns:xlink="http://www.w3.org/1999/xlink"><defs><clipPath id="fancy-boundary"><rect x="600" y="0" width="460" height="1024"/></clipPath><mask id="frame-fancy" maskUnits="userSpaceOnUse" x="0" y="0" width="1536" height="1024"><rect width="1536" height="1024" fill="white"/><rect x="709" y="422" width="222" height="342" fill="black"/></mask></defs><image clip-path="url(#fancy-boundary)" mask="url(#frame-fancy)" href="../assets/with-family/entrances-ink.png" xlink:href="../assets/with-family/entrances-ink.png" x="70.4074" y="63.8425" width="1403.2593" height="919.1811"/><svg x="650" y="358" width="340" height="38" viewBox="730 306 180 38" preserveAspectRatio="none" class="restaurant-sign-fabric"><image href="../assets/with-family/entrances-ink.png" xlink:href="../assets/with-family/entrances-ink.png" x="70.4074" y="63.8425" width="1403.2593" height="919.1811"/></svg><text class="restaurant-sign-name" x="820" y="388" text-anchor="middle" textLength="278" lengthAdjust="spacingAndGlyphs">BUTCHER &amp; BEE</text><g class="room"><image href="../assets/with-family/dinner-aubergine-tapers.png" xlink:href="../assets/with-family/dinner-aubergine-tapers.png" x="709" y="422" width="222" height="342" preserveAspectRatio="xMidYMid slice"/><rect x="709" y="422" width="222" height="342" fill="none" stroke="#173b5b" stroke-width="3"/></g><foreignObject x="709.0" y="422" width="111.0" height="342" class="hinge-box"><div xmlns="http://www.w3.org/1999/xhtml" class="hinge-space"><div class="door-leaf" style="--hinge:left;--angle:78deg;--lag:0ms"><svg xmlns="http://www.w3.org/2000/svg" viewBox="709.0 422 111.0 342" preserveAspectRatio="none"><image href="../assets/with-family/entrances-ink.png" xlink:href="../assets/with-family/entrances-ink.png" x="70.4074" y="63.8425" width="1403.2593" height="919.1811"/></svg><span class="leaf-shade"></span></div></div></foreignObject><foreignObject x="820.0" y="422" width="111.0" height="342" class="hinge-box"><div xmlns="http://www.w3.org/1999/xhtml" class="hinge-space"><div class="door-leaf" style="--hinge:right;--angle:-78deg;--lag:55ms"><svg xmlns="http://www.w3.org/2000/svg" viewBox="820.0 422 111.0 342" preserveAspectRatio="none"><image href="../assets/with-family/entrances-ink.png" xlink:href="../assets/with-family/entrances-ink.png" x="70.4074" y="63.8425" width="1403.2593" height="919.1811"/></svg><span class="leaf-shade"></span></div></div></foreignObject><path class="entrance-hit" d="M600 788V655L607 620V575L625 595V293H606V249H1049V293H1028V589L1058 574V678L1049 788Z" fill="transparent"/></svg></button>
 <div class="caption">
   <p class="day"><em>Saturday</em><time datetime="2027-08-21">August 21, 2027</time></p>
   <h2>Butcher &amp; Bee</h2>
@@ -51,7 +170,7 @@
   </div>
   <p class="event-attire">Summer cocktail attire. Dress up and have fun with it! No ties, they suck.</p>
 </div>
-</article><article class="venue low"><button type="button" aria-label="Open Lowbar entrance" aria-pressed="false"><svg viewBox="1090 230 420 575" aria-hidden="true"><defs><clipPath id="low-boundary"><rect x="1110" y="0" width="425" height="1024"/></clipPath><mask id="frame-low" maskUnits="userSpaceOnUse" x="0" y="0" width="1536" height="1024"><rect width="1536" height="1024" fill="white"/><rect x="1209.8776" y="433.2839" width="182.1225" height="315.8670" fill="black"/></mask></defs><image clip-path="url(#low-boundary)" mask="url(#frame-low)" preserveAspectRatio="none" href="../assets/with-family/entrances-ink.png" x="69.2653" y="91.0946" width="1441.9592" height="869.4834"/><g class="room"><image href="../assets/with-family/stage-lemon.png" x="1209.8776" y="433.2839" width="182.1225" height="315.8670" preserveAspectRatio="xMidYMid slice"/><rect x="1209.8776" y="433.2839" width="182.1225" height="315.8670" fill="none" stroke="#173b5b" stroke-width="3"/></g><foreignObject x="1209.8776" y="433.2839" width="182.1225" height="315.8670" class="hinge-box"><div xmlns="http://www.w3.org/1999/xhtml" class="hinge-space"><div class="door-leaf" style="--hinge:left;--angle:78deg;--lag:0ms"><img src="../assets/with-family/lowbar-door.svg?v=2" alt="" draggable="false"/><span class="leaf-shade"></span></div></div></foreignObject><path class="entrance-hit" d="M1110 778V306H1145V288H1452V306H1490V778Z" fill="transparent"/></svg></button>
+</article><article class="venue low"><button type="button" aria-label="Open Lowbar entrance" aria-pressed="false"><svg viewBox="1090 230 420 575" preserveAspectRatio="xMidYMid meet" aria-hidden="true" xmlns:xlink="http://www.w3.org/1999/xlink"><defs><clipPath id="low-boundary"><rect x="1110" y="0" width="425" height="1024"/></clipPath><mask id="frame-low" maskUnits="userSpaceOnUse" x="0" y="0" width="1536" height="1024"><rect width="1536" height="1024" fill="white"/><rect x="1209.8776" y="433.2839" width="182.1225" height="315.8670" fill="black"/></mask></defs><image clip-path="url(#low-boundary)" mask="url(#frame-low)" preserveAspectRatio="none" href="../assets/with-family/entrances-ink.png" xlink:href="../assets/with-family/entrances-ink.png" x="69.2653" y="91.0946" width="1441.9592" height="869.4834"/><g class="room"><image href="../assets/with-family/stage-lemon.png" xlink:href="../assets/with-family/stage-lemon.png" x="1209.8776" y="433.2839" width="182.1225" height="315.8670" preserveAspectRatio="xMidYMid slice"/><rect x="1209.8776" y="433.2839" width="182.1225" height="315.8670" fill="none" stroke="#173b5b" stroke-width="3"/></g><foreignObject x="1209.8776" y="433.2839" width="182.1225" height="315.8670" class="hinge-box"><div xmlns="http://www.w3.org/1999/xhtml" class="hinge-space"><div class="door-leaf" style="--hinge:left;--angle:78deg;--lag:0ms"><img src="../assets/with-family/lowbar-door.svg?v=2" alt="" draggable="false"/><span class="leaf-shade"></span></div></div></foreignObject><image class="mobile-door-art" href="../assets/with-family/lowbar-door.svg?v=2" xlink:href="../assets/with-family/lowbar-door.svg?v=2" xmlns:xlink="http://www.w3.org/1999/xlink" x="1209.8776" y="433.2839" width="182.1225" height="315.8670" preserveAspectRatio="none"/><path class="entrance-hit" d="M1110 778V306H1145V288H1452V306H1490V778Z" fill="transparent"/></svg></button>
 <div class="caption">
   <p class="day"><em>After party</em><time datetime="2027-08-21">August 21, 2027</time></p>
   <h2>Lowbar</h2>
