@@ -264,7 +264,7 @@
   --splash-cream:#fff9eb;
  }
 }
-@media (max-width:999px) and (prefers-reduced-motion:no-preference) {
+@media (prefers-reduced-motion:no-preference) {
  .sticker-ripples { transform:translate(-50%,-50%) scale(1.2); }
 }
 .sticker-ripple-wave {
