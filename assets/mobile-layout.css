@@ -383,3 +383,15 @@
   .registry-spread .fund-card p { font-size: 16px; line-height: 1.4; margin-bottom: 12px; }
   .registry-spread .fund-button { min-height: 48px; width: 100%; font-size: 16px; }
 }
+
+/* Avoid mouse-only hovering on touch layouts; tap animations retain their original motion. */
+@media (max-width:700px) {
+ .key-guide .key-tab:hover:not(:focus-visible) .illustrated-book {
+   transform: translateY(var(--book-offset)) rotate(var(--book-tilt));
+ }
+ .key-guide .key-tab { touch-action: manipulation; }
+}
+@media (prefers-reduced-motion: reduce) {
+ html { scroll-behavior: auto !important; }
+ .site-menu-icon::before, .site-menu-icon::after { transition: none; }
+}
