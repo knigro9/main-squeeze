@@ -240,7 +240,8 @@ if (cannonballSticker) {
     stopRipples();
     if (reduceMotion.matches) return;
 
-    const duration = iterations === 1 && mobileLayout.matches ? 2400 : 2100;
+    const mobileSplash = iterations === 1 && mobileLayout.matches;
+    const duration = mobileSplash ? 2400 : 2100;
     ripples = waves.map((wave, index) => wave.animate([
       { transform: "scale(.4,.52)", opacity: .5 },
       { opacity: 1, offset: .13 },
@@ -251,8 +252,12 @@ if (cannonballSticker) {
     spray.forEach((drop, index) => {
       const [drift, height] = sprayPaths[index];
       ripples.push(drop.animate([
-        { transform: "translate(0,0) scale(.32)", opacity: 0 },
-        { opacity: 1, offset: .07 },
+        {
+          transform: "translate(0,0) scale(.32)",
+          opacity: 0,
+          easing: mobileSplash ? "ease-out" : "linear",
+        },
+        { opacity: 1, offset: mobileSplash ? .04 : .07 },
         { transform: `translate(${drift * .58}cqi, ${-height}cqi) rotate(${drift * 1.6}deg)`, opacity: .95, offset: .25 },
         { transform: `translate(${drift}cqi, 1.2cqi) rotate(${drift * 2}deg) scale(.5)`, opacity: 0, offset: .53 },
         { opacity: 0 },
