@@ -18,11 +18,11 @@ for (const track of tracks) {
   }
   mobileSoundtrack.append(item);
 }
-const pointer = matchMedia('(hover:hover) and (pointer:fine)');
+const compactLandscape = matchMedia('(min-width:701px) and (max-width:999px) and (max-height:500px)');
 
 function updateCaption() {
-  caption.textContent = album.getAttribute('aria-pressed') === 'true'
-    ? 'back to the cover' : pointer.matches && innerWidth > 700 ? 'click to flip' : 'tap to flip';
+  caption.querySelector('.flip-text').textContent = album.getAttribute('aria-pressed') === 'true'
+    ? 'Back to the cover' : 'Flip for the songs';
 }
 function fit() {
   const headerBottom = document.querySelector('.header').getBoundingClientRect().bottom + window.scrollY;
@@ -31,7 +31,8 @@ function fit() {
   const mainStyle = getComputedStyle(main);
   const verticalSpace = innerHeight - headerBottom - parseFloat(mainStyle.paddingTop) - parseFloat(mainStyle.paddingBottom);
   const horizontalSpace = main.getBoundingClientRect().width * .9;
-  scene.style.width = Math.max(140, Math.min(640, horizontalSpace, verticalSpace * .94)) + 'px';
+  const fittedWidth = Math.max(140, Math.min(640, horizontalSpace, verticalSpace * .94));
+  scene.style.width = (compactLandscape.matches ? Math.min(horizontalSpace, Math.max(320, fittedWidth)) : fittedWidth) + 'px';
 }
 function flip() {
   const back = album.getAttribute('aria-pressed') !== 'true';
@@ -45,7 +46,6 @@ function flip() {
 }
 album.addEventListener('click', flip);
 caption.addEventListener('click', flip);
-pointer.addEventListener('change', updateCaption);
 window.addEventListener('resize', () => { fit(); updateCaption(); });
 document.fonts.ready.then(fit);
 updateCaption();

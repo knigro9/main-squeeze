@@ -24,14 +24,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@1,800&family=DM+Serif+Display&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../styles.css?v=full-menu-1107">
-<link rel="stylesheet" href="../assets/just-us/just-us.css?v=spaced-set-list">
+<link rel="stylesheet" href="../assets/just-us/just-us.css?v=letterpress-ink">
 <link rel="stylesheet" href="../assets/event-header.css?v=full-menu-1107">
 <link rel="stylesheet" href="../assets/site-margins.css?v=20261031-refined">
 <link rel="stylesheet" href="../assets/mobile-layout.css?v=3">
 <script src="../script.js?v=mobile-menu" defer></script>
 <link rel="stylesheet" href="../assets/site-accessibility.css?v=20261222">
 <link rel="stylesheet" href="../assets/photo-spreads.css?v=editorial-2">
-<link rel="stylesheet" href="../assets/just-us/continuous-spread.css?v=1">
+<link rel="stylesheet" href="../assets/just-us/continuous-spread.css?v=rounded-actions-1">
 </head>
 <body class="just-us-page">
 <header class="header event-page-header site-masthead">
@@ -56,7 +56,7 @@
      <span class="record">
       <svg class="record-label" viewBox="0 0 200 200" aria-hidden="true">
        <defs><path id="front-label-arc" d="M18 84 Q100 -8 182 84"/></defs>
-       <circle cx="100" cy="100" r="100" fill="#e9bd48"/>
+       <circle cx="100" cy="100" r="100" fill="#f1d685"/>
        <text class="label-vow"><textPath href="#front-label-arc" startOffset="50%" text-anchor="middle">for the record, we do</textPath></text>
        <circle class="spindle" cx="100" cy="100" r="7.5"/>
        <text class="label-imprint" x="100" y="156" text-anchor="middle">MAIN SQUEEZE RECORDS</text>
@@ -68,44 +68,49 @@
        <filter id="sleeve-grain"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
       </defs>
       <g clip-path="url(#sleeve-opening)">
-       <path fill="#d9571c" d="M0 0H1000V1000H0Z"/>
+       <path class="sleeve-stock" d="M0 0H1000V1000H0Z"/>
        <path fill="none" stroke="#943b191f" stroke-width="2" d="M1 1H999V999H1Z"/>
        <rect width="1000" height="1000" filter="url(#sleeve-grain)" opacity=".035"/>
-       <text class="sleeve-word sleeve-just" x="550" y="350" text-anchor="middle" textLength="780" lengthAdjust="spacingAndGlyphs">just</text>
-       <text class="sleeve-word sleeve-us" x="500" y="880" text-anchor="middle" textLength="670" lengthAdjust="spacingAndGlyphs">us</text>
-       <text class="sleeve-volume" x="45" y="60">VOL 2</text>
-       <text class="sleeve-elopement" x="45" y="970">our elopement</text>
-       <text class="sleeve-elopement sleeve-date" x="955" y="970" text-anchor="end">June 10, 2027</text>
+       <text class="sleeve-word sleeve-just" x="557" y="365" text-anchor="middle" textLength="810" lengthAdjust="spacingAndGlyphs">just</text>
+       <text class="sleeve-word sleeve-us" x="525" y="888" text-anchor="middle" textLength="740" lengthAdjust="spacingAndGlyphs">us</text>
+       <text class="sleeve-volume" x="41" y="53">VOL 2</text>
+       <text class="sleeve-elopement" x="41" y="963">our elopement</text>
+       <text class="sleeve-elopement sleeve-date" x="959" y="963" text-anchor="end">June 10, 2027</text>
       </g>
      </svg>
     </span>
     <span class="face back" aria-hidden="true">
      <span class="cover">
       <svg class="back-art" viewBox="0 0 1000 1000" aria-hidden="true">
-       <image href="../assets/just-us/elopement-back.jpg" width="1000" height="1000"/>
+       <defs>
+        <clipPath id="back-photo-full-clip"><rect width="1000" height="1000" rx="40"/></clipPath>
+        <clipPath id="back-photo-crop-clip"><rect x="18" y="18" width="674" height="964" rx="28"/></clipPath>
+       </defs>
+       <image clip-path="url(#back-photo-full-clip)" class="back-photo-full" href="../assets/just-us/elopement-back.jpg" width="1000" height="1000"/>
        <g class="back-tracklist" fill="#173b5b">
-        <rect class="track-paper" x="747" y="52" width="242" height="530"/>
-        <text class="track-heading" x="763" y="92">JUST US</text>
-        <path class="track-rule" d="M763 106h58"/>
+        <rect class="track-paper" width="1000" height="1000"/>
+        <image clip-path="url(#back-photo-crop-clip)" class="back-photo-crop" href="../assets/just-us/elopement-back.jpg" x="18" y="18" width="674" height="964" preserveAspectRatio="xMidYMid slice"/>
+        <text class="track-heading" x="726" y="112">JUST US</text>
+        <path class="track-rule" d="M726 139h214"/>
         <g class="track">
-         <text class="track-number" x="763" y="133">01</text>
-         <text class="track-title" x="763" y="162">I Choose You</text>
-         <text class="track-artist" x="763" y="189">Willie Hutch</text>
+         <text class="track-number" x="726" y="211">01</text>
+         <text class="track-title" x="726" y="247">I Choose You</text>
+         <text class="track-artist" x="726" y="283">Willie Hutch</text>
         </g>
         <g class="track">
-         <text class="track-number" x="763" y="233">02</text>
-         <text class="track-title" x="763" y="262"><tspan x="763">Never </tspan><tspan x="763" dy="36">Too Much</tspan></text>
-         <text class="track-artist" x="763" y="323">Luther Vandross</text>
+         <text class="track-number" x="726" y="376">02</text>
+         <text class="track-title" x="726" y="412"><tspan x="726">Never </tspan><tspan x="726" dy="41">Too Much</tspan></text>
+         <text class="track-artist" x="726" y="489">Luther Vandross</text>
         </g>
         <g class="track">
-         <text class="track-number" x="763" y="367">03</text>
-         <text class="track-title" x="763" y="396">Prototype</text>
-         <text class="track-artist" x="763" y="423">Outkast</text>
+         <text class="track-number" x="726" y="582">03</text>
+         <text class="track-title" x="726" y="618">Prototype</text>
+         <text class="track-artist" x="726" y="654">Outkast</text>
         </g>
         <g class="track">
-         <text class="track-number" x="763" y="467">04</text>
-         <text class="track-title" x="763" y="496"><tspan x="763">This Must </tspan><tspan x="763" dy="36">Be the Place</tspan></text>
-         <text class="track-artist" x="763" y="557">Talking Heads</text>
+         <text class="track-number" x="726" y="747">04</text>
+         <text class="track-title" x="726" y="783"><tspan x="726">This Must </tspan><tspan x="726" dy="41">Be the Place</tspan></text>
+         <text class="track-artist" x="726" y="860">Talking Heads</text>
         </g>
        </g>
       </svg>
@@ -115,37 +120,39 @@
    </span>
    </span>
   </button>
-  <button class="flip-caption" type="button" tabindex="-1" aria-hidden="true">click to flip</button>
+  <button class="flip-caption" type="button"><span class="flip-icon" aria-hidden="true">↻</span><span class="flip-text">Flip for the songs</span></button>
   <ol class="mobile-soundtrack" aria-label="The set list" hidden></ol>
+  <a class="liner-scroll" href="#liner-notes" aria-label="See our elopement photos"><span class="liner-scroll-label">Elopement photos</span> <span class="liner-scroll-arrow" aria-hidden="true">↓</span></a>
  </div>
  <p id="instructions" class="sr-only">Click or press Enter or Space to turn the album over. Click again to return to the front.</p>
  <p id="face-description" class="sr-only" role="status" aria-live="polite">Just Us. Our elopement. June 10, 2027. For the record, we do. Main Squeeze Records.</p>
- <a class="liner-scroll" href="#liner-notes">Liner notes <span aria-hidden="true">↓</span></a>
  </section>
  <section class="elopement-spread" id="liner-notes" aria-labelledby="liner-notes-title">
   <div class="elopement-heading">
     <div>
       <h2 id="liner-notes-title">For the record, <em>we do.</em></h2>
-      <p>June 10, 2027 <span aria-hidden="true">·</span> Durham, North Carolina</p>
     </div>
     <span class="story-rule" aria-hidden="true"></span>
+    <div class="elopement-narration">
+      <p>A Thursday in Durham.<br><em>Just the two of us.</em></p>
+    </div>
   </div>
   <section class="elopement-layout" aria-label="Our elopement photo essay">
-    <div class="spread-frame elopement-cover" data-photo-slot="elopement-hero" role="img" aria-label="Elopement lead photo placeholder"></div>
-    <div class="elopement-narration">
-      <h3>Just us.</h3>
-      <p>A little note from our wedding day, coming June 2027.</p>
-    </div>
+    <div class="spread-frame elopement-cover" data-photo-slot="elopement-hero" role="img" aria-label="Elopement lead portrait placeholder"></div>
     <div class="elopement-details">
-      <div class="spread-frame" data-photo-slot="elopement-2" role="img" aria-label="Elopement photo placeholder"></div>
-      <div class="spread-frame" data-photo-slot="elopement-3" role="img" aria-label="Elopement photo placeholder"></div>
-      <div class="spread-frame" data-photo-slot="elopement-4" role="img" aria-label="Elopement photo placeholder"></div>
-      <div class="spread-frame" data-photo-slot="elopement-5" role="img" aria-label="Elopement photo placeholder"></div>
+      <div class="spread-frame" data-photo-slot="elopement-2" role="img" aria-label="Elopement wide photograph placeholder"></div>
+      <div class="spread-frame" data-photo-slot="elopement-3" role="img" aria-label="Elopement detail photograph placeholder"></div>
+      <div class="spread-frame" data-photo-slot="elopement-4" role="img" aria-label="Elopement detail photograph placeholder"></div>
+      <div class="spread-frame" data-photo-slot="elopement-5" role="img" aria-label="Elopement wide photograph placeholder"></div>
     </div>
-    <div class="spread-frame elopement-final" data-photo-slot="elopement-6" role="img" aria-label="Elopement closing photo placeholder"></div>
+    <div class="spread-frame elopement-final" data-photo-slot="elopement-6" role="img" aria-label="Elopement portrait placeholder"></div>
   </section>
+  <div class="elopement-filmstrip" role="group" aria-label="More moments from our elopement">
+    <div class="spread-frame" data-photo-slot="elopement-7" role="img" aria-label="Elopement landscape photo placeholder"></div>
+    <div class="spread-frame" data-photo-slot="elopement-8" role="img" aria-label="Elopement closing photo placeholder"></div>
+  </div>
  </section>
 </main>
-<script src="../assets/just-us/just-us.js?v=continuous-spread" defer></script>
+<script src="../assets/just-us/just-us.js?v=rounded-actions-1" defer></script>
 </body>
 </html>
