@@ -66,7 +66,37 @@ const cols=32, rows=18, tiles=[];
 for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('stroke','#173b5b');p.setAttribute('stroke-width','.9');group.appendChild(p);tiles.push({x,y,p});}
 function point(lat,lon){return [250+190*Math.cos(lat)*Math.sin(lon),278+190*Math.sin(lat),Math.cos(lat)*Math.cos(lon)];}
 function draw(){for(const {x,y,p} of tiles){let lat=-Math.PI/2+y*Math.PI/rows,lon=x*2*Math.PI/cols+angle;let corners=[point(lat+.008,lon+.008),point(lat+.008,lon+2*Math.PI/cols-.008),point(lat+Math.PI/rows-.008,lon+2*Math.PI/cols-.008),point(lat+Math.PI/rows-.008,lon+.008)];if(corners.some(q=>q[2]<0)){p.setAttribute('display','none');continue;}p.removeAttribute('display');p.setAttribute('d',corners.map((q,i)=>(i?'L':'M')+q[0].toFixed(2)+' '+q[1].toFixed(2)).join('')+'Z');let face=point(lat+Math.PI/rows/2,lon+Math.PI/cols);let index=(x*7+y*13)%17;let lit=face[0]<255&&face[1]<310;p.setAttribute('fill',index<3?'#e8bd4b':index<6?'#173b5b':lit?'#f7efdf':'#b4b9a8');}}
-function loop(t){if(!paused&&last)angle+=(Math.min(t-last,50)/1000)*.19;last=t;draw();requestAnimationFrame(loop);}
+// Keep the animation responsive on phones: no redraws while paused,
+ // off-screen or in a background tab. Desktop retains its full frame rate.
+const compact = matchMedia('(max-width: 999px), (pointer: coarse)');
+let frame = 0, visible = true;
+function shouldRun(){return !paused && visible && !document.hidden;}
+function loop(t){
+  frame=0;
+  if(!shouldRun()){last=0;return;}
+  if(!last)last=t;
+  const elapsed=t-last;
+  if(elapsed >= (compact.matches ? 30 : 12)){
+    angle+=(Math.min(elapsed,100)/1000)*.19;
+    last=t;draw();
+  }
+  frame=requestAnimationFrame(loop);
+}
+function syncPlayback(){
+  if(shouldRun()){
+    if(!frame){last=0;frame=requestAnimationFrame(loop);}
+  }else{
+    if(frame)cancelAnimationFrame(frame);
+    frame=0;last=0;
+  }
+}
 function label(){ball.setAttribute('aria-label',paused?'Spin disco ball':'Pause disco ball');ball.setAttribute('aria-pressed',String(paused));}
-ball.addEventListener('click',()=>{paused=!paused;label();});reduced.addEventListener('change',()=>{paused=reduced.matches;label();});label();requestAnimationFrame(loop);
+ball.addEventListener('click',()=>{paused=!paused;label();syncPlayback();});
+reduced.addEventListener('change',()=>{paused=reduced.matches;label();syncPlayback();});
+document.addEventListener('visibilitychange',syncPlayback);
+if('IntersectionObserver' in window){
+  const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;syncPlayback();},{threshold:0});
+  observer.observe(ball);
+}
+draw();label();syncPlayback();
 </script></body></html>
