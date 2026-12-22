@@ -1,0 +1,79 @@
+/* Text contrast upgrades; the illustrated artwork and layout stay intact. */
+:root{
+  --ink-orange:#a33f1c;
+  --ink-olive:#606940;
+}
+.site-masthead .site-navigation a:is(.active,[aria-current="page"],:hover,:focus-visible){
+  color:var(--ink-orange)!important;
+}
+.home-page .menu .menu-subpage{
+  color:var(--ink-olive);
+}
+.home-page .menu .menu-subpage:is(:hover,:focus-visible){
+  color:var(--ink-orange);
+}
+.page-eyebrow, .key-picks h3, .meal-label, .mention-label{
+  color:var(--ink-olive);
+}
+.back-link,.key-picks .venue-link:is(:hover,:focus-visible){
+  color:var(--ink-orange);
+}
+.hang-ten-page .hang-ten-date span,
+.hang-ten-page .hang-ten-spotify:is(:hover,:focus-visible){
+  color:var(--ink-orange);
+}
+.hang-ten-page .hang-ten-volume{
+  color:#853414;
+}
+.with-family-page .family-volume,
+.with-family-page .caption .day{
+  color:var(--ink-orange);
+}
+.with-family-page .family-rsvp a{
+  background:#b54819;
+}
+.with-family-page .family-rsvp a:hover{
+  background:#a33f1c;
+}
+.with-family-page .event-address .venue-directions{
+  color:inherit;
+  display:inline-block;
+  text-decoration:underline;
+  text-decoration-thickness:1px;
+  text-underline-offset:3px;
+}
+.with-family-page .event-address .venue-directions:is(:hover,:focus-visible){
+  color:var(--ink-orange);
+}
+/* Keep the printed card colors, with adjacent shades chosen for readable type. */
+.home-page .celebrations .event-card.just-us-card{
+  background:#b54819!important;
+}
+.home-page .celebrations .event-card.with-family-card{
+  background:#676d47!important;
+}
+.home-page .celebrations .event-card.with-family-card .volume-label,
+.home-page .celebrations .event-card.with-family-card .event-card-copy :is(p,small){
+  color:#f7efdf!important;
+}
+.home-page .celebrations .event-card.party-time-card{
+  --card-ink:#f68d52;
+}
+.site-masthead a:focus-visible,
+.with-family-page .venue-directions:focus-visible,
+.rsvp-card :is(input,select,button):focus-visible{
+  outline:2px solid #173b5b;
+  outline-offset:3px;
+}
+.sr-only{
+  position:absolute!important;
+  width:1px!important;
+  height:1px!important;
+  padding:0!important;
+  margin:-1px!important;
+  overflow:hidden!important;
+  clip:rect(0,0,0,0)!important;
+  clip-path:inset(50%)!important;
+  white-space:nowrap!important;
+  border:0!important;
+}
