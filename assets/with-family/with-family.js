@@ -1,11 +1,14 @@
 /* Critically damped motion preserves velocity when a visitor changes direction. */
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
+const finePointer = matchMedia('(min-width: 1000px) and (hover: hover) and (pointer: fine)');
 const doors = [...document.querySelectorAll('.venue button')].map(button => ({
   button, gap: button.querySelector('#field-gap-rect'), room: button.querySelector('.room'),
   leaves: [...button.querySelectorAll('.door-leaf')].map(leaf => ({
     leaf, shade: leaf.querySelector('.leaf-shade'),
     angle: parseFloat(leaf.style.getPropertyValue('--angle')),
+  })),
+  nativeLeaves: [...button.querySelectorAll('.mobile-door-art[data-hinge]')].map(leaf => ({
+    leaf, hinge: Number(leaf.dataset.hinge),
   })),
   position: 0, velocity: 0, target: 0, hovered: false, latched: false, focused: false,
   closeTimer: null,
@@ -16,6 +19,12 @@ function paint(door) {
   for (const {leaf, shade, angle} of door.leaves) {
     leaf.style.transform = `translateZ(0) rotateY(${angle * progress}deg)`;
     shade.style.opacity = String(.16 * progress);
+  }
+  // A native SVG projection works on mobile Safari without foreignObject compositing.
+  // Compress the door toward its own hinge as the swing angle increases.
+  const scale = Math.cos(78 * progress * Math.PI / 180);
+  for (const {leaf, hinge} of door.nativeLeaves) {
+    leaf.setAttribute('transform', `translate(${hinge} 0) scale(${scale} 1) translate(${-hinge} 0)`);
   }
   // Reveal the field from the center as the gate opens. Opaque doors
   // naturally occlude their rooms; no fading or duplicate closed-door layer.
@@ -64,13 +73,13 @@ for (const door of doors) {
     clearTimeout(door.closeTimer); door.hovered = true; update(door);
   });
   button.addEventListener('pointerleave', event => {
-    if (event.pointerType === 'touch') return;
+    if (event.pointerType === 'touch' || !finePointer.matches) return;
     door.closeTimer = setTimeout(() => {
       door.hovered = false; door.latched = false; update(door);
     }, 160);
   });
   button.addEventListener('click', event => {
-    if (event.detail && door.hovered) return;
+    if (event.detail && door.hovered && finePointer.matches) return;
     door.focused = false; door.latched = !door.latched; update(door);
   });
   button.addEventListener('focus', () => {
@@ -79,3 +88,11 @@ for (const door of doors) {
   button.addEventListener('blur', () => { door.focused = false; door.latched = false; update(door); });
 }
 reducedMotion.addEventListener('change', () => doors.forEach(update));
+
+finePointer.addEventListener('change', () => {
+  for (const door of doors) {
+    clearTimeout(door.closeTimer);
+    door.hovered = false;
+    update(door);
+  }
+});
