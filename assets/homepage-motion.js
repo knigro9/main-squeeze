@@ -2,7 +2,7 @@
 (() => {
   const cards = [...document.querySelectorAll('.celebrations .event-card')];
   const reduced = matchMedia('(prefers-reduced-motion:reduce)');
-  const hover = matchMedia('(hover:hover) and (pointer:fine)');
+  const hover = matchMedia('(min-width:1000px) and (hover:hover) and (pointer:fine)');
   const eligibleCards = new Set();
   const intersectingCards = new Set();
   const visibleArtwork = new Set();
@@ -25,7 +25,11 @@
     }
 
     const artwork = card.querySelector('.just-us-clink-burst, .wf-whole, .party-inner-turn');
-    return artwork?.getAnimations()[0]?.effect.getComputedTiming().duration ?? 0;
+    if (!artwork) return 2600;
+    // Read the declared duration; SVG getAnimations() can be empty on the first frame.
+    const duration = getComputedStyle(artwork).animationDuration.split(',')[0].trim();
+    const milliseconds = parseFloat(duration) * (duration.endsWith('ms') ? 1 : 1000);
+    return Number.isFinite(milliseconds) && milliseconds > 0 ? milliseconds : 2600;
   }
 
   function setPlayback(card, playing, once = false) {
@@ -33,12 +37,12 @@
     card.classList.toggle('is-performing', playing);
     const splash = card.querySelector('.splash-svg');
     if (splash) {
-      splash.pauseAnimations();
+      splash.pauseAnimations?.();
       splash.querySelectorAll('animate, animateMotion').forEach(animation => {
         animation.setAttribute('repeatCount', once ? '1' : 'indefinite');
       });
-      splash.setCurrentTime(0);
-      if (playing) splash.unpauseAnimations();
+      splash.setCurrentTime?.(0);
+      if (playing) splash.unpauseAnimations?.();
     }
   }
 
@@ -153,9 +157,9 @@
       splash.querySelectorAll('animate[attributeName="opacity"]').forEach(animation => {
         animation.setAttribute('fill', 'freeze');
       });
-      splash.pauseAnimations();
+      splash.pauseAnimations?.();
       syncSplashSpeed();
-      splash.setCurrentTime(0);
+      splash.setCurrentTime?.(0);
       hover.addEventListener('change', syncSplashSpeed);
     }
     observer.observe(card);
