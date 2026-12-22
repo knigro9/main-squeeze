@@ -204,7 +204,7 @@
  height:69%;
  display:block;
  background:currentColor;
- mask:url(hang-ten-cannonball-swimmer.png) center / contain no-repeat;
+ mask:url(hang-ten-cannonball-swimmer-lean.png) center / contain no-repeat;
  transform-origin:50% 88%;
  scale:.88;
 }
