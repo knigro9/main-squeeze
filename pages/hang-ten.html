@@ -227,6 +227,7 @@ if (cannonballSticker) {
   const waves = [...cannonballSticker.querySelectorAll(".sticker-ripple-wave")];
   const spray = [...cannonballSticker.querySelectorAll(".sticker-spray")];
   const sprayPaths = [[-24, 11], [-17, 16], [-8, 20], [9, 19], [17, 14], [25, 9]];
+  const mobileLayout = window.matchMedia("(max-width: 999px)");
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   let ripples = [];
 
@@ -239,7 +240,7 @@ if (cannonballSticker) {
     stopRipples();
     if (reduceMotion.matches) return;
 
-    const duration = 2100;
+    const duration = iterations === 1 && mobileLayout.matches ? 2400 : 2100;
     ripples = waves.map((wave, index) => wave.animate([
       { transform: "scale(.4,.52)", opacity: .5 },
       { opacity: 1, offset: .13 },
