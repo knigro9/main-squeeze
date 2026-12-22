@@ -248,6 +248,8 @@
 
 /* Mustard and cream arcs extend the illustration's printed water. */
 .sticker-ripples {
+ --splash-gold:var(--yellow);
+ --splash-cream:#fff0d6;
  position:absolute;
  top:59.5%;
  left:49%;
@@ -256,19 +258,25 @@
  transform:translate(-50%,-50%);
  pointer-events:none;
 }
+@media (max-width:999px) {
+ .sticker-ripples {
+  --splash-gold:#ffe08a;
+  --splash-cream:#fff9eb;
+ }
+}
 @media (max-width:999px) and (prefers-reduced-motion:no-preference) {
  .sticker-ripples { transform:translate(-50%,-50%) scale(1.2); }
 }
 .sticker-ripple-wave {
  position:absolute;
  inset:0;
- border:1.2cqi solid var(--yellow);
+ border:1.2cqi solid var(--splash-gold);
  border-inline-color:transparent;
  border-radius:49% 51% 46% 54%;
  opacity:0;
 }
 .sticker-ripple-wave + .sticker-ripple-wave {
- border-block-color:#fff0d6;
+ border-block-color:var(--splash-cream);
 }
 .sticker-spray {
  position:absolute;
@@ -277,13 +285,13 @@
  width:2.25cqi;
  height:3.4cqi;
  border-radius:62% 38% 54% 46%;
- background:#fff0d6;
+ background:var(--splash-cream);
  opacity:0;
 }
 .sticker-spray:nth-child(even) {
  width:1.65cqi;
  height:2.6cqi;
- background:var(--yellow);
+ background:var(--splash-gold);
 }
 @media (prefers-reduced-motion:reduce) {
  .terracotta-sticker:is(:hover,:focus-within) .sticker-ripple-wave:first-child { opacity:.82; }
