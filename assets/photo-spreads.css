@@ -107,7 +107,7 @@
   .elopement-final { grid-column: 1 / -1; margin-top: 0; aspect-ratio: 1.65; }
 }
 @media(max-width: 390px) {
-  .spread-nav { gap: 17px; font-size: 12px; }
+  .story-heading .spread-nav { min-width: 0; max-width: 100%; flex-wrap: wrap; gap: 4px clamp(8px, calc(100vw - 326px), 17px); font-size: 12px; }
   .story-intro .story-heading h1 { font-size: 38px; }
 }
 @media(prefers-reduced-motion:reduce) { .spread-nav a { transition: none; } }
