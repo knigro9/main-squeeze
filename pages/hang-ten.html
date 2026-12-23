@@ -236,6 +236,16 @@ if (cannonballSticker) {
     ripples = [];
   }
 
+  function finishHoverRipples() {
+    for (const ripple of ripples) {
+      const effect = ripple.effect;
+      if (effect.getTiming().iterations !== Infinity) continue;
+
+      const { currentIteration } = effect.getComputedTiming();
+      effect.updateTiming({ iterations: (currentIteration ?? 0) + 1 });
+    }
+  }
+
   function playRipples(iterations) {
     stopRipples();
     if (reduceMotion.matches) return;
@@ -243,7 +253,7 @@ if (cannonballSticker) {
     const mobileSplash = iterations === 1 && mobileLayout.matches;
     const duration = mobileSplash ? 2400 : 2100;
     ripples = waves.map((wave, index) => wave.animate([
-      { transform: "scale(.4,.52)", opacity: .5 },
+      { transform: "scale(.4,.52)", opacity: 0 },
       { opacity: 1, offset: .13 },
       { transform: "scale(1.68,1.3)", opacity: 0, offset: .72 },
       { transform: "scale(1.68,1.3)", opacity: 0 },
@@ -253,12 +263,17 @@ if (cannonballSticker) {
       const [drift, height] = sprayPaths[index];
       ripples.push(drop.animate([
         {
-          transform: "translate(0,0) scale(.32)",
+          transform: "translate(0,0) rotate(0deg) scale(.32)",
           opacity: 0,
-          easing: mobileSplash ? "ease-out" : "linear",
+          easing: "ease-out",
         },
         { opacity: 1, offset: mobileSplash ? .04 : .07 },
-        { transform: `translate(${drift * .58}cqi, ${-height}cqi) rotate(${drift * 1.6}deg)`, opacity: .95, offset: .25 },
+        {
+          transform: `translate(${drift * .58}cqi, ${-height}cqi) rotate(${drift * 1.6}deg) scale(1)`,
+          opacity: .95,
+          offset: .25,
+          easing: "ease-in",
+        },
         { transform: `translate(${drift}cqi, 1.2cqi) rotate(${drift * 2}deg) scale(.5)`, opacity: 0, offset: .53 },
         { opacity: 0 },
       ], { duration, delay: index * 18, iterations }));
@@ -269,10 +284,13 @@ if (cannonballSticker) {
     if (event.pointerType === "mouse" || event.pointerType === "pen") playRipples(Infinity);
   });
   cannonballSticker.addEventListener("pointerleave", event => {
-    if (event.pointerType !== "touch") stopRipples();
+    if (event.pointerType !== "touch") finishHoverRipples();
   });
   trigger.addEventListener("click", event => {
-    playRipples(event.pointerType === "mouse" ? Infinity : 1);
+    const isMouse = event.pointerType === "mouse";
+    if (isMouse && ripples[0]?.effect.getTiming().iterations === Infinity) return;
+
+    playRipples(isMouse ? Infinity : 1);
   });
   reduceMotion.addEventListener("change", stopRipples);
 }
