@@ -284,8 +284,12 @@ if (cannonballSticker) {
     if (mobileSplash) {
       const run = { replay: false };
       mobileRun = run;
-      Promise.all(ripples.map(ripple => ripple.finished)).then(() => {
+      Promise.all(ripples.map(ripple => ripple.finished)).then(async () => {
         if (mobileRun !== run) return;
+        if (run.replay && mobileLayout.matches) {
+          await new Promise(resolve => window.setTimeout(resolve, 180));
+          if (mobileRun !== run) return;
+        }
         mobileRun = null;
         if (run.replay && mobileLayout.matches) playRipples(1);
       }, () => {
