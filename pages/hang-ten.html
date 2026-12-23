@@ -229,41 +229,30 @@ if (cannonballSticker) {
   const sprayPaths = [[-24, 11], [-17, 16], [-8, 20], [9, 19], [17, 14], [25, 9]];
   const mobileLayout = window.matchMedia("(max-width: 999px)");
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  let ripples = [];
-  let mobileRun = null;
+  let hovering = false;
+  let activeSplash = null;
 
   function stopRipples() {
-    mobileRun = null;
-    ripples.forEach(ripple => ripple.cancel());
-    ripples = [];
+    const splash = activeSplash;
+    activeSplash = null;
+    splash?.animations.forEach(animation => animation.cancel());
   }
 
-  function finishHoverRipples() {
-    for (const ripple of ripples) {
-      const effect = ripple.effect;
-      if (effect.getTiming().iterations !== Infinity) continue;
+  async function playRipples(isHover) {
+    if (activeSplash || reduceMotion.matches) return;
 
-      const { currentIteration } = effect.getComputedTiming();
-      effect.updateTiming({ iterations: (currentIteration ?? 0) + 1 });
-    }
-  }
-
-  function playRipples(iterations) {
-    stopRipples();
-    if (reduceMotion.matches) return;
-
-    const mobileSplash = iterations === 1 && mobileLayout.matches;
+    const mobileSplash = !isHover && mobileLayout.matches;
     const duration = mobileSplash ? 2400 : 2100;
-    ripples = waves.map((wave, index) => wave.animate([
+    const animations = waves.map((wave, index) => wave.animate([
       { transform: "scale(.4,.52)", opacity: 0 },
       { opacity: 1, offset: .13 },
       { transform: "scale(1.68,1.3)", opacity: 0, offset: .72 },
       { transform: "scale(1.68,1.3)", opacity: 0 },
-    ], { duration, delay: index * 145, iterations, easing: "ease-out" }));
+    ], { duration, delay: index * 145, easing: "ease-out" }));
 
     spray.forEach((drop, index) => {
       const [drift, height] = sprayPaths[index];
-      ripples.push(drop.animate([
+      animations.push(drop.animate([
         {
           transform: "translate(0,0) rotate(0deg) scale(.32)",
           opacity: 0,
@@ -278,41 +267,45 @@ if (cannonballSticker) {
         },
         { transform: `translate(${drift}cqi, 1.2cqi) rotate(${drift * 2}deg) scale(.5)`, opacity: 0, offset: .53 },
         { opacity: 0 },
-      ], { duration, delay: index * 18, iterations }));
+      ], { duration, delay: index * 18 }));
     });
 
-    if (mobileSplash) {
-      const run = { replay: false };
-      mobileRun = run;
-      Promise.all(ripples.map(ripple => ripple.finished)).then(async () => {
-        if (mobileRun !== run) return;
-        if (run.replay && mobileLayout.matches) {
-          await new Promise(resolve => window.setTimeout(resolve, 300));
-          if (mobileRun !== run) return;
-        }
-        mobileRun = null;
-        if (run.replay && mobileLayout.matches) playRipples(1);
-      }, () => {
-        // Cancelling the current splash rejects its finished promises.
-      });
+    const splash = { animations, replay: false };
+    activeSplash = splash;
+
+    try {
+      await Promise.all(animations.map(animation => animation.finished));
+    } catch {
+      // Cancelling the current splash rejects its finished promises.
+      return;
     }
+    if (activeSplash !== splash) return;
+
+    if (hovering || (splash.replay && mobileLayout.matches)) {
+      await new Promise(resolve => window.setTimeout(resolve, 300));
+      if (activeSplash !== splash) return;
+    }
+    activeSplash = null;
+    if (hovering || (splash.replay && mobileLayout.matches)) playRipples(hovering);
   }
 
   cannonballSticker.addEventListener("pointerenter", event => {
-    if (event.pointerType === "mouse" || event.pointerType === "pen") playRipples(Infinity);
+    if (event.pointerType === "mouse" || event.pointerType === "pen") {
+      hovering = true;
+      playRipples(true);
+    }
   });
   cannonballSticker.addEventListener("pointerleave", event => {
-    if (event.pointerType !== "touch") finishHoverRipples();
+    if (event.pointerType !== "touch") hovering = false;
   });
   trigger.addEventListener("click", event => {
     const isMouse = event.pointerType === "mouse";
-    if (isMouse && ripples[0]?.effect.getTiming().iterations === Infinity) return;
-    if (!isMouse && mobileLayout.matches && mobileRun) {
-      mobileRun.replay = true;
+    if (!isMouse && mobileLayout.matches && activeSplash) {
+      activeSplash.replay = true;
       return;
     }
 
-    playRipples(isMouse ? Infinity : 1);
+    playRipples(isMouse);
   });
   reduceMotion.addEventListener("change", stopRipples);
 }
