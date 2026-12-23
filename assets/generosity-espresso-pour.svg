@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 380" fill="none">
+  <style>
+    .falling-drop {
+      animation: espresso-pour 1.45s cubic-bezier(.45,.05,.75,.95) infinite;
+    }
+    @keyframes espresso-pour {
+      0% { transform: translateY(-13px); opacity: 0; }
+      9% { transform: translateY(-13px); opacity: 1; }
+      72% { transform: translateY(7px); opacity: 1; }
+      79%, 100% { transform: translateY(8px); opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .falling-drop { animation: none; }
+    }
+  </style>
+  <defs>
+    <filter id="paper-ink" x="-6%" y="-6%" width="112%" height="112%">
+      <feTurbulence type="fractalNoise" baseFrequency=".11" numOctaves="3" seed="9" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.8" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <g stroke="#173b5b" stroke-linejoin="round" stroke-linecap="round" filter="url(#paper-ink)">
+    <!-- Inked slightly from above, as on the turntable. -->
+    <g stroke-width="2.9">
+      <path d="M91 71 Q95 65 105 65 L306 62 Q314 63 320 69 L349 96 350 295 Q349 309 340 315 L300 331 89 326 Q83 326 82 320 L83 301 89 288 Z"/>
+      <path d="M92 73 305 71 343 97 307 107 88 105 Z"/>
+      <path d="M306 106 Q307 127 306 145 L305 160 Q302 164 295 165 L100 164 Q91 164 90 157 L88 107"/>
+      <path d="M306 164 345 149 348 98"/>
+      <path d="M102 165 100 275 121 273 127 166 M279 165 280 270 298 271 299 165"/>
+      <path d="M99 275 280 272 304 300 86 299 Z"/>
+      <path d="M86 300 303 301 300 329 M304 301 343 289"/>
+      <path d="M103 327 L104 336 Q114 339 131 336 L132 328 M270 331 272 338 Q285 340 294 336 L295 332"/>
+      <path d="M324 323 325 329 Q333 329 340 324 L341 317"/>
+      <!-- The group, portafilter, and little cup. -->
+      <path d="M168 165 L168 176 Q172 184 189 184 L219 184 Q229 182 231 177 L231 165"/>
+      <path d="M178 184 L179 192 Q186 197 203 197 219 197 222 191 L222 185"/>
+      <path d="M195 197 L196 204 Q201 207 206 204 L208 198"/>
+      <path d="M222 189 230 187 264 211 Q269 215 265 220 262 224 256 220 L222 199 Z"/>
+      <path transform="translate(0 10)" d="M182 235 Q191 229 209 230 224 230 229 235 Q229 244 220 258 215 264 204 264 194 265 189 259 184 250 182 235 Z"/>
+      <path transform="translate(0 10)" d="M230 239 Q244 235 246 244 245 254 229 254"/>
+      <path transform="translate(0 10)" d="M184 235 Q198 241 226 236"/>
+      <!-- Pressure gauge and switch, off-kilter and rubbed. -->
+      <path d="M122 118 C131 112 146 114 152 123 159 132 154 146 145 150 134 157 120 151 116 141 112 132 115 124 122 118 Z"/>
+      <path d="M256 126 Q262 122 271 124 Q278 125 278 130 L277 138 Q270 142 258 140 255 135 256 126 Z"/>
+      <path d="M256 128 Q266 131 277 128"/>
+    </g>
+    <g stroke-width="1.7">
+      <path d="M128 123 Q123 126 122 133 M138 119 140 122 M148 127 150 129 M135 135 143 129"/>
+      <path d="M111 83 287 80 M125 89 293 86 M145 95 301 92"/>
+      <path d="M112 284 163 284 M112 290 169 289 M232 282 275 281 M237 289 284 288"/>
+      <path d="M319 172 324 168 M319 222 327 215 M324 234 331 227 M105 313 118 310 M111 318 127 314"/>
+      <path d="M193 269 199 271 M258 132 258 136 M262 133 263 137 M268 132 268 137"/>
+
+      <path d="M106 172 104 200 M307 111 308 128 M94 324 143 325"/>
+    </g>
+    <path transform="translate(0 10)" d="M191 244 Q193 256 198 258 Q209 261 216 256 L221 244 Q206 248 191 244Z" fill="#c6532c" stroke="none"/>
+    <path d="M138 134 139 136" stroke-width="3.2"/>
+    <!-- An orange drop, from the spout directly into the little cup. -->
+    <path d="M201.5 207 Q200.5 210 201 212" stroke="#c6532c" stroke-width="3.2"/>
+    <path class="falling-drop" d="M201 224 Q198 229 198 231 Q198 234 201 234 Q205 234 205 231 Q205 229 201 224Z" fill="#c6532c" stroke="none"/>
+  </g>
+</svg>
