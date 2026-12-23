@@ -230,8 +230,10 @@ if (cannonballSticker) {
   const mobileLayout = window.matchMedia("(max-width: 999px)");
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   let ripples = [];
+  let mobileRun = null;
 
   function stopRipples() {
+    mobileRun = null;
     ripples.forEach(ripple => ripple.cancel());
     ripples = [];
   }
@@ -278,6 +280,18 @@ if (cannonballSticker) {
         { opacity: 0 },
       ], { duration, delay: index * 18, iterations }));
     });
+
+    if (mobileSplash) {
+      const run = { replay: false };
+      mobileRun = run;
+      Promise.all(ripples.map(ripple => ripple.finished)).then(() => {
+        if (mobileRun !== run) return;
+        mobileRun = null;
+        if (run.replay && mobileLayout.matches) playRipples(1);
+      }, () => {
+        // Cancelling the current splash rejects its finished promises.
+      });
+    }
   }
 
   cannonballSticker.addEventListener("pointerenter", event => {
@@ -289,6 +303,10 @@ if (cannonballSticker) {
   trigger.addEventListener("click", event => {
     const isMouse = event.pointerType === "mouse";
     if (isMouse && ripples[0]?.effect.getTiming().iterations === Infinity) return;
+    if (!isMouse && mobileLayout.matches && mobileRun) {
+      mobileRun.replay = true;
+      return;
+    }
 
     playRipples(isMouse ? Infinity : 1);
   });
