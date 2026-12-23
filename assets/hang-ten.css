@@ -248,8 +248,8 @@
 
 /* Mustard and cream arcs extend the illustration's printed water. */
 .sticker-ripples {
- --splash-gold:var(--yellow);
- --splash-cream:#fff0d6;
+ --splash-gold:#ffe08a;
+ --splash-cream:#fff9eb;
  position:absolute;
  top:60.5%;
  left:55%;
@@ -257,12 +257,6 @@
  height:6%;
  transform:translate(-50%,-50%);
  pointer-events:none;
-}
-@media (max-width:999px) {
- .sticker-ripples {
-  --splash-gold:#ffe08a;
-  --splash-cream:#fff9eb;
- }
 }
 @media (prefers-reduced-motion:no-preference) {
  .sticker-ripples { transform:translate(-50%,-50%) scale(1.2); }
