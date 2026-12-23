@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 320" fill="none">
+  <defs>
+    <filter id="paper-ink" x="-6%" y="-8%" width="112%" height="116%">
+      <feTurbulence type="fractalNoise" baseFrequency=".11" numOctaves="3" seed="27" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.7" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <mask id="behind-platter" x="0" y="0" width="440" height="320" maskUnits="userSpaceOnUse">
+      <rect width="440" height="320" fill="white"/>
+      <path d="M147 188 C147 152 196 115 257 107 C320 97 388 109 411 137 Q430 160 408 188 C383 217 327 240 270 247 C213 252 165 237 153 217 Q146 206 147 188 Z" fill="black" stroke="black" stroke-width="2"/>
+      <path d="M153 215 Q157 233 172 241 C206 261 264 264 317 251 C367 238 400 213 410 187" fill="none" stroke="black" stroke-width="3"/>
+    </mask>
+  </defs>
+  <g stroke="#173b5b" stroke-linecap="round" stroke-linejoin="round" filter="url(#paper-ink)">
+    <!-- Three real, slightly mismatched plates; edge of the platter overlaps the stack. -->
+    <g stroke-width="2.8" mask="url(#behind-platter)">
+      <path d="M30 123 C28 96 66 74 117 72 C159 70 201 83 213 100 Q219 113 204 127 C176 148 135 151 96 147 C59 145 33 136 30 123 Z"/>
+      <path d="M30 123 Q32 134 34 138 C48 153 89 164 132 162 Q164 161 183 155"/>
+      <path d="M35 143 Q24 150 28 161 Q38 175 74 182 Q112 189 158 183"/>
+      <path d="M28 161 Q28 173 40 181 Q72 199 130 197 Q145 197 152 195"/>
+      <path d="M34 183 Q19 191 30 204 C51 224 100 230 149 223"/>
+      <path d="M30 204 Q31 214 42 223 Q79 242 150 236"/>
+    </g>
+    <g stroke-width="2.8">
+      <!-- Serving dish, with a low hand-thrown lip rather than a perfect ellipse. -->
+      <path d="M147 188 C147 152 196 115 257 107 C320 97 388 109 411 137 Q430 160 408 188 C383 217 327 240 270 247 C213 252 165 237 153 217 Q146 206 147 188 Z"/>
+      <path d="M153 215 Q157 233 172 241 C206 261 264 264 317 251 C367 238 400 213 410 187"/>
+      <path d="M169 189 C170 158 216 130 257 124 C314 115 368 123 391 143 Q408 161 388 183 C363 208 319 227 274 231 C224 237 182 223 172 202"/>
+      <!-- Serving spoon: bowl and slanted handle. -->
+      <path d="M225 209 Q214 204 220 194 Q228 182 245 182 Q257 182 264 190 L355 155 Q362 153 365 157 Q367 160 360 165 L269 204 Q252 219 233 213 Z"/>
+      <path d="M227 205 Q238 211 251 204"/>
+      <!-- A sliced orange, a Main Squeeze nod. -->
+      <path d="M270 144 Q277 136 291 134 Q309 133 319 140 Q327 147 319 157 Q308 170 289 169 Q274 168 268 158 Q265 151 270 144Z" fill="#c6532c" stroke="#173b5b" stroke-width="2.2"/>
+      <path d="M274 146 Q282 139 293 139 Q309 137 316 144 Q322 150 314 157 Q303 165 291 165 Q279 165 273 157 Q270 151 274 146Z" stroke="#f5e4bc" stroke-width="1.4"/>
+      <path d="M294 152 281 141 M294 152 294 139 M294 152 310 141 M294 152 315 153 M294 152 301 164 M294 152 283 163 M294 152 273 153" stroke="#f5e4bc" stroke-width="1.35"/>
+    </g>
+    <g stroke-width="1.45">
+      <path d="M45 117 C55 96 97 88 121 89 Q156 86 179 98 M54 131 Q83 141 105 140 M152 139 Q175 135 187 127"/>
+      <path d="M49 161 55 164 M65 170 Q92 180 126 178 M45 216 Q62 225 87 228"/>
+      <path d="M191 168 201 160 M195 173 207 163 M323 222 Q344 215 358 209 M343 240 L368 229 M169 218 181 226"/>
+      <path d="M345 161 351 159 M347 160 348 163"/>
+      <path d="M76 104 91 98 M77 110 96 102 M121 90 137 91"/>
+    </g>
+  </g>
+</svg>
