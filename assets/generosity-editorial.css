@@ -1,0 +1,83 @@
+/* Generosity concept only; shared navigation and other pages are untouched. */
+.generosity-page { background:#f7efdf; color:#173b5b; }
+.generosity-page > main { padding-block: clamp(30px, 5vh, 62px) clamp(40px, 7vh, 80px); }
+.giving-editorial { width:100%; max-width:1180px; margin-inline:auto; }
+.giving-heading { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:end; gap:clamp(24px,5vw,80px); padding-bottom:clamp(20px,3vh,34px); border-bottom:1px solid #b96941; }
+.giving-heading h1 { font:400 clamp(56px,7.6vw,105px)/.92 "DM Serif Display",Georgia,serif; letter-spacing:-.055em; margin:0; color:#c6532c; }
+.giving-intro { font:400 clamp(16px,1.5vw,20px)/1.48 "Source Serif 4",Georgia,serif; max-width:32rem; margin:0; }
+.giving-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(18px,2.3vw,32px); padding-block:clamp(22px,3.5vh,38px) clamp(20px,3vh,32px); }
+.giving-fund { min-width:0; }
+.giving-art { display:flex; align-items:center; justify-content:center; aspect-ratio:1.28; overflow:hidden; border-radius:14px; position:relative; }
+.giving-art::before { content:""; position:absolute; inset:0; background-image:url("../assets/print-grain.svg"); opacity:.14; pointer-events:none; }
+.giving-fund--record .giving-art { background:#efd998; }
+.giving-fund--coffee .giving-art { background:#d9dcca; }
+.giving-fund--pottery .giving-art { background:#ead8bb; }
+.giving-art :is(img,svg) { width:78%; height:80%; display:block; object-fit:contain; z-index:1; }
+.giving-art .turntable { width:75%; height:83%; }
+.giving-fund h2 { margin:17px 0 8px; font:400 clamp(23px,2.45vw,36px)/1.04 "DM Serif Display",Georgia,serif; color:#173b5b; letter-spacing:-.019em; }
+.giving-fund p { margin:0; font:400 clamp(15px,1.33vw,18px)/1.48 "Source Serif 4",Georgia,serif; max-width:32rem; }
+.giving-footer { display:flex; justify-content:center; border-top:1px solid #b96941; padding-top:clamp(13px,2vh,22px); }
+.giving-link { font:600 italic clamp(19px,1.8vw,24px)/1.22 "Source Serif 4",Georgia,serif; color:#a74422; display:inline-flex; align-items:center; gap:9px; min-height:44px; text-decoration:none; }
+.giving-link span { font-style:normal; font-size:1.1em; transition:transform .2s ease; }
+.giving-link:hover { text-decoration:underline; text-underline-offset:5px; }
+.giving-link:hover span { transform:translate(3px,-3px); }
+.giving-link:focus-visible { outline:2px solid #173b5b; outline-offset:4px; }
+.vinyl-spin { transform-origin:0 0; animation:record-revolution 12s linear infinite; }
+@keyframes record-revolution { to { transform:rotate(360deg); } }
+@media (max-width:720px) {
+ .giving-heading { grid-template-columns:1fr; gap:14px; padding-bottom:21px; }
+ .giving-heading h1 { font-size:clamp(49px,12vw,75px); }
+ .giving-grid { grid-template-columns:1fr; gap:24px; padding-block:22px; }
+ .giving-fund h2 { font-size:28px; margin-top:12px; }
+ .giving-fund p { font-size:16px; }
+ .giving-art { aspect-ratio:1.62; }
+ .giving-art :is(img,svg) { height:83%; width:80%; }
+ .giving-intro { font-size:16px; }
+ .giving-footer { padding-top:10px; }
+}
+@media (prefers-reduced-motion:reduce) {
+ .vinyl-spin { animation:none; } .moving-vinyl { display:none; } .giving-link span {transition:none;}
+}
+
+
+/* Keep the three artworks and the registry action together on a laptop screen. */
+@media (min-width:721px) {
+ .generosity-page > main { padding-block:clamp(20px,3.5vh,45px) clamp(22px,4vh,50px); }
+ .giving-heading { padding-bottom:clamp(15px,2.2vh,28px); }
+ .giving-heading h1 { font-size:clamp(52px,6.8vw,95px); }
+ .giving-grid { padding-block:clamp(17px,2.8vh,31px) clamp(16px,2.5vh,30px); }
+ .giving-art { aspect-ratio:1.48; max-height:32vh; }
+ .giving-fund h2 { margin-top:13px; font-size:clamp(22px,2.4vw,34px); }
+ .giving-footer { padding-top:8px; }
+}
+.giving-fund--coffee .giving-art img { height:94%; width:88%; }
+.giving-fund--pottery .giving-art img { width:89%; height:88%; }
+
+.giving-art { width:100%; }
+
+/* Keep the intro on the same scale as the surrounding editorial type. */
+@media (min-width: 721px) {
+  .giving-heading { align-items:center; }
+  .giving-intro { font-size:clamp(15px,1.28vw,17px); line-height:1.46; max-width:31rem; justify-self:end; }
+  .giving-fund p { font-size:clamp(15px,1.32vw,17px); line-height:1.45; }
+}
+/* Drawn ink, not a pasted illustration with a rectangular paper background. */
+.giving-fund--coffee .giving-art img,
+.giving-fund--pottery .giving-art img { filter:url(#record-ink-only); }
+/* Optical centering for the broad pottery drawing's generous paper margins. */
+.giving-fund--pottery .giving-art img { transform:translateY(-3%) scale(1.23); }
+
+/* Shift the hosting illustration optically into the same scale as the turntable. */
+.giving-fund--pottery .giving-art img { width:92%; height:91%; transform:none; }
+/* A clear standalone text link rather than another headline. */
+.giving-link { font-style:normal; font-size:clamp(16px,1.45vw,20px); }
+.giving-link span { font-size:1.04em; }
+.giving-footer { padding-top:12px; }
+/* Bespoke ink assets use the same navy and fine accents, with no opaque backing. */
+.giving-fund--coffee .giving-art img,
+.giving-fund--pottery .giving-art img { filter:none; }
+.giving-fund--coffee .giving-art img { width:85%; height:91%; }
+.giving-fund--pottery .giving-art img { width:89%; height:91%; transform:translateY(-2%); }
+.giving-link { font-style:italic; font-size:clamp(17px,1.65vw,22px); }
+
+.giving-fund--coffee .giving-art img { transform:translateY(-1%) scale(1.12); }
