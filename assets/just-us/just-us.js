@@ -20,16 +20,18 @@ for (const track of tracks) {
 }
 const compactLandscape = matchMedia('(min-width:701px) and (max-width:999px) and (max-height:500px)');
 
+const touchCue = matchMedia('(hover:none), (pointer:coarse), (max-width:700px)');
 function updateCaption() {
-  caption.querySelector('.flip-text').textContent = album.getAttribute('aria-pressed') === 'true'
-    ? 'Back to the cover' : 'Flip for the songs';
+  const back = album.getAttribute('aria-pressed') === 'true';
+  const verb = touchCue.matches ? 'tap' : 'click';
+  caption.querySelector('.flip-text').textContent = back ? verb + ' to flip back' : verb + ' to flip';
 }
 function fit() {
   const headerBottom = document.querySelector('.header').getBoundingClientRect().bottom + window.scrollY;
   const screenTop = main.getBoundingClientRect().top + window.scrollY;
   main.style.setProperty('--record-masthead-height', screenTop + 'px');
   const mainStyle = getComputedStyle(main);
-  const verticalSpace = innerHeight - headerBottom - parseFloat(mainStyle.paddingTop) - parseFloat(mainStyle.paddingBottom);
+  const verticalSpace = innerHeight - headerBottom - parseFloat(mainStyle.paddingTop) - parseFloat(mainStyle.paddingBottom) - 93;
   const horizontalSpace = main.getBoundingClientRect().width * .9;
   const fittedWidth = Math.max(140, Math.min(640, horizontalSpace, verticalSpace * .94));
   scene.style.width = (compactLandscape.matches ? Math.min(horizontalSpace, Math.max(320, fittedWidth)) : fittedWidth) + 'px';
